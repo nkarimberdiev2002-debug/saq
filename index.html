@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121212" />
+  <title>SAQ — Сакский банный комплекс | Алматы</title>
+  <meta name="description" content="Сакская баня SAQ под Алматы: живой пар на дровах, пармастер, горячий чан, ледяная купель и отдых на природе. 3D рум-тур и онлайн-бронирование." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #121212;
+      --bg-elevated: #191919;
+      --bg-card: #1d1c1a;
+      --gold: #d4b58d;
+      --gold-soft: rgba(212, 181, 141, 0.16);
+      --gold-border: rgba(212, 181, 141, 0.28);
+      --text: #f5f1ea;
+      --text-muted: #aba398;
+      --danger: #e06c6c;
+      --radius: 16px;
+      --container: 1200px;
+      --header-h: 72px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: clip;
+      min-height: 100dvh;
+      padding-bottom: calc(70px + var(--safe-bottom));
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 32px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #141210;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover { background: #e1c6a3; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--gold-border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--gold-border);
+    }
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: rgba(18, 18, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 181, 141, 0.14);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-desktop a:hover { color: var(--gold); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .desktop-only { display: none; }
+
+    .burger {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      background: rgba(255, 255, 255, 0.03);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 20px;
+      height: 1.5px;
+      background: var(--gold);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .burger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    @media (min-width: 900px) {
+      .nav-desktop { display: flex; }
+      .desktop-only { display: inline-flex; }
+      .burger { display: none; }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(14, 14, 14, 0.98);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer a.drawer-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      color: var(--text);
+    }
+
+    .mobile-drawer a.drawer-link:hover { color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--header-h) + 36px) 0 64px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(212, 181, 141, 0.16), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(168, 95, 42, 0.14), transparent 50%),
+        linear-gradient(180deg, #161412 0%, #121212 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,18,0.68) 0%, rgba(18,18,18,0.52) 45%, #121212 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(18, 18, 18, 0.65);
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6.2vw, 68px);
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-lead {
+      font-size: clamp(15px, 2vw, 18px);
+      color: #d6cfc5;
+      max-width: 620px;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .stat-pill {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(25, 24, 22, 0.78);
+      border: 1px solid rgba(212, 181, 141, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .stat-pill span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: clamp(56px, 8vw, 96px) 0;
+      scroll-margin-top: var(--header-h);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4.5vw, 48px);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 580px;
+      font-size: 15px;
+    }
+
+    /* 3D Room Tour */
+    .tour-shell {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: #0d0c0b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .tour-shell.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 60vh, 620px);
+      overflow: hidden;
+      background: #0e0d0c;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    .tour-shell.is-fullscreen .tour-stage {
+      flex: 1;
+      height: auto;
+    }
+
+    .tour-stage.interactive {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .tour-stage.interactive:active { cursor: grabbing; }
+
+    #tourCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tour-guard {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      background: radial-gradient(circle, rgba(18,18,18,0.35), rgba(18,18,18,0.72));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.25s ease;
+    }
+
+    .tour-guard.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tour-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .tour-badge, .tour-controls {
+      pointer-events: auto;
+    }
+
+    .tour-badge {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      color: var(--gold);
+      max-width: 60%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tour-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(18, 18, 18, 0.8);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      font-size: 16px;
+    }
+
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .tour-exit-touch {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 15;
+      display: none;
+    }
+
+    .tour-stage.interactive .tour-exit-touch { display: inline-flex; }
+
+    /* 3D Hotspots */
+    .hotspots-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.84);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hotspot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212, 181, 141, 0.28);
+    }
+
+    .hotspot:hover {
+      background: var(--gold);
+      color: #141210;
+    }
+
+    .tour-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .scene-tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      max-width: 100%;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .scene-tabs::-webkit-scrollbar { display: none; }
+
+    .scene-tab {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .scene-tab.active, .scene-tab:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Cabins Grid */
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 20px;
+    }
+
+    .cabin-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 181, 141, 0.16);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cabin-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+
+    .cabin-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(212, 181, 141, 0.24), transparent 55%),
+        linear-gradient(135deg, #27221d 0%, #151412 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cabin-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .cabin-fallback-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      color: rgba(212, 181, 141, 0.35);
+      text-transform: uppercase;
+      z-index: 0;
+    }
+
+    .cabin-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid var(--gold-border);
+      font-size: 12px;
+      color: var(--gold);
+      backdrop-filter: blur(6px);
+    }
+
+    .cabin-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .cabin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .cabin-top h3 {
+      font-size: 26px;
+      color: var(--text);
+    }
+
+    .cabin-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .cabin-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .cabin-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #d6cfc5;
+    }
+
+    /* Booking */
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: clamp(20px, 4vw, 36px);
+    }
+
+    @media (min-width: 900px) {
+      .booking-wrap { grid-template-columns: 1.35fr 0.85fr; }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: span 2; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #121212;
+      color: var(--text);
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .extras-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .extra-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #121212;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .extra-check input {
+      width: 16px;
+      height: 16px;
+      min-height: auto;
+      accent-color: var(--gold);
+    }
+
+    .summary-box {
+      background: #131210;
+      border: 1px solid rgba(212, 181, 141, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-box h3 {
+      font-size: 26px;
+      color: var(--gold);
+    }
+
+    .summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .summary-list span { color: var(--text-muted); }
+    .summary-list strong { text-align: right; color: var(--text); }
+
+    .booking-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(212, 181, 141, 0.14);
+      padding: 40px 0 32px;
+      background: #0e0e0e;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 440px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Mobile Bottom Quick Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      background: rgba(16, 16, 16, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(212, 181, 141, 0.2);
+    }
+
+    .mobile-bar a {
+      min-height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mobile-bar a.primary {
+      background: var(--gold);
+      color: #141210;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-bar { display: none; }
+    }
+
+    /* Modal for local photo preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--gold-border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 { font-size: 26px; color: var(--gold); }
+
+    .upload-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .upload-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 13px;
+    }
+
+    .upload-item input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SAQ Сакский банный комплекс">
+        <img id="headerLogoImg" class="brand-logo-img" alt="SAQ" style="display:none;" />
+        <svg id="headerLogoSvg" class="brand-svg" viewBox="0 0 220 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="110" y="34" text-anchor="middle" fill="#D4B58D" font-family="Montserrat, sans-serif" font-size="34" font-weight="400" letter-spacing="10">SAQ</text>
+          <line x1="26" y1="43" x2="98" y2="43" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.7" />
+          <polygon points="110,38.5 114.5,43 110,47.5 105.5,43" fill="none" stroke="#D4B58D" stroke-width="1" />
+          <line x1="122" y1="43" x2="194" y2="43" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.7" />
+          <text x="110" y="56" text-anchor="middle" fill="#D4B58D" font-family="Montserrat, sans-serif" font-size="8.2" letter-spacing="2.1">САҚ МОНША КЕШЕНІ</text>
+          <text x="110" y="65" text-anchor="middle" fill="#9E9487" font-family="Montserrat, sans-serif" font-size="6.4" letter-spacing="1.6">САКСКИЙ БАННЫЙ КОМПЛЕКС</text>
+        </svg>
+      </a>
+
+      <nav class="nav-desktop">
+        <a href="#tour">3D-тур</a>
+        <a href="#cabins">Бани</a>
+        <a href="#booking">Бронирование</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost desktop-only" id="openPhotosBtn">Мои фото</button>
+        <a href="#booking" class="btn btn-primary desktop-only">Забронировать</a>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#tour" class="drawer-link">3D рум-тур</a>
+    <a href="#cabins" class="drawer-link">Наши бани</a>
+    <a href="#booking" class="drawer-link">Бронирование</a>
+    <a href="#contacts" class="drawer-link">2ГИС и контакты</a>
+    <button type="button" class="btn btn-outline" id="openPhotosMobileBtn">Примерить свои фото</button>
+    <a href="#booking" class="btn btn-primary drawer-close">Забронировать баню</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <img id="heroBgImg" class="hero-bg" alt="Сакский банный комплекс SAQ" style="display:none;" />
+    <div class="container hero-content">
+      <div class="eyebrow">Алматы • Талгарский район</div>
+      <h1>Отдых, который нужен каждому: <span>сакская баня, парение, чан и природа</span></h1>
+      <p class="hero-lead">
+        Живой пар на дровах, опытный пармастер, горячий чан под открытым небом и ледяная купель.
+        Осмотрите пространство в интерактивном 3D-туре и забронируйте подходящий сруб для своей компании.
+      </p>
+      <div class="hero-cta">
+        <a href="#tour" class="btn btn-primary">Смотреть 3D рум-тур</a>
+        <a href="#booking" class="btn btn-outline">Забронировать</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>До 40 гостей</strong>
+          <span>Просторные срубы и зоны отдыха</span>
+        </div>
+        <div class="stat-pill">
+          <strong>5 срубов</strong>
+          <span>Берел, Тангалы, Иссык, Уйгарак, Елеке Сазы</span>
+        </div>
+        <div class="stat-pill">
+          <strong>100% на дровах</strong>
+          <span>Мягкий сакский пар и травяные сборы</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Room Tour -->
+  <section id="tour">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Интерактивный 3D рум-тур</h2>
+          <p>Вращайте панораму на 360° и переходите по точкам внутри комплекса. Можно также загрузить вашу собственную 360°-панораму.</p>
+        </div>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          Загрузить своё 360° фото
+          <input type="file" id="panoUploadInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+
+      <div class="tour-shell" id="tourShell">
+        <div class="tour-stage" id="tourStage">
+          <canvas id="tourCanvas"></canvas>
+          <div class="hotspots-layer" id="hotspotsLayer"></div>
+
+          <div class="tour-top-bar">
+            <div class="tour-badge" id="tourSceneLabel">Сакская парная на дровах</div>
+            <div class="tour-controls">
+              <button type="button" class="icon-btn active" id="btnAutoRotate" title="Автовращение">⟳</button>
+              <button type="button" class="icon-btn" id="btnZoomIn" title="Приблизить">+</button>
+              <button type="button" class="icon-btn" id="btnZoomOut" title="Отдалить">−</button>
+              <button type="button" class="icon-btn" id="btnFullscreen" title="Во весь экран">⛶</button>
+            </div>
+          </div>
+
+          <div class="tour-guard" id="tourGuard">
+            <button type="button" class="btn btn-primary" id="startTourBtn">Коснитесь для обзора 360°</button>
+            <span style="font-size:13px; color:#d6cfc5;">Скролл страницы защищён от случайных касаний</span>
+          </div>
+
+          <button type="button" class="btn btn-outline tour-exit-touch" id="exitTouchBtn">Завершить обзор</button>
+        </div>
+
+        <div class="tour-bar">
+          <div class="scene-tabs" id="sceneTabs">
+            <button type="button" class="scene-tab active" data-scene="steam">Сакская парная</button>
+            <button type="button" class="scene-tab" data-scene="vat">Чан и купель</button>
+            <button type="button" class="scene-tab" data-scene="lounge">Комната отдыха</button>
+            <button type="button" class="scene-tab" data-scene="locker">Раздевалка</button>
+          </div>
+          <span style="font-size:12px; color:var(--text-muted);">Кликайте по золотым меткам внутри тура</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cabins -->
+  <section id="cabins">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Срубы комплекса SAQ</h2>
+          <p>Выберите формат под вашу компанию — от камерного семейного отдыха до больших встреч и праздников.</p>
+        </div>
+      </div>
+      <div class="cabins-grid" id="cabinsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Онлайн-бронирование</h2>
+          <p>Оставьте параметры визита — заявка сразу откроется в WhatsApp с готовым текстом для быстрого подтверждения времени.</p>
+        </div>
+      </div>
+
+      <div class="booking-wrap">
+        <form id="bookingForm" class="form-grid">
+          <div class="field span-2">
+            <label for="cabinSelect">Выберите сруб</label>
+            <select id="cabinSelect" required></select>
+          </div>
+
+          <div class="field">
+            <label for="dateInput">Дата посещения</label>
+            <input type="date" id="dateInput" required />
+          </div>
+
+          <div class="field">
+            <label for="slotSelect">Время / слот</label>
+            <select id="slotSelect" required>
+              <option value="Дневной (12:00 – 18:00)">Дневной (12:00 – 18:00)</option>
+              <option value="Вечерний (19:00 – 01:00)">Вечерний (19:00 – 01:00)</option>
+              <option value="Уточнить удобное время">Уточнить удобное время</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="guestsInput">Количество гостей</label>
+            <input type="number" id="guestsInput" min="1" max="40" value="8" required />
+          </div>
+
+          <div class="field">
+            <label for="nameInput">Ваше имя</label>
+            <input type="text" id="nameInput" placeholder="Как к вам обращаться" required />
+          </div>
+
+          <div class="field span-2">
+            <label for="phoneInput">Телефон / WhatsApp</label>
+            <input type="tel" id="phoneInput" placeholder="+7 (7__) ___-__-__" required />
+          </div>
+
+          <div class="field span-2">
+            <label>Дополнительно</label>
+            <div class="extras-row">
+              <label class="extra-check"><input type="checkbox" value="Горячий чан" checked /> Горячий чан</label>
+              <label class="extra-check"><input type="checkbox" value="Услуги пармастера" checked /> Пармастер</label>
+              <label class="extra-check"><input type="checkbox" value="Самовар и чай" /> Самовар и чай</label>
+              <label class="extra-check"><input type="checkbox" value="Кухня / сырне" /> Кухня</label>
+            </div>
+          </div>
+
+          <div class="span-2">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку в WhatsApp</button>
+          </div>
+        </form>
+
+        <aside class="summary-box">
+          <h3>Ваша бронь</h3>
+          <ul class="summary-list" id="summaryList"></ul>
+          <p class="booking-note">
+            Парная и чан прогреваются заранее точно к вашему приезду. Администратор подтвердит наличие свободного слота в течение 10 минут.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold); letter-spacing:0.12em;">SAQ</div>
+        <p class="footer-meta">
+          Сакский банный комплекс • Алматинская область, Талгарский район.<br />
+          Проложите точный маршрут в 2ГИС перед выездом.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a id="twoGisLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener" class="btn btn-outline">Открыть в 2ГИС</a>
+        <a id="twoGisReviewsLink" href="https://2gis.kz/almaty/firm/70000001116530269/tab/reviews" target="_blank" rel="noopener" class="btn btn-ghost">Отзывы в 2ГИС</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Quick Bar -->
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="#tour">3D-тур</a>
+    <a href="#booking" class="primary">Бронь</a>
+    <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener">2ГИС</a>
+  </nav>
+
+  <!-- Local Photo Preview Modal -->
+  <div class="modal-backdrop" id="photoModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Примерить свои фото</h3>
+        <button type="button" class="icon-btn" id="closePhotoModal" aria-label="Закрыть">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted);">
+        Выберите фото с устройства, чтобы сразу увидеть их на сайте. Для постоянной публикации на GitHub просто положите эти файлы в папку <code>img/</code> с теми же именами.
+      </p>
+      <div class="upload-list" id="uploadList"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАСТРОЙКИ САЙТА ДЛЯ GITHUB PAGES (меняйте номер, цены и пути к фото здесь)
+    // =========================================================================
+    const SITE_CONFIG = {
+      whatsappPhone: '77000000000', // Замените на реальный номер WhatsApp без "+"
+      twoGisUrl: 'https://2gis.kz/almaty/firm/70000001116530269',
+      twoGisReviewsUrl: 'https://2gis.kz/almaty/firm/70000001116530269/tab/reviews',
+      logoImage: './img/logo.png',   // Если файла нет, автоматически отображается SVG-логотип
+      heroImage: './img/hero.jpg',   // Фоновое фото главного экрана
+      cabins: [
+        {
+          id: 'berel',
+          name: 'Берел',
+          capacity: 'До 12 гостей',
+          price: 'По запросу',
+          image: './img/berel.jpg',
+          desc: 'Уютный сруб с мягким сакским паром, просторной зоной отдыха и выходом к ледяной купели.',
+          features: ['Сакская парная', 'Купель', 'Комната отдыха']
+        },
+        {
+          id: 'tangaly',
+          name: 'Тангалы',
+          capacity: 'До 15 гостей',
+          price: 'По запросу',
+          image: './img/tangaly.jpg',
+          desc: 'Сбалансированный формат для дружеских встреч и семейного отдыха с горячим чаном на улице.',
+          features: ['Парная на дровах', 'Горячий чан', 'Пармастер']
+        },
+        {
+          id: 'issyk',
+          name: 'Иссык',
+          capacity: 'До 20 гостей',
+          price: 'По запросу',
+          image: './img/issyk.jpg',
+          desc: 'Просторный комплекс с увеличенной раздевалкой, зоной застолья и полноценной парной.',
+          features: ['Большой стол', 'Купель и чан', 'Травяной пар']
+        },
+        {
+          id: 'uygarak',
+          name: 'Уйгарак',
+          capacity: 'До 25 гостей',
+          price: 'По запросу',
+          image: './img/uygarak.jpg',
+          desc: 'Приватное пространство для дней рождения и встреч большой компанией без посторонних.',
+          features: ['Приватная территория', 'Чан с травами', 'Пармастер']
+        },
+        {
+          id: 'eleke',
+          name: 'Елеке Сазы',
+          capacity: 'До 40 гостей',
+          price: 'По запросу',
+          image: './img/eleke.jpg',
+          desc: 'Флагманский сруб для масштабных мероприятий, корпоративов и комфортного отдыха большой группы.',
+          features: ['До 40 человек', 'Максимум пространства', 'Полный сервис']
+        }
+      ]
+    };
+
+    // Безопасная подгрузка локальных картинок из ./img/ (если файла нет — без битых иконок)
+    function applyOptionalImage(imgEl, src, onSuccess) {
+      if (!src) return;
+      const probe = new Image();
+      probe.onload = () => {
+        imgEl.src = src;
+        imgEl.style.display = 'block';
+        if (onSuccess) onSuccess();
+      };
+      probe.src = src;
+    }
+
+    // Инициализация логотипа и фона
+    applyOptionalImage(document.getElementById('headerLogoImg'), SITE_CONFIG.logoImage, () => {
+      document.getElementById('headerLogoSvg').style.display = 'none';
+    });
+    applyOptionalImage(document.getElementById('heroBgImg'), SITE_CONFIG.heroImage);
+
+    // Ссылки 2ГИС
+    document.getElementById('twoGisLink').href = SITE_CONFIG.twoGisUrl;
+    document.getElementById('twoGisReviewsLink').href = SITE_CONFIG.twoGisReviewsUrl;
+
+    // Рендер карточек срубов и выпадающего списка
+    const cabinsGrid = document.getElementById('cabinsGrid');
+    const cabinSelect = document.getElementById('cabinSelect');
+
+    function renderCabins() {
+      cabinsGrid.innerHTML = '';
+      cabinSelect.innerHTML = '';
+
+      SITE_CONFIG.cabins.forEach((c) => {
+        const card = document.createElement('article');
+        card.className = 'cabin-card';
+        card.innerHTML = `
+          <div class="cabin-media">
+            <span class="cabin-fallback-mark">SAQ</span>
+            <img id="img-${c.id}" alt="Сруб ${c.name}" style="display:none;" />
+            <span class="cabin-tag">${c.capacity}</span>
+          </div>
+          <div class="cabin-body">
+            <div class="cabin-top">
+              <h3>${c.name}</h3>
+              <span class="cabin-price">${c.price}</span>
+            </div>
+            <p class="cabin-desc">${c.desc}</p>
+            <div class="cabin-tags">
+              ${c.features.map((f) => `<span class="chip">${f}</span>`).join('')}
+            </div>
+            <button type="button" class="btn btn-outline" data-pick-cabin="${c.name}" style="margin-top:10px; width:100%;">
+              Выбрать для брони
+            </button>
+          </div>
+        `;
+        cabinsGrid.appendChild(card);
+        applyOptionalImage(card.querySelector(`#img-${c.id}`), c.image);
+
+        const opt = document.createElement('option');
+        opt.value = `${c.name} (${c.capacity})`;
+        opt.textContent = `${c.name} — ${c.capacity}`;
+        cabinSelect.appendChild(opt);
+      });
+
+      document.querySelectorAll('[data-pick-cabin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-pick-cabin');
+          const match = Array.from(cabinSelect.options).find((o) => o.value.startsWith(picked));
+          if (match) cabinSelect.value = match.value;
+          updateSummary();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    renderCabins();
+
+    // Мобильное меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function toggleDrawer(forceState) {
+      const isOpen = typeof forceState === 'boolean' ? forceState : !mobileDrawer.classList.contains('open');
+      mobileDrawer.classList.toggle('open', isOpen);
+      burgerBtn.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    burgerBtn.addEventListener('click', () => toggleDrawer());
+    mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
+
+    // Бронирование и живая сводка
+    const dateInput = document.getElementById('dateInput');
+    const slotSelect = document.getElementById('slotSelect');
+    const guestsInput = document.getElementById('guestsInput');
+    const nameInput = document.getElementById('nameInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const summaryList = document.getElementById('summaryList');
+
+    const todayISO = new Date().toISOString().split('T')[0];
+    dateInput.min = todayISO;
+    dateInput.value = todayISO;
+
+    function getSelectedExtras() {
+      return Array.from(document.querySelectorAll('.extra-check input:checked')).map((el) => el.value);
+    }
+
+    function updateSummary() {
+      const extras = getSelectedExtras();
+      const rows = [
+        ['Сруб', cabinSelect.value || 'Не выбран'],
+        ['Дата', dateInput.value || 'Не указана'],
+        ['Слот', slotSelect.value],
+        ['Гостей', `${guestsInput.value || 1} чел.`],
+        ['Опции', extras.length ? extras.join(', ') : 'Базовый формат']
+      ];
+      summaryList.innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
+    }
+
+    [cabinSelect, dateInput, slotSelect, guestsInput].forEach((el) => el.addEventListener('input', updateSummary));
+    document.querySelectorAll('.extra-check input').forEach((el) => el.addEventListener('change', updateSummary));
+    updateSummary();
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const extras = getSelectedExtras();
+      const text = [
+        'Здравствуйте! Хочу забронировать баню SAQ:',
+        `• Сруб: ${cabinSelect.value}`,
+        `• Дата: ${dateInput.value}`,
+        `• Время: ${slotSelect.value}`,
+        `• Гостей: ${guestsInput.value}`,
+        `• Дополнительно: ${extras.length ? extras.join(', ') : 'Без доп. опций'}`,
+        `• Имя: ${nameInput.value.trim()}`,
+        `• Телефон: ${phoneInput.value.trim()}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    // Модалка примерки локальных фото
+    const photoModal = document.getElementById('photoModal');
+    const uploadList = document.getElementById('uploadList');
+
+    function buildUploadList() {
+      const targets = [
+        { label: 'Фон главного экрана (img/hero.jpg)', apply: (url) => { const el = document.getElementById('heroBgImg'); el.src = url; el.style.display = 'block'; } },
+        ...SITE_CONFIG.cabins.map((c) => ({
+          label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
+          apply: (url) => { const el = document.getElementById(`img-${c.id}`); if (el) { el.src = url; el.style.display = 'block'; } }
+        }))
+      ];
+
+      uploadList.innerHTML = '';
+      targets.forEach((t) => {
+        const row = document.createElement('label');
+        row.className = 'upload-item';
+        row.innerHTML = `<span>${t.label}</span><span class="btn btn-ghost" style="min-height:34px; padding:6px 12px;">Выбрать</span><input type="file" accept="image/*" />`;
+        row.querySelector('input').addEventListener('change', (ev) => {
+          const file = ev.target.files[0];
+          if (!file) return;
+          t.apply(URL.createObjectURL(file));
+        });
+        uploadList.appendChild(row);
+      });
+    }
+
+    buildUploadList();
+
+    document.getElementById('openPhotosBtn').addEventListener('click', () => photoModal.classList.add('open'));
+    document.getElementById('openPhotosMobileBtn').addEventListener('click', () => {
+      toggleDrawer(false);
+      photoModal.classList.add('open');
+    });
+    document.getElementById('closePhotoModal').addEventListener('click', () => photoModal.classList.remove('open'));
+    photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.remove('open'); });
+
+    // =========================================================================
+    // 3D РУМ-ТУР НА THREE.JS (360° сфера + хотспоты + защита мобильного скролла)
+    // =========================================================================
+    const SCENES = {
+      steam: {
+        title: 'Сакская парная на дровах',
+        hotspots: [
+          { lon: 25, lat: -6, label: 'Выйти к чану и купели', target: 'vat' },
+          { lon: -65, lat: -4, label: 'В комнату отдыха', target: 'lounge' }
+        ]
+      },
+      vat: {
+        title: 'Горячий чан и ледяная купель',
+        hotspots: [
+          { lon: -25, lat: -4, label: 'Зайти в парную', target: 'steam' },
+          { lon: 75, lat: -6, label: 'В комнату отдыха', target: 'lounge' }
+        ]
+      },
+      lounge: {
+        title: 'Комната отдыха и самовар',
+        hotspots: [
+          { lon: 40, lat: -4, label: 'Перейти в парную', target: 'steam' },
+          { lon: -85, lat: -5, label: 'Раздевалка и душ', target: 'locker' }
+        ]
+      },
+      locker: {
+        title: 'Просторная раздевалка',
+        hotspots: [
+          { lon: 15, lat: -5, label: 'В комнату отдыха', target: 'lounge' },
+          { lon: -55, lat: -4, label: 'К чану и купели', target: 'vat' }
+        ]
+      }
+    };
+
+    function createProceduralPanorama(type) {
+      const w = 1536, h = 768;
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext('2d');
+
+      if (type === 'steam') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#3a2212'); g.addColorStop(0.5, '#683c1c'); g.addColorStop(1, '#26150a');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        for (let y = 0; y < h; y += 26) {
+          ctx.strokeStyle = 'rgba(20, 10, 4, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        // Тёплый очаг / каменка
+        const glow = ctx.createRadialGradient(w * 0.5, h * 0.62, 10, w * 0.5, h * 0.62, 260);
+        glow.addColorStop(0, 'rgba(255, 168, 76, 0.92)');
+        glow.addColorStop(0.45, 'rgba(212, 120, 48, 0.35)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+
+        // Полки
+        ctx.fillStyle = '#4c2a13';
+        ctx.fillRect(0, h * 0.68, w * 0.35, h * 0.12);
+        ctx.fillRect(w * 0.65, h * 0.68, w * 0.35, h * 0.12);
+      } else if (type === 'vat') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#09111f'); g.addColorStop(0.48, '#1b2b44'); g.addColorStop(0.54, '#1b1d1c'); g.addColorStop(1, '#0f1210');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        // Звёзды
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        for (let i = 0; i < 120; i++) {
+          ctx.fillRect((i * 137) % w, (i * 53) % (h * 0.42), 2, 2);
+        }
+        // Силуэт гор
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.52);
+        for (let x = 0; x <= w; x += 64) {
+          ctx.lineTo(x, h * 0.46 - Math.abs(Math.sin(x * 0.008)) * 95);
+        }
+        ctx.lineTo(w, h * 0.56); ctx.lineTo(0, h * 0.56); ctx.closePath(); ctx.fill();
+
+        // Тёплый свет чана
+        const vatGlow = ctx.createRadialGradient(w * 0.42, h * 0.66, 20, w * 0.42, h * 0.66, 240);
+        vatGlow.addColorStop(0, 'rgba(255, 195, 120, 0.72)');
+        vatGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = vatGlow; ctx.fillRect(0, 0, w, h);
+
+        // Холодный блеск купели
+        const iceGlow = ctx.createRadialGradient(w * 0.72, h * 0.68, 15, w * 0.72, h * 0.68, 180);
+        iceGlow.addColorStop(0, 'rgba(110, 210, 245, 0.55)');
+        iceGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = iceGlow; ctx.fillRect(0, 0, w, h);
+      } else if (type === 'lounge') {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#1e1915'); g.addColorStop(0.5, '#3b2e23'); g.addColorStop(1, '#181411');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        // Декоративная золотая лента-орнамент
+        ctx.strokeStyle = 'rgba(212, 181, 141, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(0, h * 0.42, w, 18);
+
+        // Тёплый свет ламп
+        [0.2, 0.5, 0.8].forEach((pos) => {
+          const lamp = ctx.createRadialGradient(w * pos, h * 0.34, 8, w * pos, h * 0.34, 210);
+          lamp.addColorStop(0, 'rgba(240, 202, 145, 0.75)');
+          lamp.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
+        });
+      } else {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#222120'); g.addColorStop(0.5, '#34302b'); g.addColorStop(1, '#1a1816');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+        for (let x = 0; x < w; x += 96) {
+          ctx.fillStyle = 'rgba(212, 181, 141, 0.08)';
+          ctx.fillRect(x + 8, h * 0.28, 80, h * 0.44);
+          ctx.strokeStyle = 'rgba(212, 181, 141, 0.25)';
+          ctx.strokeRect(x + 8, h * 0.28, 80, h * 0.44);
+        }
+      }
+
+      // Лёгкий дым/пар
+      for (let i = 0; i < 16; i++) {
+        const sx = (i * 197) % w;
+        const sy = h * 0.35 + (i % 4) * 55;
+        const p = ctx.createRadialGradient(sx, sy, 10, sx, sy, 150);
+        p.addColorStop(0, 'rgba(255, 244, 230, 0.09)');
+        p.addColorStop(1, 'rgba(255, 244, 230, 0)');
+        ctx.fillStyle = p; ctx.fillRect(0, 0, w, h);
+      }
+
+      const texture = new THREE.CanvasTexture(cv);
+      texture.minFilter = THREE.LinearFilter;
+      return texture;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof THREE === 'undefined') return;
+
+      const stage = document.getElementById('tourStage');
+      const shell = document.getElementById('tourShell');
+      const canvas = document.getElementById('tourCanvas');
+      const guard = document.getElementById('tourGuard');
+      const hotspotsLayer = document.getElementById('hotspotsLayer');
+      const sceneLabel = document.getElementById('tourSceneLabel');
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(72, stage.clientWidth / stage.clientHeight, 1, 1100);
+      camera.target = new THREE.Vector3(0, 0, 0);
+
+      const geometry = new THREE.SphereGeometry(500, 48, 32);
+      geometry.scale(-1, 1, 1);
+
+      const textureCache = {};
+      let currentSceneKey = 'steam';
+      textureCache.steam = createProceduralPanorama('steam');
+
+      const material = new THREE.MeshBasicMaterial({ map: textureCache.steam });
+      const sphere = new THREE.Mesh(geometry, material);
+      scene.add(sphere);
+
+      let lon = 0, lat = 0;
+      let isInteractive = false;
+      let isDragging = false;
+      let autoRotate = true;
+      let startX = 0, startY = 0, startLon = 0, startLat = 0;
+      let hotspotEls = [];
+
+      function setInteractive(active) {
+        isInteractive = active;
+        stage.classList.toggle('interactive', active);
+        guard.classList.toggle('hidden', active);
+      }
+
+      document.getElementById('startTourBtn').addEventListener('click', () => setInteractive(true));
+      document.getElementById('exitTouchBtn').addEventListener('click', () => setInteractive(false));
+
+      function buildHotspots(key) {
+        hotspotsLayer.innerHTML = '';
+        hotspotEls = [];
+        const cfg = SCENES[key];
+        if (!cfg) return;
+
+        cfg.hotspots.forEach((h) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hotspot';
+          btn.textContent = h.label;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            switchScene(h.target);
+          });
+          hotspotsLayer.appendChild(btn);
+          hotspotEls.push({ el: btn, lon: h.lon, lat: h.lat });
+        });
+      }
+
+      function switchScene(key) {
+        if (!SCENES[key]) return;
+        currentSceneKey = key;
+        if (!textureCache[key]) textureCache[key] = createProceduralPanorama(key);
+        material.map = textureCache[key];
+        material.needsUpdate = true;
+        sceneLabel.textContent = SCENES[key].title;
+        buildHotspots(key);
+
+        document.querySelectorAll('.scene-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.scene === key);
+        });
+      }
+
+      buildHotspots('steam');
+
+      document.querySelectorAll('.scene-tab').forEach((tab) => {
+        tab.addEventListener('click', () => switchScene(tab.dataset.scene));
+      });
+
+      // Загрузка собственной 360° панорамы
+      document.getElementById('panoUploadInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        new THREE.TextureLoader().load(url, (tex) => {
+          material.map = tex;
+          material.needsUpdate = true;
+          sceneLabel.textContent = `Ваша 360°-панорама: ${file.name}`;
+          hotspotsLayer.innerHTML = '';
+          hotspotEls = [];
+          setInteractive(true);
+        });
+      });
+
+      // Управление камерой
+      stage.addEventListener('pointerdown', (e) => {
+        if (!isInteractive || e.target.closest('button')) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLon = lon;
+        startLat = lat;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        lon = (startX - e.clientX) * 0.18 + startLon;
+        lat = Math.max(-75, Math.min(75, (e.clientY - startY) * 0.18 + startLat));
+      });
+
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      document.getElementById('btnAutoRotate').addEventListener('click', (e) => {
+        autoRotate = !autoRotate;
+        e.currentTarget.classList.toggle('active', autoRotate);
+      });
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        camera.fov = Math.max(40, camera.fov - 8);
+        camera.updateProjectionMatrix();
+      });
+
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        camera.fov = Math.min(95, camera.fov + 8);
+        camera.updateProjectionMatrix();
+      });
+
+      document.getElementById('btnFullscreen').addEventListener('click', () => {
+        const entering = !shell.classList.contains('is-fullscreen');
+        shell.classList.toggle('is-fullscreen', entering);
+        document.body.style.overflow = entering ? 'hidden' : '';
+        if (entering) setInteractive(true);
+        handleResize();
+      });
+
+      function handleResize() {
+        const w = stage.clientWidth || 320;
+        const h = stage.clientHeight || 360;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      }
+
+      new ResizeObserver(handleResize).observe(stage);
+      handleResize();
+
+      function sphericalToVec(degLon, degLat, r = 420) {
+        const phi = THREE.MathUtils.degToRad(90 - degLat);
+        const theta = THREE.MathUtils.degToRad(degLon);
+        return new THREE.Vector3(
+          r * Math.sin(phi) * Math.cos(theta),
+          r * Math.cos(phi),
+          r * Math.sin(phi) * Math.sin(theta)
+        );
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (autoRotate && !isDragging) lon += 0.08;
+
+        const target = sphericalToVec(lon, lat, 500);
+        camera.lookAt(target);
+        renderer.render(scene, camera);
+
+        const w = stage.clientWidth;
+        const h = stage.clientHeight;
+        hotspotEls.forEach((item) => {
+          const vec = sphericalToVec(item.lon, item.lat, 400).project(camera);
+          if (vec.z > 1) {
+            item.el.style.display = 'none';
+          } else {
+            item.el.style.display = 'inline-flex';
+            item.el.style.left = `${(vec.x * 0.5 + 0.5) * w}px`;
+            item.el.style.top = `${(-vec.y * 0.5 + 0.5) * h}px`;
+          }
+        });
+      }
+
+      animate();
+    });
+  </script>
+</body>
+</html>
