@@ -3,30 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#121212" />
-  <title>SAQ — Сакский банный комплекс | Алматы</title>
-  <meta name="description" content="Сакская баня SAQ под Алматы: живой пар на дровах, пармастер, горячий чан, ледяная купель и отдых на природе. 3D рум-тур и онлайн-бронирование." />
+  <meta name="theme-color" content="#0D0C0B" />
+  <title>SAQ — Сақ монша кешені | Сакский банный комплекс, Алматы</title>
+  <meta name="description" content="Сакский банный комплекс SAQ в Алматы (Талгарский район): живой пар на дровах, ритуалы парения, горячий чан, национальная кухня, 3D рум-тур и онлайн-бронирование." />
 
+  <!-- Google Fonts: Cormorant Garamond + Manrope -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
   <style>
+    /* =========================================================================
+       DESIGN TOKENS — SAQ ETHNO-LUXURY (AMAN RESORTS AESTHETIC)
+       ========================================================================= */
     :root {
-      --bg: #121212;
-      --bg-elevated: #191919;
-      --bg-card: #1d1c1a;
-      --gold: #d4b58d;
-      --gold-soft: rgba(212, 181, 141, 0.16);
-      --gold-border: rgba(212, 181, 141, 0.28);
-      --text: #f5f1ea;
-      --text-muted: #aba398;
-      --danger: #e06c6c;
-      --radius: 16px;
-      --container: 1200px;
-      --header-h: 72px;
+      --bg: #0D0C0B;
+      --surface-1: #151412;
+      --surface-2: #1B1916;
+      --surface-3: #23201C;
+      --gold: #D4B58D;
+      --gold-light: #E7CEAA;
+      --gold-dim: rgba(212, 181, 141, 0.14);
+      --border: rgba(212, 181, 141, 0.18);
+      --border-strong: rgba(212, 181, 141, 0.42);
+      --text: #F3EDE2;
+      --muted: #9A9185;
+      --danger: #D97373;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --header-h: 76px;
+      --container: 1220px;
+      --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -38,327 +51,467 @@
     html {
       scroll-behavior: smooth;
       overflow-x: clip;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 1.65;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
       overflow-x: clip;
       min-height: 100dvh;
-      padding-bottom: calc(70px + var(--safe-bottom));
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(74px + var(--safe-bottom));
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       body { padding-bottom: 0; }
     }
 
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.15;
+    body.lock-scroll {
+      overflow: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    img { max-width: 100%; display: block; }
+    h1, h2, h3, h4, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon-sm { width: 15px; height: 15px; }
+    .icon-lg { width: 22px; height: 22px; }
 
     .container {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 clamp(16px, 4vw, 32px);
+      padding: 0 clamp(18px, 4vw, 40px);
     }
 
-    /* Buttons */
+    /* =========================================================================
+       SCROLL REVEAL ANIMATIONS
+       ========================================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =========================================================================
+       BUTTONS
+       ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       min-height: 48px;
-      padding: 12px 24px;
+      padding: 12px 26px;
       border-radius: 999px;
       border: 1px solid transparent;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
       white-space: nowrap;
       touch-action: manipulation;
+      transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.2s var(--ease);
     }
 
     .btn:active { transform: scale(0.98); }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #141210;
+    .btn-gold {
+      background-color: var(--gold);
+      color: #0D0C0B;
       font-weight: 600;
     }
 
-    .btn-primary:hover { background: #e1c6a3; }
+    .btn-gold:hover {
+      background-color: var(--gold-light);
+    }
 
     .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
-      border-color: var(--gold-border);
+      background-color: rgba(212, 181, 141, 0.04);
+      border-color: var(--border-strong);
       color: var(--text);
     }
 
     .btn-outline:hover {
+      background-color: var(--gold-dim);
       border-color: var(--gold);
-      background: var(--gold-soft);
+      color: var(--gold-light);
     }
 
     .btn-ghost {
-      background: transparent;
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--text-muted);
-      min-height: 40px;
-      padding: 8px 16px;
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+      min-height: 44px;
+      padding: 10px 18px;
       font-size: 13px;
     }
 
     .btn-ghost:hover {
+      border-color: var(--border-strong);
       color: var(--text);
-      border-color: var(--gold-border);
     }
 
-    /* Header */
+    /* =========================================================================
+       HEADER & MOBILE DRAWER
+       ========================================================================= */
     .header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 90;
-      height: var(--header-h);
-      background: rgba(18, 18, 18, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(212, 181, 141, 0.14);
+      padding-top: var(--safe-top);
+      background: rgba(13, 12, 11, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      height: 100%;
+      height: var(--header-h);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 20px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
       flex-shrink: 0;
     }
 
-    .brand-logo-img {
+    .brand-img {
       height: 44px;
       width: auto;
       object-fit: contain;
+      display: none;
     }
 
     .brand-svg {
-      height: 44px;
+      height: 46px;
       width: auto;
-      display: block;
     }
 
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 28px;
-      font-size: 13px;
-      letter-spacing: 0.06em;
+      gap: 30px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .nav-desktop a:hover { color: var(--gold); }
+    .nav-desktop a {
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
 
-    .header-actions {
+    .nav-desktop a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .nav-desktop a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .desktop-only { display: none; }
 
-    .burger {
+    .burger-btn {
       width: 46px;
       height: 46px;
       border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--gold);
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       cursor: pointer;
     }
 
-    .burger span {
-      width: 20px;
-      height: 1.5px;
-      background: var(--gold);
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-
-    .burger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-    .burger.active span:nth-child(2) { opacity: 0; }
-    .burger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .nav-desktop { display: flex; }
       .desktop-only { display: inline-flex; }
-      .burger { display: none; }
+      .burger-btn { display: none; }
     }
 
-    /* Mobile Drawer */
+    /* Fullscreen Mobile Drawer */
     .mobile-drawer {
       position: fixed;
       inset: 0;
-      z-index: 85;
-      background: rgba(14, 14, 14, 0.98);
-      backdrop-filter: blur(18px);
+      z-index: 100;
+      background: rgba(13, 12, 11, 0.98);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 24px;
-      padding: 24px;
+      padding: calc(var(--safe-top) + 20px) 24px calc(var(--safe-bottom) + 28px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.3s var(--ease), visibility 0.3s var(--ease);
     }
 
     .mobile-drawer.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
-    .mobile-drawer a.drawer-link {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      color: var(--text);
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .mobile-drawer a.drawer-link:hover { color: var(--gold); }
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      margin: 28px 0;
+    }
 
-    /* Hero */
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 30px;
+      color: var(--text);
+      border-bottom: 1px solid rgba(212, 181, 141, 0.1);
+    }
+
+    .drawer-nav a:hover { color: var(--gold); }
+
+    .drawer-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       HERO SECTION (100dvh)
+       ========================================================================= */
     .hero {
       position: relative;
       min-height: 100dvh;
       display: flex;
       align-items: center;
-      padding: calc(var(--header-h) + 36px) 0 64px;
+      padding: calc(var(--header-h) + var(--safe-top) + 40px) 0 64px;
       overflow: hidden;
       background:
-        radial-gradient(circle at 20% 25%, rgba(212, 181, 141, 0.16), transparent 55%),
-        radial-gradient(circle at 80% 75%, rgba(168, 95, 42, 0.14), transparent 50%),
-        linear-gradient(180deg, #161412 0%, #121212 100%);
+        radial-gradient(ellipse 70% 55% at 75% 22%, rgba(212, 181, 141, 0.13), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 18% 82%, rgba(162, 108, 56, 0.11), transparent 65%),
+        linear-gradient(180deg, #13110F 0%, #0D0C0B 100%);
     }
 
-    .hero-bg {
+    /* Subtle geometric ethno-luxury background contour */
+    .hero-ornament {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(rgba(212, 181, 141, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 181, 141, 0.08) 1px, transparent 1px);
+      background-size: 96px 96px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 10%, transparent 80%);
+    }
+
+    .hero-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.42;
       z-index: 0;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease);
     }
 
-    .hero::after {
-      content: "";
+    .hero-bg-img.loaded {
+      opacity: 0.42;
+    }
+
+    .hero-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(18,18,18,0.68) 0%, rgba(18,18,18,0.52) 45%, #121212 100%);
       z-index: 1;
+      background: linear-gradient(180deg, rgba(13, 12, 11, 0.72) 0%, rgba(13, 12, 11, 0.48) 45%, #0D0C0B 100%);
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 780px;
+      max-width: 840px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-border);
-      background: rgba(18, 18, 18, 0.65);
-      color: var(--gold);
-      font-size: 12px;
-      letter-spacing: 0.12em;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
+      color: var(--gold);
       margin-bottom: 20px;
     }
 
-    .hero h1 {
-      font-size: clamp(36px, 6.2vw, 68px);
-      margin-bottom: 18px;
-      color: var(--text);
+    .eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
     }
 
-    .hero h1 span { color: var(--gold); }
+    .hero-title {
+      font-size: clamp(36px, 5.8vw, 68px);
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 22px;
+    }
 
-    .hero-lead {
-      font-size: clamp(15px, 2vw, 18px);
-      color: #d6cfc5;
-      max-width: 620px;
-      margin-bottom: 30px;
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 1.8vw, 17.5px);
+      font-weight: 300;
+      color: #CFC7BB;
+      max-width: 600px;
+      margin-bottom: 34px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-bottom: 52px;
     }
 
-    .hero-stats {
+    @media (max-width: 480px) {
+      .hero-cta .btn { width: 100%; }
+    }
+
+    .hero-facts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      max-width: 640px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      max-width: 660px;
     }
 
-    .stat-pill {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(25, 24, 22, 0.78);
-      border: 1px solid rgba(212, 181, 141, 0.18);
-      backdrop-filter: blur(8px);
+    @media (max-width: 560px) {
+      .hero-facts { grid-template-columns: 1fr; gap: 14px; }
     }
 
-    .stat-pill strong {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 24px;
-      color: var(--gold);
+    .fact-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      color: var(--gold-light);
       line-height: 1.1;
+      margin-bottom: 4px;
     }
 
-    .stat-pill span {
-      font-size: 12px;
-      color: var(--text-muted);
+    .fact-label {
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    /* Sections */
-    section {
-      padding: clamp(56px, 8vw, 96px) 0;
+    /* =========================================================================
+       SECTIONS BASE
+       ========================================================================= */
+    .section {
+      padding: clamp(64px, 8.5vw, 112px) 0;
       scroll-margin-top: var(--header-h);
+    }
+
+    .section-surface {
+      background-color: var(--surface-1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .section-head {
@@ -366,29 +519,402 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
+      gap: 20px;
+      margin-bottom: clamp(32px, 4.5vw, 48px);
     }
 
-    .section-head h2 {
-      font-size: clamp(30px, 4.5vw, 48px);
-      margin-bottom: 8px;
+    .section-title {
+      font-size: clamp(32px, 4.6vw, 52px);
+      color: var(--text);
     }
 
-    .section-head p {
-      color: var(--text-muted);
-      max-width: 580px;
+    .section-desc {
+      color: var(--muted);
       font-size: 15px;
+      max-width: 540px;
+      margin-top: 10px;
     }
 
-    /* 3D Room Tour */
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0D0C0B;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       CABINS (5 LOCATIONS)
+       ========================================================================= */
+    .cabins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 24px;
+    }
+
+    .cabin-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .cabin-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .cabin-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(212, 181, 141, 0.16), transparent 55%),
+        linear-gradient(145deg, #211D18 0%, #12110F 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cabin-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.7s var(--ease);
+    }
+
+    .cabin-media img.loaded { opacity: 1; }
+    .cabin-card:hover .cabin-media img.loaded { transform: scale(1.04); }
+
+    .cabin-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .cabin-placeholder span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+    }
+
+    .cabin-media-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 12, 11, 0.1) 0%, rgba(21, 20, 18, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .cabin-cap {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(13, 12, 11, 0.78);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: var(--gold-light);
+    }
+
+    .cabin-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .cabin-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cabin-name {
+      font-size: 30px;
+      color: var(--text);
+    }
+
+    .cabin-rate {
+      text-align: right;
+    }
+
+    .cabin-rate strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .cabin-rate span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cabin-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .cabin-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 22px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 181, 141, 0.1);
+      font-size: 13px;
+      color: #D5CEC2;
+    }
+
+    .cabin-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cabin-features .icon {
+      color: var(--gold);
+    }
+
+    .cabin-body .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* =========================================================================
+       SERVICES SECTION (TABS + ADD TO BOOKING)
+       ========================================================================= */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .service-card.is-added {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(212, 181, 141, 0.08) 0%, var(--surface-2) 100%);
+    }
+
+    .service-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      color: var(--text);
+      line-height: 1.18;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .service-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(212, 181, 141, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-price {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .service-add-btn {
+      min-height: 42px;
+      padding: 8px 16px;
+      font-size: 12.5px;
+    }
+
+    /* =========================================================================
+       MENU SECTION (FINE DINING EDITORIAL LAYOUT)
+       ========================================================================= */
+    .menu-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 48px;
+    }
+
+    @media (min-width: 860px) {
+      .menu-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-title-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 6px;
+    }
+
+    .menu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--text);
+    }
+
+    .menu-weight {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .menu-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .menu-action {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-price {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      padding: 3px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .qty-btn:hover { background: var(--gold-dim); }
+
+    .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* =========================================================================
+       3D ROOM TOUR
+       ========================================================================= */
     .tour-shell {
       position: relative;
-      border-radius: 20px;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--gold-border);
-      background: #0d0c0b;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-strong);
+      background: #0B0A09;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
     }
 
     .tour-shell.is-fullscreen {
@@ -404,12 +930,11 @@
     .tour-stage {
       position: relative;
       width: 100%;
-      height: clamp(360px, 60vh, 620px);
+      height: clamp(380px, 60dvh, 620px);
       overflow: hidden;
-      background: #0e0d0c;
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: pan-y;
     }
 
     .tour-shell.is-fullscreen .tour-stage {
@@ -430,16 +955,74 @@
       display: block;
     }
 
+    .tour-hud-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 16;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .tour-zone-pill, .tour-controls { pointer-events: auto; }
+
+    .tour-zone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(13, 12, 11, 0.8);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(10px);
+      font-size: 12.5px;
+      color: var(--gold-light);
+      max-width: 60%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tour-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(13, 12, 11, 0.82);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-btn:hover, .ctrl-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
     .tour-guard {
       position: absolute;
       inset: 0;
-      z-index: 12;
-      background: radial-gradient(circle, rgba(18,18,18,0.35), rgba(18,18,18,0.72));
+      z-index: 14;
+      background: radial-gradient(circle, rgba(13, 12, 11, 0.3), rgba(13, 12, 11, 0.72));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       padding: 20px;
       text-align: center;
       transition: opacity 0.25s ease;
@@ -450,467 +1033,580 @@
       pointer-events: none;
     }
 
-    .tour-top-bar {
+    .tour-exit-btn {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 15;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .tour-badge, .tour-controls {
-      pointer-events: auto;
-    }
-
-    .tour-badge {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(18, 18, 18, 0.78);
-      border: 1px solid var(--gold-border);
-      backdrop-filter: blur(8px);
-      font-size: 13px;
-      color: var(--gold);
-      max-width: 60%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tour-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(18, 18, 18, 0.8);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      font-size: 16px;
-    }
-
-    .icon-btn:hover, .icon-btn.active {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .tour-exit-touch {
-      position: absolute;
-      bottom: 14px;
-      right: 14px;
-      z-index: 15;
+      bottom: 16px;
+      right: 16px;
+      z-index: 16;
       display: none;
     }
 
-    .tour-stage.interactive .tour-exit-touch { display: inline-flex; }
+    .tour-stage.interactive .tour-exit-btn { display: inline-flex; }
 
-    /* 3D Hotspots */
     .hotspots-layer {
       position: absolute;
       inset: 0;
-      z-index: 8;
+      z-index: 10;
       pointer-events: none;
       overflow: hidden;
     }
 
-    .hotspot {
+    .hotspot-btn {
       position: absolute;
       transform: translate(-50%, -50%);
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(18, 18, 18, 0.84);
+      background: rgba(13, 12, 11, 0.86);
       border: 1px solid var(--gold);
       color: var(--text);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .hotspot::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+    .hotspot-btn:hover {
       background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(212, 181, 141, 0.28);
+      color: #0D0C0B;
     }
 
-    .hotspot:hover {
-      background: var(--gold);
-      color: #141210;
-    }
-
-    .tour-bar {
+    .tour-footer-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 14px;
-      background: var(--bg-elevated);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
     }
 
-    .scene-tabs {
+    /* =========================================================================
+       SMART BOOKING SYSTEM (CALENDAR + SLOTS + STICKY SUMMARY)
+       ========================================================================= */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .booking-panel {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3.5vw, 36px);
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 8px;
-      max-width: 100%;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      flex-direction: column;
+      gap: 28px;
     }
 
-    .scene-tabs::-webkit-scrollbar { display: none; }
+    .step-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
 
-    .scene-tab {
-      flex: 0 0 auto;
+    /* Cabin Selector Pills */
+    .cabin-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .cabin-pick-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cabin-pick-btn:hover { border-color: var(--border-strong); }
+
+    .cabin-pick-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    .cabin-pick-btn strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .cabin-pick-btn span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Custom Interactive Calendar */
+    .calendar-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .cal-month {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cal-nav-btn:hover { border-color: var(--gold); }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      padding-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
       min-height: 40px;
-      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .cal-day:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .cal-day.is-today {
+      border-color: rgba(212, 181, 141, 0.35);
+    }
+
+    .cal-day.is-selected {
+      background: var(--gold);
+      color: #0D0C0B;
+      font-weight: 600;
+    }
+
+    .cal-day:disabled {
+      color: rgba(154, 145, 133, 0.28);
+      cursor: not-allowed;
+    }
+
+    /* Time Slots & Duration Pills */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+    }
+
+    .slot-btn {
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slot-btn:hover { border-color: var(--border-strong); }
+
+    .slot-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0D0C0B;
+      font-weight: 600;
+    }
+
+    .duration-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dur-btn {
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-muted);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
       font-size: 13px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .scene-tab.active, .scene-tab:hover {
+    .dur-btn:hover { border-color: var(--border-strong); color: var(--text); }
+
+    .dur-btn.active {
+      background: var(--gold-dim);
       border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 600;
     }
 
-    /* Cabins Grid */
-    .cabins-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-      gap: 20px;
-    }
-
-    .cabin-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(212, 181, 141, 0.16);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .cabin-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-border);
-    }
-
-    .cabin-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 75% 25%, rgba(212, 181, 141, 0.24), transparent 55%),
-        linear-gradient(135deg, #27221d 0%, #151412 100%);
+    /* Guests Stepper */
+    .guests-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .cabin-media img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .cabin-fallback-mark {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      letter-spacing: 0.18em;
-      color: rgba(212, 181, 141, 0.35);
-      text-transform: uppercase;
-      z-index: 0;
-    }
-
-    .cabin-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(18, 18, 18, 0.78);
-      border: 1px solid var(--gold-border);
-      font-size: 12px;
-      color: var(--gold);
-      backdrop-filter: blur(6px);
-    }
-
-    .cabin-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-    }
-
-    .cabin-top {
-      display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
 
-    .cabin-top h3 {
-      font-size: 26px;
-      color: var(--text);
-    }
-
-    .cabin-price {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .cabin-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .cabin-tags {
+    .guests-controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 4px;
+      align-items: center;
+      gap: 14px;
     }
 
-    .chip {
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #d6cfc5;
+    .guest-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
 
-    /* Booking */
-    .booking-wrap {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: clamp(20px, 4vw, 36px);
-    }
+    .guest-btn:hover { border-color: var(--gold); }
 
-    @media (min-width: 900px) {
-      .booking-wrap { grid-template-columns: 1.35fr 0.85fr; }
-    }
-
-    .form-grid {
+    /* Contact Inputs (16px strict for iOS Safari) */
+    .inputs-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
 
     @media (min-width: 600px) {
-      .form-grid { grid-template-columns: 1fr 1fr; }
-      .span-2 { grid-column: span 2; }
+      .inputs-grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
-    .field label {
-      display: block;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
+    .field-input {
       width: 100%;
       min-height: 48px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #121212;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
-      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      font-size: 16px !important;
       outline: none;
       transition: border-color 0.2s ease;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--gold);
-    }
+    .field-input::placeholder { color: var(--muted); }
+    .field-input:focus { border-color: var(--gold); }
 
-    .extras-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .extra-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #121212;
+    .form-error {
       font-size: 13px;
-      cursor: pointer;
-      user-select: none;
+      color: var(--danger);
+      display: none;
     }
 
-    .extra-check input {
-      width: 16px;
-      height: 16px;
-      min-height: auto;
-      accent-color: var(--gold);
-    }
+    .form-error.visible { display: block; }
 
-    .summary-box {
-      background: #131210;
-      border: 1px solid rgba(212, 181, 141, 0.22);
-      border-radius: 16px;
-      padding: 22px;
+    /* Sticky Summary Card */
+    .summary-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 30px);
+      position: sticky;
+      top: calc(var(--header-h) + 24px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
     }
 
-    .summary-box h3 {
-      font-size: 26px;
-      color: var(--gold);
+    .summary-title {
+      font-size: 30px;
+      color: var(--gold-light);
     }
 
-    .summary-list {
-      list-style: none;
+    .summary-rows {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
-    .summary-list li {
+    .summary-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(212, 181, 141, 0.1);
     }
 
-    .summary-list span { color: var(--text-muted); }
-    .summary-list strong { text-align: right; color: var(--text); }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row span:last-child { text-align: right; font-weight: 500; }
 
-    .booking-note {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(212, 181, 141, 0.14);
-      padding: 40px 0 32px;
-      background: #0e0e0e;
-    }
-
-    .footer-inner {
+    .summary-subblock {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .summary-subhead {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .summary-item {
+      display: flex;
       align-items: center;
-      gap: 20px;
-    }
-
-    .footer-meta {
+      justify-content: space-between;
+      gap: 10px;
       font-size: 13px;
-      color: var(--text-muted);
-      max-width: 440px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(13, 12, 11, 0.55);
+      border: 1px solid rgba(212, 181, 141, 0.12);
     }
 
-    .footer-links {
+    .summary-item-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-item-name {
+      display: block;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .summary-item-price {
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .remove-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      color: var(--danger);
+      border-color: rgba(217, 115, 115, 0.35);
+    }
+
+    .summary-total {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-strong);
       display: flex;
-      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-total-label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .summary-total-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    /* =========================================================================
+       FOOTER & MOBILE QUICK BAR
+       ========================================================================= */
+    .footer {
+      background: #0A0908;
+      border-top: 1px solid var(--border);
+      padding: 56px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-col-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    /* Mobile Bottom Quick Bar */
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .photo-tester-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    .photo-tester-link:hover { color: var(--gold); }
+
+    /* Fixed Mobile Bottom Bar */
     .mobile-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 80;
+      z-index: 85;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 10px 12px calc(10px + var(--safe-bottom));
-      background: rgba(16, 16, 16, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(212, 181, 141, 0.2);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      background: rgba(13, 12, 11, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-strong);
     }
 
     .mobile-bar a {
-      min-height: 44px;
+      min-height: 48px;
       border-radius: 12px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      gap: 3px;
+      font-size: 11px;
       font-weight: 500;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
     }
 
     .mobile-bar a.primary {
       background: var(--gold);
-      color: #141210;
-      border-color: var(--gold);
+      color: #0D0C0B;
       font-weight: 600;
     }
 
-    @media (min-width: 900px) {
+    @media (min-width: 960px) {
       .mobile-bar { display: none; }
     }
 
-    /* Modal for local photo preview */
+    /* =========================================================================
+       MODALS
+       ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 250;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -925,561 +1621,1137 @@
       max-width: 520px;
       max-height: 88dvh;
       overflow-y: auto;
-      background: var(--bg-elevated);
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 24px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
     }
 
     .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
-
-    .modal-head h3 { font-size: 26px; color: var(--gold); }
 
     .upload-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       margin-top: 14px;
     }
 
-    .upload-item {
+    .upload-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #121212;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
       font-size: 13px;
+      cursor: pointer;
     }
 
-    .upload-item input[type="file"] { display: none; }
+    .upload-row input { display: none; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- =======================================================================
+       HEADER
+       ======================================================================= -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="SAQ Сакский банный комплекс">
-        <img id="headerLogoImg" class="brand-logo-img" alt="SAQ" style="display:none;" />
-        <svg id="headerLogoSvg" class="brand-svg" viewBox="0 0 220 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <text x="110" y="34" text-anchor="middle" fill="#D4B58D" font-family="Montserrat, sans-serif" font-size="34" font-weight="400" letter-spacing="10">SAQ</text>
-          <line x1="26" y1="43" x2="98" y2="43" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.7" />
-          <polygon points="110,38.5 114.5,43 110,47.5 105.5,43" fill="none" stroke="#D4B58D" stroke-width="1" />
-          <line x1="122" y1="43" x2="194" y2="43" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.7" />
-          <text x="110" y="56" text-anchor="middle" fill="#D4B58D" font-family="Montserrat, sans-serif" font-size="8.2" letter-spacing="2.1">САҚ МОНША КЕШЕНІ</text>
-          <text x="110" y="65" text-anchor="middle" fill="#9E9487" font-family="Montserrat, sans-serif" font-size="6.4" letter-spacing="1.6">САКСКИЙ БАННЫЙ КОМПЛЕКС</text>
+      <a href="#hero" class="brand" aria-label="SAQ — Сакский банный комплекс">
+        <img id="headerLogoImg" class="brand-img" alt="SAQ" />
+        <svg id="headerLogoSvg" class="brand-svg" viewBox="0 0 240 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <text x="120" y="33" text-anchor="middle" fill="#D4B58D" font-family="Manrope, sans-serif" font-weight="300" font-size="32" letter-spacing="15">SAQ</text>
+          <line x1="22" y1="44" x2="108" y2="44" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.75" />
+          <polygon points="120,39.5 124.5,44 120,48.5 115.5,44" stroke="#D4B58D" stroke-width="1" fill="none" />
+          <line x1="132" y1="44" x2="218" y2="44" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.75" />
+          <text x="120" y="59" text-anchor="middle" fill="#D4B58D" font-family="Manrope, sans-serif" font-weight="400" font-size="8.8" letter-spacing="3.6">САҚ МОНША КЕШЕНІ</text>
+          <text x="120" y="70" text-anchor="middle" fill="#9A9185" font-family="Manrope, sans-serif" font-weight="400" font-size="6.6" letter-spacing="2.6">САКСКИЙ БАННЫЙ КОМПЛЕКС</text>
         </svg>
       </a>
 
-      <nav class="nav-desktop">
+      <nav class="nav-desktop" aria-label="Основная навигация">
         <a href="#tour">3D-тур</a>
-        <a href="#cabins">Бани</a>
-        <a href="#booking">Бронирование</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#cabins">Срубы</a>
+        <a href="#services">Услуги</a>
+        <a href="#menu">Меню</a>
+        <a href="#booking">Бронь</a>
       </nav>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-ghost desktop-only" id="openPhotosBtn">Мои фото</button>
-        <a href="#booking" class="btn btn-primary desktop-only">Забронировать</a>
-        <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
-          <span></span><span></span><span></span>
+      <div class="header-right">
+        <a href="#booking" class="btn btn-gold desktop-only">Забронировать</a>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-label="Открыть меню">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#tour" class="drawer-link">3D рум-тур</a>
-    <a href="#cabins" class="drawer-link">Наши бани</a>
-    <a href="#booking" class="drawer-link">Бронирование</a>
-    <a href="#contacts" class="drawer-link">2ГИС и контакты</a>
-    <button type="button" class="btn btn-outline" id="openPhotosMobileBtn">Примерить свои фото</button>
-    <a href="#booking" class="btn btn-primary drawer-close">Забронировать баню</a>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="serif" style="font-size:26px; color:var(--gold); letter-spacing:0.2em;">SAQ</span>
+      <button type="button" class="burger-btn" id="closeDrawerBtn" aria-label="Закрыть меню">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#tour" class="drawer-link">3D Рум-тур <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#cabins" class="drawer-link">Срубы комплекса <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#services" class="drawer-link">Услуги и парение <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#menu" class="drawer-link">Меню кухни <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#booking" class="drawer-link">Бронирование <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+    </nav>
+    <div class="drawer-footer">
+      <a href="#booking" class="btn btn-gold drawer-link">Забронировать сруб</a>
+      <a id="drawer2Gis" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Построить маршрут в 2ГИС
+      </a>
+    </div>
   </div>
 
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <img id="heroBgImg" class="hero-bg" alt="Сакский банный комплекс SAQ" style="display:none;" />
-    <div class="container hero-content">
-      <div class="eyebrow">Алматы • Талгарский район</div>
-      <h1>Отдых, который нужен каждому: <span>сакская баня, парение, чан и природа</span></h1>
-      <p class="hero-lead">
-        Живой пар на дровах, опытный пармастер, горячий чан под открытым небом и ледяная купель.
-        Осмотрите пространство в интерактивном 3D-туре и забронируйте подходящий сруб для своей компании.
+  <!-- =======================================================================
+       1. HERO SECTION
+       ======================================================================= -->
+  <section class="hero" id="hero">
+    <div class="hero-ornament"></div>
+    <img id="heroBgImg" class="hero-bg-img" alt="Сакский банный комплекс SAQ" />
+    <div class="hero-vignette"></div>
+
+    <div class="container hero-inner">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>Алматы / Талгарский район</span>
+      </div>
+
+      <h1 class="hero-title">
+        Отдых, который нужен каждому: <em>сакская баня, парение, чан и природа</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Живой пар на дровах, авторские ритуалы пармастеров, горячий чан с горными травами и национальная кухня в приватных срубах у подножия гор.
       </p>
+
       <div class="hero-cta">
-        <a href="#tour" class="btn btn-primary">Смотреть 3D рум-тур</a>
-        <a href="#booking" class="btn btn-outline">Забронировать</a>
+        <a href="#booking" class="btn btn-gold">
+          Забронировать
+          <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#tour" class="btn btn-outline">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Смотреть рум-тур
+        </a>
       </div>
-      <div class="hero-stats">
-        <div class="stat-pill">
-          <strong>До 40 гостей</strong>
-          <span>Просторные срубы и зоны отдыха</span>
+
+      <div class="hero-facts">
+        <div>
+          <div class="fact-value tabular">До 40 гостей</div>
+          <div class="fact-label">Просторные залы без тесноты</div>
         </div>
-        <div class="stat-pill">
-          <strong>5 срубов</strong>
-          <span>Берел, Тангалы, Иссык, Уйгарак, Елеке Сазы</span>
+        <div>
+          <div class="fact-value tabular">5 срубов</div>
+          <div class="fact-label">Полная приватность для компании</div>
         </div>
-        <div class="stat-pill">
-          <strong>100% на дровах</strong>
-          <span>Мягкий сакский пар и травяные сборы</span>
+        <div>
+          <div class="fact-value">100% на дровах</div>
+          <div class="fact-label">Мягкий живой сакский пар</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3D Room Tour -->
-  <section id="tour">
+  <!-- =======================================================================
+       2. CABINS (5 LOCATIONS)
+       ======================================================================= -->
+  <section class="section" id="cabins">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
-          <h2>Интерактивный 3D рум-тур</h2>
-          <p>Вращайте панораму на 360° и переходите по точкам внутри комплекса. Можно также загрузить вашу собственную 360°-панораму.</p>
-        </div>
-        <label class="btn btn-outline" style="cursor:pointer;">
-          Загрузить своё 360° фото
-          <input type="file" id="panoUploadInput" accept="image/*" style="display:none;" />
-        </label>
-      </div>
-
-      <div class="tour-shell" id="tourShell">
-        <div class="tour-stage" id="tourStage">
-          <canvas id="tourCanvas"></canvas>
-          <div class="hotspots-layer" id="hotspotsLayer"></div>
-
-          <div class="tour-top-bar">
-            <div class="tour-badge" id="tourSceneLabel">Сакская парная на дровах</div>
-            <div class="tour-controls">
-              <button type="button" class="icon-btn active" id="btnAutoRotate" title="Автовращение">⟳</button>
-              <button type="button" class="icon-btn" id="btnZoomIn" title="Приблизить">+</button>
-              <button type="button" class="icon-btn" id="btnZoomOut" title="Отдалить">−</button>
-              <button type="button" class="icon-btn" id="btnFullscreen" title="Во весь экран">⛶</button>
-            </div>
-          </div>
-
-          <div class="tour-guard" id="tourGuard">
-            <button type="button" class="btn btn-primary" id="startTourBtn">Коснитесь для обзора 360°</button>
-            <span style="font-size:13px; color:#d6cfc5;">Скролл страницы защищён от случайных касаний</span>
-          </div>
-
-          <button type="button" class="btn btn-outline tour-exit-touch" id="exitTouchBtn">Завершить обзор</button>
-        </div>
-
-        <div class="tour-bar">
-          <div class="scene-tabs" id="sceneTabs">
-            <button type="button" class="scene-tab active" data-scene="steam">Сакская парная</button>
-            <button type="button" class="scene-tab" data-scene="vat">Чан и купель</button>
-            <button type="button" class="scene-tab" data-scene="lounge">Комната отдыха</button>
-            <button type="button" class="scene-tab" data-scene="locker">Раздевалка</button>
-          </div>
-          <span style="font-size:12px; color:var(--text-muted);">Кликайте по золотым меткам внутри тура</span>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Приватные локации</span></div>
+          <h2 class="section-title">Срубы комплекса</h2>
+          <p class="section-desc">Пять отдельных банных резиденций с сакской парной, горячим чаном, ледяной купелью и просторной комнатой отдыха.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Cabins -->
-  <section id="cabins">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2>Срубы комплекса SAQ</h2>
-          <p>Выберите формат под вашу компанию — от камерного семейного отдыха до больших встреч и праздников.</p>
-        </div>
-      </div>
       <div class="cabins-grid" id="cabinsGrid"></div>
     </div>
   </section>
 
-  <!-- Booking -->
-  <section id="booking">
+  <!-- =======================================================================
+       3. ADDITIONAL SERVICES & STEAMING RITUALS
+       ======================================================================= -->
+  <section class="section section-surface" id="services">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
-          <h2>Онлайн-бронирование</h2>
-          <p>Оставьте параметры визита — заявка сразу откроется в WhatsApp с готовым текстом для быстрого подтверждения времени.</p>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Традиции и SPA</span></div>
+          <h2 class="section-title">Дополнительные услуги и парение</h2>
+          <p class="section-desc">Добавьте ритуалы пармастера, горячий чан или веники — они сразу отразятся в расчёте вашей брони.</p>
         </div>
+        <div class="tabs" id="serviceTabs"></div>
       </div>
 
-      <div class="booking-wrap">
-        <form id="bookingForm" class="form-grid">
-          <div class="field span-2">
-            <label for="cabinSelect">Выберите сруб</label>
-            <select id="cabinSelect" required></select>
-          </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
 
-          <div class="field">
-            <label for="dateInput">Дата посещения</label>
-            <input type="date" id="dateInput" required />
-          </div>
+  <!-- =======================================================================
+       4. KITCHEN & TEA ROOM MENU
+       ======================================================================= -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Гастрономия</span></div>
+          <h2 class="section-title">Меню кухни и чайной</h2>
+          <p class="section-desc">Оформите предзаказ блюд и самовара — мы подадим горячее к вашему столу точно после парной.</p>
+        </div>
+        <div class="tabs" id="menuTabs"></div>
+      </div>
 
-          <div class="field">
-            <label for="slotSelect">Время / слот</label>
-            <select id="slotSelect" required>
-              <option value="Дневной (12:00 – 18:00)">Дневной (12:00 – 18:00)</option>
-              <option value="Вечерний (19:00 – 01:00)">Вечерний (19:00 – 01:00)</option>
-              <option value="Уточнить удобное время">Уточнить удобное время</option>
-            </select>
-          </div>
+      <div class="menu-list" id="menuList"></div>
+    </div>
+  </section>
 
-          <div class="field">
-            <label for="guestsInput">Количество гостей</label>
-            <input type="number" id="guestsInput" min="1" max="40" value="8" required />
-          </div>
+  <!-- =======================================================================
+       5. INTERACTIVE 3D ROOM TOUR
+       ======================================================================= -->
+  <section class="section section-surface" id="tour">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Виртуальный визит</span></div>
+          <h2 class="section-title">Интерактивный 3D рум-тур</h2>
+          <p class="section-desc">Осмотрите ключевые зоны комплекса в 360° или загрузите собственную панораму с устройства.</p>
+        </div>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Загрузить 360° фото
+          <input type="file" id="panoUploadInput" accept="image/*" style="display:none;" />
+        </label>
+      </div>
 
-          <div class="field">
-            <label for="nameInput">Ваше имя</label>
-            <input type="text" id="nameInput" placeholder="Как к вам обращаться" required />
-          </div>
+      <div class="tour-shell reveal" id="tourShell">
+        <div class="tour-stage" id="tourStage">
+          <canvas id="tourCanvas"></canvas>
+          <div class="hotspots-layer" id="hotspotsLayer"></div>
 
-          <div class="field span-2">
-            <label for="phoneInput">Телефон / WhatsApp</label>
-            <input type="tel" id="phoneInput" placeholder="+7 (7__) ___-__-__" required />
-          </div>
+          <div class="tour-hud-top">
+            <div class="tour-zone-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span id="tourSceneLabel">Сакская парная</span>
+            </div>
 
-          <div class="field span-2">
-            <label>Дополнительно</label>
-            <div class="extras-row">
-              <label class="extra-check"><input type="checkbox" value="Горячий чан" checked /> Горячий чан</label>
-              <label class="extra-check"><input type="checkbox" value="Услуги пармастера" checked /> Пармастер</label>
-              <label class="extra-check"><input type="checkbox" value="Самовар и чай" /> Самовар и чай</label>
-              <label class="extra-check"><input type="checkbox" value="Кухня / сырне" /> Кухня</label>
+            <div class="tour-controls">
+              <button type="button" class="ctrl-btn active" id="btnAutoRotate" aria-label="Автовращение" title="Автовращение">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              </button>
+              <button type="button" class="ctrl-btn" id="btnZoomIn" aria-label="Приблизить" title="Приблизить">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+              <button type="button" class="ctrl-btn" id="btnZoomOut" aria-label="Отдалить" title="Отдалить">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+              <button type="button" class="ctrl-btn" id="btnFullscreen" aria-label="На весь экран" title="На весь экран">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="span-2">
-            <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку в WhatsApp</button>
+          <!-- Mobile Scroll Guard -->
+          <div class="tour-guard" id="tourGuard">
+            <button type="button" class="btn btn-gold" id="startTourBtn">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Начать обзор 360°
+            </button>
+            <span style="font-size:12.5px; color:#CFC7BB;">Защита от случайного перехвата скролла</span>
           </div>
+
+          <button type="button" class="btn btn-outline tour-exit-btn" id="exitTourBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Завершить обзор
+          </button>
+        </div>
+
+        <div class="tour-footer-bar">
+          <div class="tabs" id="tourTabs">
+            <button type="button" class="tab-btn active" data-scene="steam">Сакская парная</button>
+            <button type="button" class="tab-btn" data-scene="vat">Чан и купель</button>
+            <button type="button" class="tab-btn" data-scene="lounge">Комната отдыха</button>
+            <button type="button" class="tab-btn" data-scene="locker">Раздевалка</button>
+          </div>
+          <span style="font-size:12px; color:var(--muted);">Переходите между зонами по точкам внутри тура</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       6. SMART BOOKING SYSTEM
+       ======================================================================= -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Онлайн-запись</span></div>
+          <h2 class="section-title">Бронирование визита</h2>
+          <p class="section-desc">Выберите дату в календаре, время заезда и длительность. Парную и горячий чан подготовим точно к вашему приезду.</p>
+        </div>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Left: Interactive Controls -->
+        <form id="bookingForm" class="booking-panel" novalidate>
+          <!-- Step 1: Cabin -->
+          <div>
+            <div class="step-label"><span>01 / Выберите сруб</span></div>
+            <div class="cabin-picker" id="cabinPicker"></div>
+          </div>
+
+          <!-- Step 2: Custom Calendar -->
+          <div>
+            <div class="step-label">
+              <span>02 / Дата посещения</span>
+              <span id="selectedDateBadge" style="color:var(--text); letter-spacing:0.04em; text-transform:none;">—</span>
+            </div>
+            <div class="calendar-box">
+              <div class="cal-head">
+                <div class="cal-month" id="calMonthTitle"></div>
+                <div class="cal-nav">
+                  <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Предыдущий месяц">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Следующий месяц">
+                    <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="cal-weekdays">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div class="cal-days tabular" id="calDaysGrid"></div>
+            </div>
+          </div>
+
+          <!-- Step 3: Time & Duration -->
+          <div>
+            <div class="step-label">
+              <span>03 / Время заезда и длительность</span>
+              <span id="selectedIntervalBadge" class="tabular" style="color:var(--gold-light); letter-spacing:0.04em; text-transform:none;">—</span>
+            </div>
+            <div class="slots-grid tabular" id="timeSlotsGrid" style="margin-bottom:14px;"></div>
+            <div class="duration-grid" id="durationGrid"></div>
+          </div>
+
+          <!-- Step 4: Guests -->
+          <div>
+            <div class="step-label">
+              <span>04 / Количество гостей</span>
+              <span id="maxGuestsNote" class="tabular" style="color:var(--muted); text-transform:none; letter-spacing:0.02em;"></span>
+            </div>
+            <div class="guests-bar">
+              <span style="font-size:14px; color:var(--muted);">Гостей в компании</span>
+              <div class="guests-controls">
+                <button type="button" class="guest-btn" id="guestMinus" aria-label="Уменьшить количество гостей">
+                  <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+                <span id="guestCountVal" class="tabular" style="min-width:34px; text-align:center; font-size:17px; font-weight:600;">8</span>
+                <button type="button" class="guest-btn" id="guestPlus" aria-label="Увеличить количество гостей">
+                  <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Contact -->
+          <div>
+            <div class="step-label"><span>05 / Контактные данные</span></div>
+            <div class="inputs-grid inputs-grid-2" style="margin-bottom:14px;">
+              <input type="text" id="clientName" class="field-input" placeholder="Ваше имя" autocomplete="name" required />
+              <input type="tel" id="clientPhone" class="field-input" placeholder="+7 (7__) ___-__-__" autocomplete="tel" required />
+            </div>
+            <textarea id="clientComment" rows="2" class="field-input" placeholder="Пожелания по температуре парной, травам или подаче блюд (необязательно)" style="resize:vertical;"></textarea>
+            <div id="formError" class="form-error" style="margin-top:10px;">Пожалуйста, укажите имя и номер телефона для подтверждения брони.</div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%;">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Отправить бронь в WhatsApp
+          </button>
         </form>
 
-        <aside class="summary-box">
-          <h3>Ваша бронь</h3>
-          <ul class="summary-list" id="summaryList"></ul>
-          <p class="booking-note">
-            Парная и чан прогреваются заранее точно к вашему приезду. Администратор подтвердит наличие свободного слота в течение 10 минут.
+        <!-- Right: Sticky Live Summary -->
+        <aside class="summary-card">
+          <div class="eyebrow" style="margin-bottom:0;"><span class="eyebrow-line"></span><span>Сводка визита</span></div>
+          <h3 class="summary-title">Ваша бронь в SAQ</h3>
+
+          <div class="summary-rows">
+            <div class="summary-row"><span>Сруб</span><span id="sumCabin">—</span></div>
+            <div class="summary-row"><span>Дата</span><span id="sumDate">—</span></div>
+            <div class="summary-row"><span>Время</span><span id="sumTime" class="tabular">—</span></div>
+            <div class="summary-row"><span>Гости</span><span id="sumGuests" class="tabular">—</span></div>
+            <div class="summary-row"><span>Аренда сруба</span><span id="sumRentalPrice" class="tabular" style="color:var(--gold-light);">—</span></div>
+          </div>
+
+          <div class="summary-subblock" id="sumServicesBlock" style="display:none;">
+            <div class="summary-subhead">Выбранные услуги</div>
+            <div id="sumServicesList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
+          <div class="summary-subblock" id="sumMenuBlock" style="display:none;">
+            <div class="summary-subhead">Предзаказ по меню</div>
+            <div id="sumMenuList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
+          <div class="summary-total">
+            <span class="summary-total-label">Предварительный итог</span>
+            <span class="summary-total-val tabular" id="sumTotal">0 ₸</span>
+          </div>
+
+          <p style="font-size:12px; color:var(--muted); line-height:1.55;">
+            Точное подтверждение слота и детали предоплаты администратор направит в WhatsApp сразу после получения заявки.
           </p>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="contacts">
-    <div class="container footer-inner">
-      <div>
-        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--gold); letter-spacing:0.12em;">SAQ</div>
-        <p class="footer-meta">
-          Сакский банный комплекс • Алматинская область, Талгарский район.<br />
-          Проложите точный маршрут в 2ГИС перед выездом.
-        </p>
+  <!-- =======================================================================
+       7. CONTACTS & FOOTER
+       ======================================================================= -->
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg class="brand-svg" style="height:48px; margin-bottom:14px;" viewBox="0 0 240 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <text x="120" y="33" text-anchor="middle" fill="#D4B58D" font-family="Manrope, sans-serif" font-weight="300" font-size="32" letter-spacing="15">SAQ</text>
+            <line x1="22" y1="44" x2="108" y2="44" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.75" />
+            <polygon points="120,39.5 124.5,44 120,48.5 115.5,44" stroke="#D4B58D" stroke-width="1" fill="none" />
+            <line x1="132" y1="44" x2="218" y2="44" stroke="#D4B58D" stroke-width="0.9" stroke-opacity="0.75" />
+            <text x="120" y="59" text-anchor="middle" fill="#D4B58D" font-family="Manrope, sans-serif" font-weight="400" font-size="8.8" letter-spacing="3.6">САҚ МОНША КЕШЕНІ</text>
+            <text x="120" y="70" text-anchor="middle" fill="#9A9185" font-family="Manrope, sans-serif" font-weight="400" font-size="6.6" letter-spacing="2.6">САКСКИЙ БАННЫЙ КОМПЛЕКС</text>
+          </svg>
+          <p class="footer-text">Сакский банный комплекс в предгорьях Алматы. Живой пар на дровах, пармастера, горячий чан и национальная кухня.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Локация и график</h4>
+          <p class="footer-text">Алматинская область, Талгарский район</p>
+          <p class="footer-text">Ежедневно с 10:00 до 02:00 (по предварительной записи)</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Навигация в 2ГИС</h4>
+          <div class="footer-actions">
+            <a id="footer2GisRoute" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Построить маршрут
+            </a>
+            <a id="footer2GisReviews" href="https://2gis.kz/almaty/firm/70000001116530269/tab/reviews" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg class="icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Отзывы гостей в 2ГИС
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a id="twoGisLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener" class="btn btn-outline">Открыть в 2ГИС</a>
-        <a id="twoGisReviewsLink" href="https://2gis.kz/almaty/firm/70000001116530269/tab/reviews" target="_blank" rel="noopener" class="btn btn-ghost">Отзывы в 2ГИС</a>
+
+      <div class="footer-bottom">
+        <span>SAQ — Сақ монша кешені, Алматы</span>
+        <button type="button" class="photo-tester-link" id="openPhotoModalBtn">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Примерить свои фото
+        </button>
       </div>
     </div>
   </footer>
 
   <!-- Mobile Bottom Quick Bar -->
-  <nav class="mobile-bar" aria-label="Быстрые действия">
-    <a href="#tour">3D-тур</a>
-    <a href="#booking" class="primary">Бронь</a>
-    <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener">2ГИС</a>
+  <nav class="mobile-bar" aria-label="Быстрый доступ">
+    <a href="#tour">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>3D-тур</span>
+    </a>
+    <a href="#menu">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <span>Меню</span>
+    </a>
+    <a href="#booking" class="primary">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Бронь</span>
+    </a>
+    <a id="bottom2Gis" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>2ГИС</span>
+    </a>
   </nav>
 
-  <!-- Local Photo Preview Modal -->
+  <!-- Local Photo Tester Modal -->
   <div class="modal-backdrop" id="photoModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Примерить свои фото</h3>
-        <button type="button" class="icon-btn" id="closePhotoModal" aria-label="Закрыть">✕</button>
+        <div>
+          <h3 class="serif" style="font-size:28px; color:var(--gold-light);">Примерить свои фото</h3>
+          <p style="font-size:12.5px; color:var(--muted);">Локальный предпросмотр до загрузки файлов в папку img/</p>
+        </div>
+        <button type="button" class="ctrl-btn" id="closePhotoModal" aria-label="Закрыть">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted);">
-        Выберите фото с устройства, чтобы сразу увидеть их на сайте. Для постоянной публикации на GitHub просто положите эти файлы в папку <code>img/</code> с теми же именами.
-      </p>
       <div class="upload-list" id="uploadList"></div>
     </div>
   </div>
 
+  <!-- =======================================================================
+       JAVASCRIPT — CENTRALIZED SITE_CONFIG & INTERACTIVE LOGIC
+       ======================================================================= -->
   <script>
     // =========================================================================
-    // НАСТРОЙКИ САЙТА ДЛЯ GITHUB PAGES (меняйте номер, цены и пути к фото здесь)
+    // SITE_CONFIG — РЕДАКТИРУЙТЕ ЦЕНЫ, НОМЕР WHATSAPP, МЕНЮ И ФОТО ЗДЕСЬ
     // =========================================================================
     const SITE_CONFIG = {
-      whatsappPhone: '77000000000', // Замените на реальный номер WhatsApp без "+"
+      whatsappPhone: '77000000000', // Замените на рабочий номер WhatsApp без "+"
       twoGisUrl: 'https://2gis.kz/almaty/firm/70000001116530269',
       twoGisReviewsUrl: 'https://2gis.kz/almaty/firm/70000001116530269/tab/reviews',
-      logoImage: './img/logo.png',   // Если файла нет, автоматически отображается SVG-логотип
-      heroImage: './img/hero.jpg',   // Фоновое фото главного экрана
+      images: {
+        logo: './img/logo.png',
+        hero: './img/hero.jpg'
+      },
       cabins: [
         {
           id: 'berel',
           name: 'Берел',
-          capacity: 'До 12 гостей',
-          price: 'По запросу',
+          maxGuests: 12,
+          hourlyPrice: 35000,
+          packagePrice: 120000,
           image: './img/berel.jpg',
-          desc: 'Уютный сруб с мягким сакским паром, просторной зоной отдыха и выходом к ледяной купели.',
-          features: ['Сакская парная', 'Купель', 'Комната отдыха']
+          desc: 'Камерный сруб для семьи и близких друзей с мягким дровяным паром и приватной террасой.',
+          features: ['Сакская парная на дровах', 'Холодная купель и терраса', 'Просторная комната отдыха']
         },
         {
           id: 'tangaly',
           name: 'Тангалы',
-          capacity: 'До 15 гостей',
-          price: 'По запросу',
+          maxGuests: 15,
+          hourlyPrice: 45000,
+          packagePrice: 160000,
           image: './img/tangaly.jpg',
-          desc: 'Сбалансированный формат для дружеских встреч и семейного отдыха с горячим чаном на улице.',
-          features: ['Парная на дровах', 'Горячий чан', 'Пармастер']
+          desc: 'Сбалансированная резиденция с видом на предгорья, банным чаном и тёплой гостиной.',
+          features: ['Парная с травяным паром', 'Зона под горячий чан', 'Отдельная раздевалка']
         },
         {
           id: 'issyk',
           name: 'Иссык',
-          capacity: 'До 20 гостей',
-          price: 'По запросу',
+          maxGuests: 20,
+          hourlyPrice: 55000,
+          packagePrice: 200000,
           image: './img/issyk.jpg',
-          desc: 'Просторный комплекс с увеличенной раздевалкой, зоной застолья и полноценной парной.',
-          features: ['Большой стол', 'Купель и чан', 'Травяной пар']
+          desc: 'Просторный банный дом с большим дубовым столом, ледяной купелью и мягкой лаунж-зоной.',
+          features: ['Увеличенная сакская парная', 'Купель и зона отдыха', 'Комфортно до 20 гостей']
         },
         {
           id: 'uygarak',
           name: 'Уйгарак',
-          capacity: 'До 25 гостей',
-          price: 'По запросу',
+          maxGuests: 25,
+          hourlyPrice: 65000,
+          packagePrice: 240000,
           image: './img/uygarak.jpg',
-          desc: 'Приватное пространство для дней рождения и встреч большой компанией без посторонних.',
-          features: ['Приватная территория', 'Чан с травами', 'Пармастер']
+          desc: 'Приватный сруб для дней рождения и встреч большой компанией с панорамной верандой.',
+          features: ['Просторная парная и душевые', 'Приватная веранда и чан', 'Полноценная обеденная зона']
         },
         {
           id: 'eleke',
           name: 'Елеке Сазы',
-          capacity: 'До 40 гостей',
-          price: 'По запросу',
+          maxGuests: 40,
+          hourlyPrice: 85000,
+          packagePrice: 320000,
           image: './img/eleke.jpg',
-          desc: 'Флагманский сруб для масштабных мероприятий, корпоративов и комфортного отдыха большой группы.',
-          features: ['До 40 человек', 'Максимум пространства', 'Полный сервис']
+          desc: 'Флагманская резиденция SAQ для масштабных мероприятий, корпоративов и больших компаний.',
+          features: ['Комфортная вместимость до 40 гостей', 'Большая сакская парная', 'Максимальная приватность']
         }
+      ],
+      serviceCategories: [
+        {
+          id: 'steaming',
+          label: 'Ритуалы парения',
+          items: [
+            { id: 'srv-group-steam', name: 'Коллективное сакское парение на травах', desc: 'Аромапарение с полынью, горной мятой и чесноком для всей компании.', unit: '40 мин', price: 25000 },
+            { id: 'srv-indiv-steam', name: 'Индивидуальное авторское парение', desc: 'Глубокий прогрев вениками в четыре руки с контролем дыхания и ритма.', unit: '30 мин', price: 18000 },
+            { id: 'srv-contrast', name: 'Контрастное парение с купелью', desc: 'Интенсивный заход с последующим погружением в ледяную купель и догревом.', unit: '45 мин', price: 22000 },
+            { id: 'srv-master-all', name: 'Сопровождение пармастера на весь сеанс', desc: 'Личный мастер ведёт все заходы, готовит пар и следит за микроклиматом.', unit: 'Весь визит', price: 55000 }
+          ]
+        },
+        {
+          id: 'spa',
+          label: 'Чан и SPA',
+          items: [
+            { id: 'srv-chan-citrus', name: 'Горячий банный чан с цитрусами и хвоей', desc: 'Парение под открытым небом при 40 °C со свежей хвоей и дольками апельсина.', unit: 'Весь сеанс', price: 35000 },
+            { id: 'srv-chan-herbs', name: 'Сакский травяной чан', desc: 'Настой горной полыни, чабреца и ромашки для глубокого расслабления.', unit: 'Весь сеанс', price: 30000 },
+            { id: 'srv-scrub', name: 'Медово-солевой скраб и пилинг', desc: 'Мягкое обновление кожи на основе натурального горного мёда и морской соли.', unit: '30 мин', price: 15000 },
+            { id: 'srv-massage', name: 'Расслабляющий массаж после парной', desc: 'Снятие мышечного напряжения на разогретом теле с натуральными маслами.', unit: '45 мин', price: 20000 }
+          ]
+        },
+        {
+          id: 'brooms',
+          label: 'Веники и аксессуары',
+          items: [
+            { id: 'srv-oak', name: 'Веник дубовый отборный', desc: 'Плотный лист для глубокого нагнетания жара и долгого удержания пара.', unit: '1 шт.', price: 4500 },
+            { id: 'srv-birch', name: 'Веник берёзовый ароматный', desc: 'Классический мягкий веник с выраженным эфирным ароматом.', unit: '1 шт.', price: 4000 },
+            { id: 'srv-euc', name: 'Веник эвкалиптовый', desc: 'Насыщенный ингаляционный эффект для лёгкого дыхания в парной.', unit: '1 шт.', price: 5000 },
+            { id: 'srv-kit', name: 'Банный комплект гостя', desc: 'Мягкий халат, хлопковая простыня, тапочки и войлочная шапка.', unit: '1 гость', price: 3500 }
+          ]
+        }
+      ],
+      menuCategories: [
+        {
+          id: 'hot',
+          label: 'Горячие блюда',
+          items: [
+            { id: 'menu-syrne', name: 'Сырне из молодой баранины', weight: '2 кг', desc: 'Томлёная в казане молодая баранина с молодым картофелем, луком и зеленью.', price: 28000 },
+            { id: 'menu-kazan', name: 'Казан-кебаб с картофелем', weight: '1.5 кг', desc: 'Сочные куски мяса, обжаренные до золотистой корочки со специями.', price: 22000 },
+            { id: 'menu-kuyrdak', name: 'Куырдак по-домашнему', weight: '1 кг', desc: 'Традиционное жаркое с ароматными специями и свежим луком.', price: 16000 },
+            { id: 'menu-shashlik', name: 'Шашлык ассорти на мангале', weight: '1.2 кг', desc: 'Баранина, утка и люля-кебаб на углях с маринованным луком и лавашом.', price: 24000 }
+          ]
+        },
+        {
+          id: 'soups',
+          label: 'Супы',
+          items: [
+            { id: 'menu-sorpa', name: 'Наваристая сорпа из баранины', weight: '450 мл', desc: 'Прозрачный ароматный бульон с нежным мясом и свежей зеленью.', price: 4200 },
+            { id: 'menu-shurpa', name: 'Шурпа на костре с овощами', weight: '450 мл', desc: 'Густой суп с крупными овощами, нутом и дымным ароматом казана.', price: 4500 }
+          ]
+        },
+        {
+          id: 'tea',
+          label: 'Самовар и чаи',
+          items: [
+            { id: 'menu-samovar', name: 'Самовар на дровах с горными травами', weight: '5 л', desc: 'Душистый купаж чёрного чая, мяты, чабреца и душицы с дымком.', price: 12000 },
+            { id: 'menu-tashkent', name: 'Ташкентский чай с лимоном и мёдом', weight: '1 л', desc: 'Согревающий микс зелёного и чёрного чая со свежим лимоном.', price: 4500 },
+            { id: 'menu-seabuck', name: 'Авторский чай с облепихой и имбирём', weight: '1 л', desc: 'Витаминный настой из протёртой облепихи, корня имбиря и мёда.', price: 4800 }
+          ]
+        },
+        {
+          id: 'snacks',
+          label: 'Закуски и напитки',
+          items: [
+            { id: 'menu-baursak', name: 'Горячие баурсаки с домашним каймаком', weight: '400 г', desc: 'Пышные золотистые баурсаки, подаются с густым деревенским каймаком.', price: 3800 },
+            { id: 'menu-kumys', name: 'Кумыс натуральный', weight: '1 л', desc: 'Охлаждённый традиционный напиток с мягкой кислинкой.', price: 3500 },
+            { id: 'menu-shubat', name: 'Шубат домашний', weight: '1 л', desc: 'Насыщенный сливочный напиток из верблюжьего молока.', price: 3500 },
+            { id: 'menu-honey', name: 'Тарелка мёда, орехов и сухофруктов', weight: '500 г', desc: 'Горный мёд, грецкий орех, миндаль, курага и изюм к чаю.', price: 7500 },
+            { id: 'menu-compote', name: 'Компот из сухофруктов и ягод', weight: '1 л', desc: 'Освежающий домашний напиток без лишнего сахара.', price: 2800 }
+          ]
+        }
+      ],
+      timeSlots: ['10:00', '12:00', '14:00', '16:00', '18:00', '20:00', '22:00'],
+      durations: [
+        { id: 'h3', label: '3 часа', hours: 3, isPackage: false },
+        { id: 'h4', label: '4 часа', hours: 4, isPackage: false },
+        { id: 'h5', label: '5 часов', hours: 5, isPackage: false },
+        { id: 'h6', label: '6 часов', hours: 6, isPackage: false },
+        { id: 'day', label: 'Дневной пакет (12:00–18:00)', fixedInterval: '12:00 — 18:00', isPackage: true },
+        { id: 'eve', label: 'Вечерний пакет (19:00–01:00)', fixedInterval: '19:00 — 01:00', isPackage: true }
       ]
     };
 
-    // Безопасная подгрузка локальных картинок из ./img/ (если файла нет — без битых иконок)
-    function applyOptionalImage(imgEl, src, onSuccess) {
-      if (!src) return;
+    // =========================================================================
+    // HELPERS & STATE
+    // =========================================================================
+    const formatPrice = (num) => `${num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₸`;
+
+    const MONTHS_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+    const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    const WEEKDAYS_FULL = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const state = {
+      activeServiceTab: SITE_CONFIG.serviceCategories[0].id,
+      activeMenuTab: SITE_CONFIG.menuCategories[0].id,
+      cabinId: SITE_CONFIG.cabins[0].id,
+      viewYear: today.getFullYear(),
+      viewMonth: today.getMonth(),
+      selectedDate: new Date(today.getFullYear(), today.getMonth(), today.getDate()),
+      startTime: '18:00',
+      durationId: 'h4',
+      guests: 8,
+      selectedServices: new Set(),
+      menuCart: {} // { itemId: qty }
+    };
+
+    const getCabin = () => SITE_CONFIG.cabins.find((c) => c.id === state.cabinId) || SITE_CONFIG.cabins[0];
+    const getDuration = () => SITE_CONFIG.durations.find((d) => d.id === state.durationId) || SITE_CONFIG.durations[1];
+
+    function findServiceById(id) {
+      for (const cat of SITE_CONFIG.serviceCategories) {
+        const found = cat.items.find((i) => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function findMenuById(id) {
+      for (const cat of SITE_CONFIG.menuCategories) {
+        const found = cat.items.find((i) => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function computeTimeInterval() {
+      const dur = getDuration();
+      if (dur.isPackage) return dur.fixedInterval;
+      const startHour = parseInt(state.startTime.split(':')[0], 10);
+      const endHour = (startHour + dur.hours) % 24;
+      const endStr = `${String(endHour).padStart(2, '0')}:00`;
+      return `${state.startTime} — ${endStr}`;
+    }
+
+    function computeRentalPrice() {
+      const cabin = getCabin();
+      const dur = getDuration();
+      return dur.isPackage ? cabin.packagePrice : cabin.hourlyPrice * dur.hours;
+    }
+
+    function formatSelectedDate(d) {
+      return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}, ${WEEKDAYS_FULL[d.getDay()]}`;
+    }
+
+    // Safe local image loader (no broken image icons)
+    function applySafeImage(imgEl, src, onLoad) {
+      if (!imgEl || !src) return;
       const probe = new Image();
       probe.onload = () => {
         imgEl.src = src;
-        imgEl.style.display = 'block';
-        if (onSuccess) onSuccess();
+        imgEl.classList.add('loaded');
+        if (onLoad) onLoad();
       };
       probe.src = src;
     }
 
-    // Инициализация логотипа и фона
-    applyOptionalImage(document.getElementById('headerLogoImg'), SITE_CONFIG.logoImage, () => {
-      document.getElementById('headerLogoSvg').style.display = 'none';
-    });
-    applyOptionalImage(document.getElementById('heroBgImg'), SITE_CONFIG.heroImage);
-
-    // Ссылки 2ГИС
-    document.getElementById('twoGisLink').href = SITE_CONFIG.twoGisUrl;
-    document.getElementById('twoGisReviewsLink').href = SITE_CONFIG.twoGisReviewsUrl;
-
-    // Рендер карточек срубов и выпадающего списка
-    const cabinsGrid = document.getElementById('cabinsGrid');
-    const cabinSelect = document.getElementById('cabinSelect');
-
+    // =========================================================================
+    // RENDER: CABINS
+    // =========================================================================
     function renderCabins() {
-      cabinsGrid.innerHTML = '';
-      cabinSelect.innerHTML = '';
+      const grid = document.getElementById('cabinsGrid');
+      grid.innerHTML = '';
 
-      SITE_CONFIG.cabins.forEach((c) => {
+      SITE_CONFIG.cabins.forEach((cabin) => {
         const card = document.createElement('article');
-        card.className = 'cabin-card';
+        card.className = 'cabin-card reveal';
         card.innerHTML = `
           <div class="cabin-media">
-            <span class="cabin-fallback-mark">SAQ</span>
-            <img id="img-${c.id}" alt="Сруб ${c.name}" style="display:none;" />
-            <span class="cabin-tag">${c.capacity}</span>
+            <div class="cabin-placeholder"><span>SAQ</span></div>
+            <img id="cabinImg-${cabin.id}" alt="Сруб ${cabin.name}" />
+            <div class="cabin-media-shade"></div>
+            <div class="cabin-cap tabular">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              До ${cabin.maxGuests} гостей
+            </div>
           </div>
           <div class="cabin-body">
-            <div class="cabin-top">
-              <h3>${c.name}</h3>
-              <span class="cabin-price">${c.price}</span>
+            <div class="cabin-head">
+              <h3 class="cabin-name">${cabin.name}</h3>
+              <div class="cabin-rate tabular">
+                <strong>${formatPrice(cabin.hourlyPrice)} / ч</strong>
+                <span>пакет ${formatPrice(cabin.packagePrice)}</span>
+              </div>
             </div>
-            <p class="cabin-desc">${c.desc}</p>
-            <div class="cabin-tags">
-              ${c.features.map((f) => `<span class="chip">${f}</span>`).join('')}
-            </div>
-            <button type="button" class="btn btn-outline" data-pick-cabin="${c.name}" style="margin-top:10px; width:100%;">
-              Выбрать для брони
+            <p class="cabin-desc">${cabin.desc}</p>
+            <ul class="cabin-features">
+              ${cabin.features.map((f) => `
+                <li>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <button type="button" class="btn btn-outline pick-cabin-btn" data-cabin="${cabin.id}">
+              Выбрать сруб
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
           </div>
         `;
-        cabinsGrid.appendChild(card);
-        applyOptionalImage(card.querySelector(`#img-${c.id}`), c.image);
-
-        const opt = document.createElement('option');
-        opt.value = `${c.name} (${c.capacity})`;
-        opt.textContent = `${c.name} — ${c.capacity}`;
-        cabinSelect.appendChild(opt);
+        grid.appendChild(card);
+        applySafeImage(card.querySelector(`#cabinImg-${cabin.id}`), cabin.image);
       });
 
-      document.querySelectorAll('[data-pick-cabin]').forEach((btn) => {
+      document.querySelectorAll('.pick-cabin-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const picked = btn.getAttribute('data-pick-cabin');
-          const match = Array.from(cabinSelect.options).find((o) => o.value.startsWith(picked));
-          if (match) cabinSelect.value = match.value;
-          updateSummary();
+          selectCabin(btn.dataset.cabin);
           document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         });
       });
     }
 
-    renderCabins();
+    // =========================================================================
+    // RENDER: SERVICES (TABS + CARDS)
+    // =========================================================================
+    function renderServices() {
+      const tabsEl = document.getElementById('serviceTabs');
+      const gridEl = document.getElementById('servicesGrid');
 
-    // Мобильное меню
-    const burgerBtn = document.getElementById('burgerBtn');
-    const mobileDrawer = document.getElementById('mobileDrawer');
+      tabsEl.innerHTML = SITE_CONFIG.serviceCategories.map((cat) => `
+        <button type="button" class="tab-btn ${cat.id === state.activeServiceTab ? 'active' : ''}" data-srv-tab="${cat.id}">
+          ${cat.label}
+        </button>
+      `).join('');
 
-    function toggleDrawer(forceState) {
-      const isOpen = typeof forceState === 'boolean' ? forceState : !mobileDrawer.classList.contains('open');
-      mobileDrawer.classList.toggle('open', isOpen);
-      burgerBtn.classList.toggle('active', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    }
-
-    burgerBtn.addEventListener('click', () => toggleDrawer());
-    mobileDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
-
-    // Бронирование и живая сводка
-    const dateInput = document.getElementById('dateInput');
-    const slotSelect = document.getElementById('slotSelect');
-    const guestsInput = document.getElementById('guestsInput');
-    const nameInput = document.getElementById('nameInput');
-    const phoneInput = document.getElementById('phoneInput');
-    const summaryList = document.getElementById('summaryList');
-
-    const todayISO = new Date().toISOString().split('T')[0];
-    dateInput.min = todayISO;
-    dateInput.value = todayISO;
-
-    function getSelectedExtras() {
-      return Array.from(document.querySelectorAll('.extra-check input:checked')).map((el) => el.value);
-    }
-
-    function updateSummary() {
-      const extras = getSelectedExtras();
-      const rows = [
-        ['Сруб', cabinSelect.value || 'Не выбран'],
-        ['Дата', dateInput.value || 'Не указана'],
-        ['Слот', slotSelect.value],
-        ['Гостей', `${guestsInput.value || 1} чел.`],
-        ['Опции', extras.length ? extras.join(', ') : 'Базовый формат']
-      ];
-      summaryList.innerHTML = rows.map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
-    }
-
-    [cabinSelect, dateInput, slotSelect, guestsInput].forEach((el) => el.addEventListener('input', updateSummary));
-    document.querySelectorAll('.extra-check input').forEach((el) => el.addEventListener('change', updateSummary));
-    updateSummary();
-
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const extras = getSelectedExtras();
-      const text = [
-        'Здравствуйте! Хочу забронировать баню SAQ:',
-        `• Сруб: ${cabinSelect.value}`,
-        `• Дата: ${dateInput.value}`,
-        `• Время: ${slotSelect.value}`,
-        `• Гостей: ${guestsInput.value}`,
-        `• Дополнительно: ${extras.length ? extras.join(', ') : 'Без доп. опций'}`,
-        `• Имя: ${nameInput.value.trim()}`,
-        `• Телефон: ${phoneInput.value.trim()}`
-      ].join('\n');
-
-      const waUrl = `https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`;
-      window.open(waUrl, '_blank', 'noopener');
-    });
-
-    // Модалка примерки локальных фото
-    const photoModal = document.getElementById('photoModal');
-    const uploadList = document.getElementById('uploadList');
-
-    function buildUploadList() {
-      const targets = [
-        { label: 'Фон главного экрана (img/hero.jpg)', apply: (url) => { const el = document.getElementById('heroBgImg'); el.src = url; el.style.display = 'block'; } },
-        ...SITE_CONFIG.cabins.map((c) => ({
-          label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
-          apply: (url) => { const el = document.getElementById(`img-${c.id}`); if (el) { el.src = url; el.style.display = 'block'; } }
-        }))
-      ];
-
-      uploadList.innerHTML = '';
-      targets.forEach((t) => {
-        const row = document.createElement('label');
-        row.className = 'upload-item';
-        row.innerHTML = `<span>${t.label}</span><span class="btn btn-ghost" style="min-height:34px; padding:6px 12px;">Выбрать</span><input type="file" accept="image/*" />`;
-        row.querySelector('input').addEventListener('change', (ev) => {
-          const file = ev.target.files[0];
-          if (!file) return;
-          t.apply(URL.createObjectURL(file));
+      tabsEl.querySelectorAll('[data-srv-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeServiceTab = btn.dataset.srvTab;
+          renderServices();
         });
-        uploadList.appendChild(row);
+      });
+
+      const currentCat = SITE_CONFIG.serviceCategories.find((c) => c.id === state.activeServiceTab);
+      gridEl.innerHTML = currentCat.items.map((item) => {
+        const added = state.selectedServices.has(item.id);
+        return `
+          <article class="service-card ${added ? 'is-added' : ''}">
+            <div class="service-meta">
+              <span>${currentCat.label}</span>
+              <span class="tabular">${item.unit}</span>
+            </div>
+            <h3 class="service-title">${item.name}</h3>
+            <p class="service-desc">${item.desc}</p>
+            <div class="service-foot">
+              <span class="service-price tabular">${formatPrice(item.price)}</span>
+              <button type="button" class="btn ${added ? 'btn-gold' : 'btn-outline'} service-add-btn" data-toggle-srv="${item.id}">
+                ${added
+                  ? '<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Добавлено'
+                  : '<svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Добавить к брони'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('[data-toggle-srv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleSrv;
+          if (state.selectedServices.has(id)) state.selectedServices.delete(id);
+          else state.selectedServices.add(id);
+          renderServices();
+          renderSummary();
+        });
       });
     }
 
-    buildUploadList();
+    // =========================================================================
+    // RENDER: MENU (FINE DINING LAYOUT + STEPPERS)
+    // =========================================================================
+    function renderMenu() {
+      const tabsEl = document.getElementById('menuTabs');
+      const listEl = document.getElementById('menuList');
 
-    document.getElementById('openPhotosBtn').addEventListener('click', () => photoModal.classList.add('open'));
-    document.getElementById('openPhotosMobileBtn').addEventListener('click', () => {
-      toggleDrawer(false);
-      photoModal.classList.add('open');
-    });
-    document.getElementById('closePhotoModal').addEventListener('click', () => photoModal.classList.remove('open'));
-    photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.remove('open'); });
+      tabsEl.innerHTML = SITE_CONFIG.menuCategories.map((cat) => `
+        <button type="button" class="tab-btn ${cat.id === state.activeMenuTab ? 'active' : ''}" data-menu-tab="${cat.id}">
+          ${cat.label}
+        </button>
+      `).join('');
+
+      tabsEl.querySelectorAll('[data-menu-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeMenuTab = btn.dataset.menuTab;
+          renderMenu();
+        });
+      });
+
+      const currentCat = SITE_CONFIG.menuCategories.find((c) => c.id === state.activeMenuTab);
+      listEl.innerHTML = currentCat.items.map((item) => {
+        const qty = state.menuCart[item.id] || 0;
+        return `
+          <div class="menu-row">
+            <div class="menu-info">
+              <div class="menu-title-line">
+                <h3 class="menu-name">${item.name}</h3>
+                <span class="menu-weight tabular">${item.weight}</span>
+              </div>
+              <p class="menu-desc">${item.desc}</p>
+            </div>
+            <div class="menu-action">
+              <span class="menu-price tabular">${formatPrice(item.price)}</span>
+              ${qty > 0
+                ? `
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" data-menu-dec="${item.id}" aria-label="Уменьшить">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                    <span class="qty-val tabular">${qty}</span>
+                    <button type="button" class="qty-btn" data-menu-inc="${item.id}" aria-label="Увеличить">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                  </div>
+                `
+                : `
+                  <button type="button" class="btn btn-outline" style="min-height:38px; padding:6px 14px; font-size:12.5px;" data-menu-inc="${item.id}">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    В предзаказ
+                  </button>
+                `}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-menu-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.menuInc;
+          state.menuCart[id] = (state.menuCart[id] || 0) + 1;
+          renderMenu();
+          renderSummary();
+        });
+      });
+
+      listEl.querySelectorAll('[data-menu-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.menuDec;
+          if (!state.menuCart[id]) return;
+          state.menuCart[id] -= 1;
+          if (state.menuCart[id] <= 0) delete state.menuCart[id];
+          renderMenu();
+          renderSummary();
+        });
+      });
+    }
 
     // =========================================================================
-    // 3D РУМ-ТУР НА THREE.JS (360° сфера + хотспоты + защита мобильного скролла)
+    // BOOKING: CABIN PICKER, CUSTOM CALENDAR, SLOTS, SUMMARY
     // =========================================================================
-    const SCENES = {
+    function selectCabin(id) {
+      state.cabinId = id;
+      const cabin = getCabin();
+      if (state.guests > cabin.maxGuests) state.guests = cabin.maxGuests;
+      renderBookingControls();
+      renderSummary();
+    }
+
+    function renderCalendar() {
+      document.getElementById('calMonthTitle').textContent = `${MONTHS_NOM[state.viewMonth]} ${state.viewYear}`;
+      const grid = document.getElementById('calDaysGrid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1);
+      let startOffset = firstDay.getDay() - 1; // Monday = 0
+      if (startOffset < 0) startOffset = 6;
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < startOffset; i++) {
+        const empty = document.createElement('div');
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const d = new Date(state.viewYear, state.viewMonth, day);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = day;
+
+        const isPast = d < today;
+        const isToday = d.getTime() === today.getTime();
+        const isSelected = d.getTime() === state.selectedDate.getTime();
+
+        if (isPast) btn.disabled = true;
+        if (isToday) btn.classList.add('is-today');
+        if (isSelected) btn.classList.add('is-selected');
+
+        btn.addEventListener('click', () => {
+          state.selectedDate = d;
+          renderCalendar();
+          renderSummary();
+        });
+        grid.appendChild(btn);
+      }
+
+      document.getElementById('selectedDateBadge').textContent = formatSelectedDate(state.selectedDate);
+    }
+
+    function renderBookingControls() {
+      const cabin = getCabin();
+
+      // Cabin Picker
+      const picker = document.getElementById('cabinPicker');
+      picker.innerHTML = SITE_CONFIG.cabins.map((c) => `
+        <button type="button" class="cabin-pick-btn ${c.id === state.cabinId ? 'active' : ''}" data-pick="${c.id}">
+          <strong>${c.name}</strong>
+          <span class="tabular">до ${c.maxGuests} гостей / ${formatPrice(c.hourlyPrice)}</span>
+        </button>
+      `).join('');
+
+      picker.querySelectorAll('[data-pick]').forEach((btn) => {
+        btn.addEventListener('click', () => selectCabin(btn.dataset.pick));
+      });
+
+      // Time Slots
+      const dur = getDuration();
+      const slotsEl = document.getElementById('timeSlotsGrid');
+      slotsEl.style.opacity = dur.isPackage ? '0.42' : '1';
+      slotsEl.style.pointerEvents = dur.isPackage ? 'none' : 'auto';
+      slotsEl.innerHTML = SITE_CONFIG.timeSlots.map((slot) => `
+        <button type="button" class="slot-btn ${slot === state.startTime && !dur.isPackage ? 'active' : ''}" data-slot="${slot}">
+          ${slot}
+        </button>
+      `).join('');
+
+      slotsEl.querySelectorAll('[data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.startTime = btn.dataset.slot;
+          renderBookingControls();
+          renderSummary();
+        });
+      });
+
+      // Durations
+      const durEl = document.getElementById('durationGrid');
+      durEl.innerHTML = SITE_CONFIG.durations.map((d) => `
+        <button type="button" class="dur-btn ${d.id === state.durationId ? 'active' : ''}" data-dur="${d.id}">
+          ${d.label}
+        </button>
+      `).join('');
+
+      durEl.querySelectorAll('[data-dur]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.durationId = btn.dataset.dur;
+          renderBookingControls();
+          renderSummary();
+        });
+      });
+
+      document.getElementById('selectedIntervalBadge').textContent = computeTimeInterval();
+      document.getElementById('guestCountVal').textContent = state.guests;
+      document.getElementById('maxGuestsNote').textContent = `Максимум для «${cabin.name}»: ${cabin.maxGuests}`;
+    }
+
+    function renderSummary() {
+      const cabin = getCabin();
+      const rentalPrice = computeRentalPrice();
+      const interval = computeTimeInterval();
+
+      document.getElementById('sumCabin').textContent = `${cabin.name} (до ${cabin.maxGuests} чел.)`;
+      document.getElementById('sumDate').textContent = formatSelectedDate(state.selectedDate);
+      document.getElementById('sumTime').textContent = interval;
+      document.getElementById('sumGuests').textContent = `${state.guests} чел.`;
+      document.getElementById('sumRentalPrice').textContent = formatPrice(rentalPrice);
+
+      // Services
+      let servicesTotal = 0;
+      const srvBlock = document.getElementById('sumServicesBlock');
+      const srvList = document.getElementById('sumServicesList');
+      if (state.selectedServices.size > 0) {
+        srvBlock.style.display = 'flex';
+        srvList.innerHTML = Array.from(state.selectedServices).map((id) => {
+          const item = findServiceById(id);
+          if (!item) return '';
+          servicesTotal += item.price;
+          return `
+            <div class="summary-item">
+              <div class="summary-item-left">
+                <span class="summary-item-name">${item.name}</span>
+                <span class="summary-item-price tabular">${formatPrice(item.price)}</span>
+              </div>
+              <button type="button" class="remove-btn" data-rm-srv="${id}" aria-label="Удалить услугу">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        srvList.querySelectorAll('[data-rm-srv]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedServices.delete(btn.dataset.rmSrv);
+            renderServices();
+            renderSummary();
+          });
+        });
+      } else {
+        srvBlock.style.display = 'none';
+      }
+
+      // Menu
+      let menuTotal = 0;
+      const menuEntries = Object.entries(state.menuCart);
+      const menuBlock = document.getElementById('sumMenuBlock');
+      const menuList = document.getElementById('sumMenuList');
+      if (menuEntries.length > 0) {
+        menuBlock.style.display = 'flex';
+        menuList.innerHTML = menuEntries.map(([id, qty]) => {
+          const item = findMenuById(id);
+          if (!item) return '';
+          const sub = item.price * qty;
+          menuTotal += sub;
+          return `
+            <div class="summary-item">
+              <div class="summary-item-left">
+                <span class="summary-item-name">${item.name} (${qty} шт.)</span>
+                <span class="summary-item-price tabular">${formatPrice(sub)}</span>
+              </div>
+              <button type="button" class="remove-btn" data-rm-menu="${id}" aria-label="Удалить блюдо">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        menuList.querySelectorAll('[data-rm-menu]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            delete state.menuCart[btn.dataset.rmMenu];
+            renderMenu();
+            renderSummary();
+          });
+        });
+      } else {
+        menuBlock.style.display = 'none';
+      }
+
+      const grandTotal = rentalPrice + servicesTotal + menuTotal;
+      document.getElementById('sumTotal').textContent = formatPrice(grandTotal);
+    }
+
+    // =========================================================================
+    // 3D ROOM TOUR (THREE.JS + PROCEDURAL 360° + SCROLL GUARD)
+    // =========================================================================
+    const TOUR_SCENES = {
       steam: {
-        title: 'Сакская парная на дровах',
+        title: 'Сакская парная',
         hotspots: [
-          { lon: 25, lat: -6, label: 'Выйти к чану и купели', target: 'vat' },
-          { lon: -65, lat: -4, label: 'В комнату отдыха', target: 'lounge' }
+          { lon: 22, lat: -6, label: 'Выйти к чану и купели', target: 'vat' },
+          { lon: -68, lat: -4, label: 'В комнату отдыха', target: 'lounge' }
         ]
       },
       vat: {
-        title: 'Горячий чан и ледяная купель',
+        title: 'Чан и купель',
         hotspots: [
-          { lon: -25, lat: -4, label: 'Зайти в парную', target: 'steam' },
-          { lon: 75, lat: -6, label: 'В комнату отдыха', target: 'lounge' }
+          { lon: -24, lat: -5, label: 'Зайти в парную', target: 'steam' },
+          { lon: 74, lat: -6, label: 'В комнату отдыха', target: 'lounge' }
         ]
       },
       lounge: {
-        title: 'Комната отдыха и самовар',
+        title: 'Комната отдыха',
         hotspots: [
-          { lon: 40, lat: -4, label: 'Перейти в парную', target: 'steam' },
-          { lon: -85, lat: -5, label: 'Раздевалка и душ', target: 'locker' }
+          { lon: 38, lat: -4, label: 'В сакскую парную', target: 'steam' },
+          { lon: -82, lat: -5, label: 'В раздевалку', target: 'locker' }
         ]
       },
       locker: {
-        title: 'Просторная раздевалка',
+        title: 'Раздевалка',
         hotspots: [
-          { lon: 15, lat: -5, label: 'В комнату отдыха', target: 'lounge' },
-          { lon: -55, lat: -4, label: 'К чану и купели', target: 'vat' }
+          { lon: 18, lat: -5, label: 'В комнату отдыха', target: 'lounge' },
+          { lon: -58, lat: -4, label: 'К чану и купели', target: 'vat' }
         ]
       }
     };
 
-    function createProceduralPanorama(type) {
+    function createPanoramaTexture(type) {
       const w = 1536, h = 768;
       const cv = document.createElement('canvas');
       cv.width = w; cv.height = h;
@@ -1487,103 +2759,60 @@
 
       if (type === 'steam') {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#3a2212'); g.addColorStop(0.5, '#683c1c'); g.addColorStop(1, '#26150a');
+        g.addColorStop(0, '#2B1B11'); g.addColorStop(0.5, '#59361D'); g.addColorStop(1, '#1E120A');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
-        for (let y = 0; y < h; y += 26) {
-          ctx.strokeStyle = 'rgba(20, 10, 4, 0.35)';
-          ctx.lineWidth = 2;
+        for (let y = 0; y < h; y += 28) {
+          ctx.strokeStyle = 'rgba(13, 8, 4, 0.36)'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         }
-        // Тёплый очаг / каменка
-        const glow = ctx.createRadialGradient(w * 0.5, h * 0.62, 10, w * 0.5, h * 0.62, 260);
-        glow.addColorStop(0, 'rgba(255, 168, 76, 0.92)');
-        glow.addColorStop(0.45, 'rgba(212, 120, 48, 0.35)');
-        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-
-        // Полки
-        ctx.fillStyle = '#4c2a13';
-        ctx.fillRect(0, h * 0.68, w * 0.35, h * 0.12);
-        ctx.fillRect(w * 0.65, h * 0.68, w * 0.35, h * 0.12);
+        const hearth = ctx.createRadialGradient(w * 0.5, h * 0.62, 12, w * 0.5, h * 0.62, 270);
+        hearth.addColorStop(0, 'rgba(255, 176, 92, 0.9)');
+        hearth.addColorStop(0.45, 'rgba(212, 130, 58, 0.32)');
+        hearth.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = hearth; ctx.fillRect(0, 0, w, h);
       } else if (type === 'vat') {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#09111f'); g.addColorStop(0.48, '#1b2b44'); g.addColorStop(0.54, '#1b1d1c'); g.addColorStop(1, '#0f1210');
+        g.addColorStop(0, '#080D17'); g.addColorStop(0.48, '#162236'); g.addColorStop(0.54, '#181614'); g.addColorStop(1, '#0D0C0B');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
-        // Звёзды
-        ctx.fillStyle = 'rgba(255,255,255,0.75)';
-        for (let i = 0; i < 120; i++) {
-          ctx.fillRect((i * 137) % w, (i * 53) % (h * 0.42), 2, 2);
-        }
-        // Силуэт гор
-        ctx.fillStyle = '#111827';
-        ctx.beginPath();
-        ctx.moveTo(0, h * 0.52);
-        for (let x = 0; x <= w; x += 64) {
-          ctx.lineTo(x, h * 0.46 - Math.abs(Math.sin(x * 0.008)) * 95);
-        }
+        ctx.fillStyle = 'rgba(243, 237, 226, 0.72)';
+        for (let i = 0; i < 130; i++) ctx.fillRect((i * 139) % w, (i * 59) % (h * 0.42), 2, 2);
+        ctx.fillStyle = '#0F1522';
+        ctx.beginPath(); ctx.moveTo(0, h * 0.52);
+        for (let x = 0; x <= w; x += 64) ctx.lineTo(x, h * 0.46 - Math.abs(Math.sin(x * 0.008)) * 90);
         ctx.lineTo(w, h * 0.56); ctx.lineTo(0, h * 0.56); ctx.closePath(); ctx.fill();
-
-        // Тёплый свет чана
-        const vatGlow = ctx.createRadialGradient(w * 0.42, h * 0.66, 20, w * 0.42, h * 0.66, 240);
-        vatGlow.addColorStop(0, 'rgba(255, 195, 120, 0.72)');
-        vatGlow.addColorStop(1, 'rgba(0,0,0,0)');
+        const vatGlow = ctx.createRadialGradient(w * 0.4, h * 0.66, 20, w * 0.4, h * 0.66, 240);
+        vatGlow.addColorStop(0, 'rgba(231, 206, 170, 0.65)'); vatGlow.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = vatGlow; ctx.fillRect(0, 0, w, h);
-
-        // Холодный блеск купели
-        const iceGlow = ctx.createRadialGradient(w * 0.72, h * 0.68, 15, w * 0.72, h * 0.68, 180);
-        iceGlow.addColorStop(0, 'rgba(110, 210, 245, 0.55)');
-        iceGlow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = iceGlow; ctx.fillRect(0, 0, w, h);
       } else if (type === 'lounge') {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#1e1915'); g.addColorStop(0.5, '#3b2e23'); g.addColorStop(1, '#181411');
+        g.addColorStop(0, '#171411'); g.addColorStop(0.5, '#33281F'); g.addColorStop(1, '#12100E');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
-        // Декоративная золотая лента-орнамент
-        ctx.strokeStyle = 'rgba(212, 181, 141, 0.45)';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(0, h * 0.42, w, 18);
-
-        // Тёплый свет ламп
-        [0.2, 0.5, 0.8].forEach((pos) => {
-          const lamp = ctx.createRadialGradient(w * pos, h * 0.34, 8, w * pos, h * 0.34, 210);
-          lamp.addColorStop(0, 'rgba(240, 202, 145, 0.75)');
-          lamp.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.strokeStyle = 'rgba(212, 181, 141, 0.42)'; ctx.lineWidth = 2;
+        ctx.strokeRect(0, h * 0.43, w, 16);
+        [0.2, 0.5, 0.8].forEach((p) => {
+          const lamp = ctx.createRadialGradient(w * p, h * 0.34, 8, w * p, h * 0.34, 200);
+          lamp.addColorStop(0, 'rgba(212, 181, 141, 0.65)'); lamp.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
         });
       } else {
         const g = ctx.createLinearGradient(0, 0, 0, h);
-        g.addColorStop(0, '#222120'); g.addColorStop(0.5, '#34302b'); g.addColorStop(1, '#1a1816');
+        g.addColorStop(0, '#1B1917'); g.addColorStop(0.5, '#2C2823'); g.addColorStop(1, '#141311');
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
         for (let x = 0; x < w; x += 96) {
-          ctx.fillStyle = 'rgba(212, 181, 141, 0.08)';
-          ctx.fillRect(x + 8, h * 0.28, 80, h * 0.44);
-          ctx.strokeStyle = 'rgba(212, 181, 141, 0.25)';
-          ctx.strokeRect(x + 8, h * 0.28, 80, h * 0.44);
+          ctx.fillStyle = 'rgba(212, 181, 141, 0.06)';
+          ctx.fillRect(x + 10, h * 0.28, 76, h * 0.44);
+          ctx.strokeStyle = 'rgba(212, 181, 141, 0.22)';
+          ctx.strokeRect(x + 10, h * 0.28, 76, h * 0.44);
         }
       }
 
-      // Лёгкий дым/пар
-      for (let i = 0; i < 16; i++) {
-        const sx = (i * 197) % w;
-        const sy = h * 0.35 + (i % 4) * 55;
-        const p = ctx.createRadialGradient(sx, sy, 10, sx, sy, 150);
-        p.addColorStop(0, 'rgba(255, 244, 230, 0.09)');
-        p.addColorStop(1, 'rgba(255, 244, 230, 0)');
-        ctx.fillStyle = p; ctx.fillRect(0, 0, w, h);
-      }
-
-      const texture = new THREE.CanvasTexture(cv);
-      texture.minFilter = THREE.LinearFilter;
-      return texture;
+      const tex = new THREE.CanvasTexture(cv);
+      tex.minFilter = THREE.LinearFilter;
+      return tex;
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function init3DTour() {
       if (typeof THREE === 'undefined') return;
-
       const stage = document.getElementById('tourStage');
       const shell = document.getElementById('tourShell');
       const canvas = document.getElementById('tourCanvas');
@@ -1595,24 +2824,16 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(72, stage.clientWidth / stage.clientHeight, 1, 1100);
-      camera.target = new THREE.Vector3(0, 0, 0);
+      const camera = new THREE.PerspectiveCamera(72, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 1, 1100);
 
       const geometry = new THREE.SphereGeometry(500, 48, 32);
       geometry.scale(-1, 1, 1);
 
-      const textureCache = {};
-      let currentSceneKey = 'steam';
-      textureCache.steam = createProceduralPanorama('steam');
+      const cache = { steam: createPanoramaTexture('steam') };
+      const material = new THREE.MeshBasicMaterial({ map: cache.steam });
+      scene.add(new THREE.Mesh(geometry, material));
 
-      const material = new THREE.MeshBasicMaterial({ map: textureCache.steam });
-      const sphere = new THREE.Mesh(geometry, material);
-      scene.add(sphere);
-
-      let lon = 0, lat = 0;
-      let isInteractive = false;
-      let isDragging = false;
-      let autoRotate = true;
+      let lon = 0, lat = 0, isInteractive = false, isDragging = false, autoRotate = true;
       let startX = 0, startY = 0, startLon = 0, startLat = 0;
       let hotspotEls = [];
 
@@ -1623,19 +2844,18 @@
       }
 
       document.getElementById('startTourBtn').addEventListener('click', () => setInteractive(true));
-      document.getElementById('exitTouchBtn').addEventListener('click', () => setInteractive(false));
+      document.getElementById('exitTourBtn').addEventListener('click', () => setInteractive(false));
 
       function buildHotspots(key) {
         hotspotsLayer.innerHTML = '';
         hotspotEls = [];
-        const cfg = SCENES[key];
+        const cfg = TOUR_SCENES[key];
         if (!cfg) return;
-
         cfg.hotspots.forEach((h) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'hotspot';
-          btn.textContent = h.label;
+          btn.className = 'hotspot-btn';
+          btn.innerHTML = `<svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span>${h.label}</span>`;
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             switchScene(h.target);
@@ -1646,93 +2866,78 @@
       }
 
       function switchScene(key) {
-        if (!SCENES[key]) return;
-        currentSceneKey = key;
-        if (!textureCache[key]) textureCache[key] = createProceduralPanorama(key);
-        material.map = textureCache[key];
+        if (!TOUR_SCENES[key]) return;
+        if (!cache[key]) cache[key] = createPanoramaTexture(key);
+        material.map = cache[key];
         material.needsUpdate = true;
-        sceneLabel.textContent = SCENES[key].title;
+        sceneLabel.textContent = TOUR_SCENES[key].title;
         buildHotspots(key);
-
-        document.querySelectorAll('.scene-tab').forEach((t) => {
-          t.classList.toggle('active', t.dataset.scene === key);
-        });
+        document.querySelectorAll('#tourTabs .tab-btn').forEach((t) => t.classList.toggle('active', t.dataset.scene === key));
       }
 
       buildHotspots('steam');
 
-      document.querySelectorAll('.scene-tab').forEach((tab) => {
-        tab.addEventListener('click', () => switchScene(tab.dataset.scene));
+      document.querySelectorAll('#tourTabs .tab-btn').forEach((t) => {
+        t.addEventListener('click', () => switchScene(t.dataset.scene));
       });
 
-      // Загрузка собственной 360° панорамы
       document.getElementById('panoUploadInput').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        new THREE.TextureLoader().load(url, (tex) => {
+        new THREE.TextureLoader().load(URL.createObjectURL(file), (tex) => {
           material.map = tex;
           material.needsUpdate = true;
-          sceneLabel.textContent = `Ваша 360°-панорама: ${file.name}`;
+          sceneLabel.textContent = file.name;
           hotspotsLayer.innerHTML = '';
           hotspotEls = [];
           setInteractive(true);
         });
       });
 
-      // Управление камерой
       stage.addEventListener('pointerdown', (e) => {
         if (!isInteractive || e.target.closest('button')) return;
         isDragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        startLon = lon;
-        startLat = lat;
+        startX = e.clientX; startY = e.clientY;
+        startLon = lon; startLat = lat;
       });
-
       window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
         lon = (startX - e.clientX) * 0.18 + startLon;
         lat = Math.max(-75, Math.min(75, (e.clientY - startY) * 0.18 + startLat));
       });
-
       window.addEventListener('pointerup', () => { isDragging = false; });
 
       document.getElementById('btnAutoRotate').addEventListener('click', (e) => {
         autoRotate = !autoRotate;
         e.currentTarget.classList.toggle('active', autoRotate);
       });
-
       document.getElementById('btnZoomIn').addEventListener('click', () => {
-        camera.fov = Math.max(40, camera.fov - 8);
-        camera.updateProjectionMatrix();
+        camera.fov = Math.max(40, camera.fov - 8); camera.updateProjectionMatrix();
       });
-
       document.getElementById('btnZoomOut').addEventListener('click', () => {
-        camera.fov = Math.min(95, camera.fov + 8);
-        camera.updateProjectionMatrix();
+        camera.fov = Math.min(95, camera.fov + 8); camera.updateProjectionMatrix();
       });
-
       document.getElementById('btnFullscreen').addEventListener('click', () => {
         const entering = !shell.classList.contains('is-fullscreen');
         shell.classList.toggle('is-fullscreen', entering);
-        document.body.style.overflow = entering ? 'hidden' : '';
+        document.body.classList.toggle('lock-scroll', entering);
         if (entering) setInteractive(true);
         handleResize();
       });
 
       function handleResize() {
         const w = stage.clientWidth || 320;
-        const h = stage.clientHeight || 360;
+        const h = stage.clientHeight || 380;
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
       }
 
-      new ResizeObserver(handleResize).observe(stage);
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(handleResize).observe(stage);
+      window.addEventListener('resize', handleResize);
       handleResize();
 
-      function sphericalToVec(degLon, degLat, r = 420) {
+      function toVec(degLon, degLat, r) {
         const phi = THREE.MathUtils.degToRad(90 - degLat);
         const theta = THREE.MathUtils.degToRad(degLon);
         return new THREE.Vector3(
@@ -1744,27 +2949,169 @@
 
       function animate() {
         requestAnimationFrame(animate);
-        if (autoRotate && !isDragging) lon += 0.08;
-
-        const target = sphericalToVec(lon, lat, 500);
-        camera.lookAt(target);
+        if (autoRotate && !isDragging) lon += 0.06;
+        camera.lookAt(toVec(lon, lat, 500));
         renderer.render(scene, camera);
 
-        const w = stage.clientWidth;
-        const h = stage.clientHeight;
-        hotspotEls.forEach((item) => {
-          const vec = sphericalToVec(item.lon, item.lat, 400).project(camera);
-          if (vec.z > 1) {
-            item.el.style.display = 'none';
-          } else {
-            item.el.style.display = 'inline-flex';
-            item.el.style.left = `${(vec.x * 0.5 + 0.5) * w}px`;
-            item.el.style.top = `${(-vec.y * 0.5 + 0.5) * h}px`;
+        const w = stage.clientWidth, h = stage.clientHeight;
+        hotspotEls.forEach((hs) => {
+          const v = toVec(hs.lon, hs.lat, 400).project(camera);
+          if (v.z > 1) hs.el.style.display = 'none';
+          else {
+            hs.el.style.display = 'inline-flex';
+            hs.el.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
+            hs.el.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
           }
         });
       }
-
       animate();
+    }
+
+    // =========================================================================
+    // BOOTSTRAP ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('load', () => {
+      // Links
+      document.getElementById('footer2GisRoute').href = SITE_CONFIG.twoGisUrl;
+      document.getElementById('footer2GisReviews').href = SITE_CONFIG.twoGisReviewsUrl;
+      document.getElementById('bottom2Gis').href = SITE_CONFIG.twoGisUrl;
+      document.getElementById('drawer2Gis').href = SITE_CONFIG.twoGisUrl;
+
+      // Safe Logo & Hero images
+      applySafeImage(document.getElementById('headerLogoImg'), SITE_CONFIG.images.logo, () => {
+        document.getElementById('headerLogoImg').style.display = 'block';
+        document.getElementById('headerLogoSvg').style.display = 'none';
+      });
+      applySafeImage(document.getElementById('heroBgImg'), SITE_CONFIG.images.hero);
+
+      // Render all sections
+      renderCabins();
+      renderServices();
+      renderMenu();
+      renderCalendar();
+      renderBookingControls();
+      renderSummary();
+      init3DTour();
+
+      // Calendar month nav
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        if (state.viewYear === today.getFullYear() && state.viewMonth === today.getMonth()) return;
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear -= 1; }
+        renderCalendar();
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
+        renderCalendar();
+      });
+
+      // Guests stepper
+      document.getElementById('guestMinus').addEventListener('click', () => {
+        if (state.guests > 1) { state.guests -= 1; renderBookingControls(); renderSummary(); }
+      });
+      document.getElementById('guestPlus').addEventListener('click', () => {
+        const max = getCabin().maxGuests;
+        if (state.guests < max) { state.guests += 1; renderBookingControls(); renderSummary(); }
+      });
+
+      // Form submission -> WhatsApp
+      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('clientName').value.trim();
+        const phone = document.getElementById('clientPhone').value.trim();
+        const comment = document.getElementById('clientComment').value.trim();
+        const errEl = document.getElementById('formError');
+
+        if (!name || !phone) {
+          errEl.classList.add('visible');
+          return;
+        }
+        errEl.classList.remove('visible');
+
+        const cabin = getCabin();
+        const servicesLines = Array.from(state.selectedServices).map((id) => {
+          const s = findServiceById(id);
+          return s ? `  - ${s.name} (${formatPrice(s.price)})` : '';
+        }).filter(Boolean);
+
+        const menuLines = Object.entries(state.menuCart).map(([id, qty]) => {
+          const m = findMenuById(id);
+          return m ? `  - ${m.name} x${qty} (${formatPrice(m.price * qty)})` : '';
+        }).filter(Boolean);
+
+        const totalText = document.getElementById('sumTotal').textContent;
+
+        const message = [
+          'Здравствуйте! Заявка на бронирование в SAQ:',
+          `Сруб: ${cabin.name} (до ${cabin.maxGuests} гостей)`,
+          `Дата: ${formatSelectedDate(state.selectedDate)}`,
+          `Время: ${computeTimeInterval()}`,
+          `Гостей: ${state.guests}`,
+          servicesLines.length ? `Доп. услуги:\n${servicesLines.join('\n')}` : null,
+          menuLines.length ? `Предзаказ по меню:\n${menuLines.join('\n')}` : null,
+          `Предварительный итог: ${totalText}`,
+          `Имя: ${name}`,
+          `Телефон: ${phone}`,
+          comment ? `Комментарий: ${comment}` : null
+        ].filter(Boolean).join('\n');
+
+        window.open(`https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      });
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobileDrawer');
+      const setDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        document.body.classList.toggle('lock-scroll', open);
+      };
+      document.getElementById('burgerBtn').addEventListener('click', () => setDrawer(true));
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('.drawer-link').forEach((l) => l.addEventListener('click', () => setDrawer(false)));
+
+      // Local photo tester modal
+      const photoModal = document.getElementById('photoModal');
+      const uploadList = document.getElementById('uploadList');
+      const targets = [
+        { label: 'Логотип (img/logo.png)', apply: (u) => { const el = document.getElementById('headerLogoImg'); el.src = u; el.style.display = 'block'; document.getElementById('headerLogoSvg').style.display = 'none'; } },
+        { label: 'Фон Hero (img/hero.jpg)', apply: (u) => { const el = document.getElementById('heroBgImg'); el.src = u; el.classList.add('loaded'); } },
+        ...SITE_CONFIG.cabins.map((c) => ({
+          label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
+          apply: (u) => { const el = document.getElementById(`cabinImg-${c.id}`); if (el) { el.src = u; el.classList.add('loaded'); } }
+        }))
+      ];
+      uploadList.innerHTML = '';
+      targets.forEach((t) => {
+        const row = document.createElement('label');
+        row.className = 'upload-row';
+        row.innerHTML = `<span>${t.label}</span><span style="color:var(--gold); font-weight:500;">Выбрать</span><input type="file" accept="image/*" />`;
+        row.querySelector('input').addEventListener('change', (ev) => {
+          const f = ev.target.files[0];
+          if (f) t.apply(URL.createObjectURL(f));
+        });
+        uploadList.appendChild(row);
+      });
+
+      document.getElementById('openPhotoModalBtn').addEventListener('click', () => photoModal.classList.add('open'));
+      document.getElementById('closePhotoModal').addEventListener('click', () => photoModal.classList.remove('open'));
+      photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.remove('open'); });
+
+      // Scroll reveal with safe fallback
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
     });
   </script>
 </body>
