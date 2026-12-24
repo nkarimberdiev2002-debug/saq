@@ -4,62 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FAF7F2" />
-  <title>SAQ — Сакский банный комплекс | Алматы</title>
+  <title>SAQ — Сақ монша кешені | Сакский банный комплекс в Алматы</title>
   <meta name="description" content="Сакский банный комплекс SAQ под Алматы (Талгарский район): живой пар на дровах, ритуалы парения, горячий чан, национальная кухня, 3D рум-тур и онлайн-бронирование." />
 
-  <!-- Google Fonts: Tenor Sans (display) + Onest (modern Cyrillic UI) -->
+  <!-- Шрифты: Tenor Sans (архитектурный дисплейный) + Onest (современный кириллический UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet" />
 
-  <!-- Three.js r128 for Interactive 360° Room Tour -->
+  <!-- Three.js r128 для интерактивного 3D рум-тура -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
   <style>
     /* =========================================================================
-       SAQ CLIENT WEBSITE — WARM LIGHT TRAVERTINE & BRONZE AESTHETIC
+       SAQ — LIGHT TRAVERTINE & WARM BRONZE DESIGN SYSTEM
        ========================================================================= */
     :root {
       --bg: #FAF7F2;
+      --bg-soft: #F3ECE2;
       --surface: #FFFFFF;
-      --surface-soft: #F3EEE6;
-      --surface-warm: #EDE5D8;
-      --border: #E7DEC9;
-      --border-strong: #D5C6AE;
-
+      --surface-warm: #FBF9F5;
       --ink: #1E1A16;
       --ink-soft: #433B33;
-      --muted: #766C60;
+      --muted: #786D61;
 
       --bronze: #9A7443;
       --bronze-dark: #7E5D33;
-      --bronze-bg: #F6EFE4;
-      --bronze-border: #DFCAA8;
+      --bronze-soft: rgba(154, 116, 67, 0.11);
+      --border: rgba(30, 26, 22, 0.10);
+      --border-strong: rgba(154, 116, 67, 0.34);
 
       --ok-bg: #ECFDF5;
-      --ok-border: #A7F3D0;
-      --ok-text: #065F46;
+      --ok-border: #86EFAC;
+      --ok-text: #166534;
 
       --warn-bg: #FFFBEB;
       --warn-border: #FCD34D;
       --warn-text: #92400E;
 
       --busy-bg: #FEF2F2;
-      --busy-border: #FECACA;
+      --busy-border: #FCA5A5;
       --busy-text: #991B1B;
+
+      --shadow-xs: 0 2px 8px rgba(30, 26, 22, 0.04);
+      --shadow-sm: 0 8px 24px rgba(30, 26, 22, 0.06);
+      --shadow-md: 0 16px 40px rgba(30, 26, 22, 0.10);
 
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 22px;
-      --shadow-xs: 0 2px 6px rgba(30, 26, 22, 0.04);
-      --shadow-sm: 0 6px 20px rgba(30, 26, 22, 0.06);
-      --shadow-lg: 0 20px 50px rgba(30, 26, 22, 0.12);
-
       --container: 1200px;
-      --header-h: 72px;
-      --safe-top: env(safe-area-inset-top, 0px);
+      --header-h: 68px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -91,7 +87,7 @@
       overflow-x: clip;
       min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(78px + var(--safe-bottom));
+      padding-bottom: calc(76px + var(--safe-bottom));
     }
 
     @media (min-width: 960px) {
@@ -110,7 +106,7 @@
       position: relative;
     }
 
-    h1, h2, h3, h4, .display {
+    h1, h2, h3, h4, .display-font {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-weight: 400;
       line-height: 1.18;
@@ -144,46 +140,40 @@
       fill: none;
     }
     .icon-sm { width: 15px; height: 15px; }
-    .icon-lg { width: 21px; height: 21px; }
+    .icon-lg { width: 22px; height: 22px; }
 
-    /* =========================================================================
-       BUTTONS
-       ========================================================================= */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       min-height: 46px;
-      padding: 11px 22px;
+      padding: 10px 22px;
       border-radius: 999px;
       border: 1px solid transparent;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       touch-action: manipulation;
+      max-width: 100%;
       text-align: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-sm { min-height: 38px; padding: 7px 15px; font-size: 13px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--ink);
       color: #FFFFFF;
     }
-    .btn-primary:hover {
-      background: #312B25;
-      box-shadow: 0 8px 20px rgba(30, 26, 22, 0.18);
-    }
+    .btn-primary:hover { background: #332C25; }
 
     .btn-bronze {
       background: var(--bronze);
       color: #FFFFFF;
     }
-    .btn-bronze:hover {
-      background: var(--bronze-dark);
-    }
+    .btn-bronze:hover { background: var(--bronze-dark); }
 
     .btn-outline {
       background: var(--surface);
@@ -192,22 +182,20 @@
     }
     .btn-outline:hover {
       border-color: var(--bronze);
-      background: var(--bronze-bg);
+      background: var(--bronze-soft);
     }
 
-    .btn-soft {
-      background: var(--surface-soft);
+    .btn-ghost {
+      background: transparent;
       border-color: var(--border);
+      color: var(--ink-soft);
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+    .btn-ghost:hover {
+      border-color: var(--bronze);
       color: var(--ink);
-    }
-    .btn-soft:hover {
-      background: var(--surface-warm);
-    }
-
-    .btn-added {
-      background: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
     }
 
     .icon-btn {
@@ -222,9 +210,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background-color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
     }
-    .icon-btn:hover { background: var(--surface-soft); border-color: var(--border-strong); }
+    .icon-btn:hover { border-color: var(--bronze); background: var(--surface-warm); }
 
     /* =========================================================================
        HEADER & MOBILE DRAWER
@@ -234,16 +222,17 @@
       top: 0;
       left: 0;
       right: 0;
+      width: 100%;
       z-index: 90;
-      padding-top: var(--safe-top);
-      background: rgba(250, 247, 242, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(213, 198, 174, 0.55);
+      height: var(--header-h);
+      background: rgba(250, 247, 242, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
-      height: var(--header-h);
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -252,34 +241,34 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      flex-shrink: 0;
       min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand-logo-img {
       height: 44px;
       width: auto;
-      max-width: 155px;
+      max-width: 150px;
       object-fit: contain;
     }
 
     .brand-svg {
       height: 44px;
-      width: clamp(120px, 34vw, 170px);
+      width: auto;
+      max-width: clamp(128px, 38vw, 176px);
       display: block;
     }
 
     .nav-desktop {
       display: none;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       font-size: 13.5px;
       font-weight: 500;
       color: var(--ink-soft);
     }
-    .nav-desktop a { position: relative; padding: 4px 0; transition: color 0.18s ease; }
     .nav-desktop a:hover { color: var(--bronze); }
 
     .header-actions {
@@ -288,30 +277,22 @@
       gap: 10px;
       flex-shrink: 0;
     }
+
     .desktop-only { display: none; }
 
     .burger {
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: var(--surface);
+      color: var(--ink);
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       cursor: pointer;
     }
-    .burger span {
-      width: 18px;
-      height: 1.6px;
-      background: var(--ink);
-      transition: transform 0.25s ease, opacity 0.25s ease;
-    }
-    .burger.active span:nth-child(1) { transform: translateY(6.6px) rotate(45deg); }
-    .burger.active span:nth-child(2) { opacity: 0; }
-    .burger.active span:nth-child(3) { transform: translateY(-6.6px) rotate(-45deg); }
 
     @media (min-width: 960px) {
       .nav-desktop { display: flex; }
@@ -322,23 +303,30 @@
     .mobile-drawer {
       position: fixed;
       inset: 0;
-      z-index: 85;
-      background: rgba(250, 247, 242, 0.98);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      padding: calc(var(--header-h) + var(--safe-top) + 24px) 22px 32px;
+      z-index: 120;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      padding: 18px 20px calc(24px + var(--safe-bottom));
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
+      overflow-y: auto;
     }
-    .mobile-drawer.open { opacity: 1; pointer-events: auto; }
-
+    .mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
     .drawer-nav {
       display: flex;
       flex-direction: column;
+      margin-bottom: 24px;
     }
     .drawer-nav a {
       display: flex;
@@ -353,26 +341,26 @@
     }
 
     /* =========================================================================
-       HERO SECTION (LIGHT, AIRY, EDITORIAL)
+       HERO SECTION (LIGHT EDITORIAL)
        ========================================================================= */
     .hero {
-      padding: calc(var(--header-h) + var(--safe-top) + 28px) 0 clamp(44px, 6vw, 76px);
+      padding: calc(var(--header-h) + clamp(22px, 4vw, 44px)) 0 clamp(44px, 6vw, 72px);
       background:
-        radial-gradient(circle at 12% 18%, rgba(223, 202, 168, 0.34), transparent 46%),
-        radial-gradient(circle at 88% 82%, rgba(232, 220, 200, 0.42), transparent 52%),
+        radial-gradient(circle at 12% 10%, rgba(154, 116, 67, 0.12), transparent 48%),
+        radial-gradient(circle at 88% 82%, rgba(196, 168, 128, 0.16), transparent 52%),
         var(--bg);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
+      gap: clamp(24px, 4vw, 44px);
       align-items: center;
     }
+
     @media (min-width: 960px) {
       .hero-grid {
         grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-        gap: 44px;
       }
     }
 
@@ -391,12 +379,11 @@
       width: 24px;
       height: 1px;
       background: var(--bronze);
+      flex-shrink: 0;
     }
 
     .hero-title {
-      font-size: clamp(28px, 5.2vw, 50px);
-      font-weight: 400;
-      line-height: 1.15;
+      font-size: clamp(28px, 5vw, 50px);
       color: var(--ink);
       margin-bottom: 16px;
     }
@@ -412,29 +399,37 @@
       margin-bottom: 24px;
     }
 
-    .hero-actions {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 28px;
     }
-    .hero-actions .btn { flex: 1 1 175px; }
-    @media (min-width: 560px) {
-      .hero-actions .btn { flex: 0 0 auto; }
+    .hero-cta .btn { flex: 1 1 180px; }
+    @media (min-width: 520px) {
+      .hero-cta .btn { flex: 0 0 auto; }
     }
 
     .hero-facts {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
     }
-    .fact-item { min-width: 0; }
+    @media (max-width: 440px) {
+      .hero-facts { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+    }
     .fact-value {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
-      font-size: clamp(18px, 3.6vw, 22px);
-      font-weight: 400;
+      font-size: 21px;
       color: var(--ink);
       line-height: 1.15;
     }
@@ -444,21 +439,21 @@
       margin-top: 3px;
     }
 
-    /* Hero Editorial Media Card */
+    /* Hero Visual Card */
     .hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
+      min-width: 0;
     }
 
     .hero-media {
       position: relative;
       aspect-ratio: 4 / 3;
-      width: 100%;
+      background: linear-gradient(145deg, #EFE7DA 0%, #DFCBB0 100%);
       overflow: hidden;
-      background: linear-gradient(135deg, #EFE7DA 0%, #DFD1BC 100%);
     }
     .hero-media img {
       position: absolute;
@@ -468,7 +463,7 @@
       object-fit: cover;
       z-index: 2;
     }
-    .hero-art {
+    .hero-fallback {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -480,8 +475,7 @@
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      background: var(--surface);
+      gap: 12px;
     }
     .hero-live-status {
       display: flex;
@@ -506,18 +500,18 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #10B981;
+      background: #16A34A;
     }
 
     /* =========================================================================
-       SECTIONS COMMON
+       SHARED SECTION STYLING
        ========================================================================= */
     .section {
-      padding: clamp(48px, 7vw, 88px) 0;
+      padding: clamp(44px, 7vw, 84px) 0;
       scroll-margin-top: var(--header-h);
     }
     .section-alt {
-      background: var(--surface-soft);
+      background: var(--bg-soft);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
@@ -527,8 +521,8 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: clamp(24px, 4vw, 36px);
+      gap: 14px;
+      margin-bottom: clamp(22px, 3.5vw, 34px);
     }
     .section-title {
       font-size: clamp(26px, 4.4vw, 38px);
@@ -536,9 +530,9 @@
     }
     .section-desc {
       margin-top: 8px;
-      font-size: 15px;
       color: var(--muted);
-      max-width: 580px;
+      max-width: 600px;
+      font-size: 14.5px;
     }
 
     /* Tabs */
@@ -549,16 +543,16 @@
       margin-bottom: 22px;
     }
     .tab-btn {
-      min-height: 40px;
-      padding: 8px 16px;
+      min-height: 42px;
+      padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-soft);
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
     .tab-btn:hover { border-color: var(--bronze); color: var(--ink); }
     .tab-btn.active {
@@ -575,35 +569,35 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
-    @media (min-width: 640px) {
+    @media (min-width: 680px) {
       .cabins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (min-width: 1020px) {
-      .cabins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    @media (min-width: 1060px) {
+      .cabins-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .cabin-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-xs);
-      transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      min-width: 0;
     }
     .cabin-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-sm);
-      border-color: var(--bronze-border);
+      border-color: var(--border-strong);
     }
 
     .cabin-media {
       position: relative;
       aspect-ratio: 16 / 10;
-      width: 100%;
       overflow: hidden;
-      background: var(--surface-soft);
+      background: var(--bg-soft);
     }
     .cabin-media img {
       position: absolute;
@@ -613,26 +607,26 @@
       object-fit: cover;
       z-index: 2;
     }
-    .cabin-art {
+    .cabin-media svg.cabin-art {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
     }
-    .cabin-cap {
+    .cabin-cap-badge {
       position: absolute;
       top: 12px;
       left: 12px;
       z-index: 3;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
     }
 
     .cabin-body {
@@ -641,12 +635,14 @@
       flex-direction: column;
       flex: 1;
       gap: 10px;
+      min-width: 0;
     }
-    .cabin-head {
+    .cabin-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .cabin-name {
       font-size: clamp(22px, 4.2vw, 26px);
@@ -654,8 +650,8 @@
     }
     .cabin-price {
       font-size: 14px;
-      font-weight: 600;
-      color: var(--bronze);
+      font-weight: 700;
+      color: var(--bronze-dark);
       white-space: nowrap;
     }
     .cabin-desc {
@@ -668,8 +664,7 @@
       flex-direction: column;
       gap: 5px;
       margin-top: 2px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      margin-bottom: 6px;
       font-size: 13px;
       color: var(--ink-soft);
     }
@@ -679,10 +674,7 @@
       gap: 7px;
     }
     .cabin-feats svg { color: var(--bronze); }
-    .cabin-foot {
-      margin-top: auto;
-      padding-top: 12px;
-    }
+    .cabin-body .btn { margin-top: auto; width: 100%; }
 
     /* =========================================================================
        SERVICES SECTION
@@ -695,7 +687,7 @@
     @media (min-width: 680px) {
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (min-width: 1020px) {
+    @media (min-width: 1060px) {
       .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
@@ -708,38 +700,30 @@
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--shadow-xs);
-      transition: border-color 0.2s ease;
+      transition: border-color 0.18s ease;
+      min-width: 0;
     }
-    .service-card.is-added {
-      border-color: var(--ok-border);
-      background: #FAFFFC;
+    .service-card.selected {
+      border-color: var(--bronze);
+      background: #FFFDF9;
     }
-    .service-top {
+    .service-head {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 10px;
     }
     .service-title { font-size: 21px; color: var(--ink); }
-    .service-meta {
-      font-size: 12px;
-      color: var(--bronze);
-      font-weight: 600;
-      white-space: nowrap;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--bronze-bg);
-    }
-    .service-desc { font-size: 13.5px; color: var(--muted); }
+    .service-meta { font-size: 12px; color: var(--muted); }
+    .service-desc { font-size: 13.5px; color: var(--muted); flex: 1; }
     .service-foot {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
     .service-price { font-size: 16px; font-weight: 700; color: var(--ink); }
 
@@ -752,7 +736,7 @@
       gap: 12px;
     }
     @media (min-width: 820px) {
-      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
     }
 
     .menu-item {
@@ -762,55 +746,49 @@
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       box-shadow: var(--shadow-xs);
+      min-width: 0;
     }
-    .menu-item.has-qty {
-      border-color: var(--bronze-border);
+    .menu-item.in-cart {
+      border-color: var(--bronze);
       background: #FFFDF9;
     }
     .menu-top {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .menu-name {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-size: clamp(19px, 3.8vw, 22px);
-      font-weight: 400;
       color: var(--ink);
     }
-    .menu-weight {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .menu-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .menu-weight { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .menu-desc { font-size: 13px; color: var(--muted); }
     .menu-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
-    .menu-price { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .menu-price { font-size: 15.5px; font-weight: 700; color: var(--ink); }
 
-    .stepper {
+    .qty-control {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface-soft);
+      background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 3px;
     }
-    .step-btn {
+    .qty-btn {
       width: 32px;
       height: 32px;
       border-radius: 50%;
@@ -821,31 +799,31 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: var(--shadow-xs);
     }
-    .step-btn:hover { background: var(--ink); color: #FFFFFF; }
-    .step-val {
+    .qty-btn:hover { background: var(--ink); color: #FFFFFF; }
+    .qty-val {
       min-width: 24px;
       text-align: center;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* =========================================================================
-       3D ROOM TOUR
+       3D ROOM TOUR SECTION
        ========================================================================= */
     .tour-shell {
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: #1A1714;
-      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      background: #1B1815;
+      box-shadow: var(--shadow-md);
+      width: 100%;
     }
     .tour-shell.is-fullscreen {
       position: fixed;
       inset: 0;
-      z-index: 210;
+      z-index: 250;
       border-radius: 0;
       border: none;
       display: flex;
@@ -855,9 +833,9 @@
     .tour-stage {
       position: relative;
       width: 100%;
-      height: clamp(320px, 56vh, 560px);
+      height: clamp(320px, 54vh, 560px);
       overflow: hidden;
-      background: #1A1714;
+      background: #1B1815;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
@@ -872,11 +850,7 @@
     }
     .tour-stage.interactive:active { cursor: grabbing; }
 
-    #tourCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    #tourCanvas { width: 100%; height: 100%; display: block; }
 
     .tour-top-bar {
       position: absolute;
@@ -894,31 +868,33 @@
     .tour-badge {
       padding: 7px 13px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(250, 247, 242, 0.92);
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 600;
-      max-width: calc(100% - 148px);
+      max-width: calc(100% - 172px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: var(--shadow-xs);
     }
-    .tour-controls { display: flex; gap: 6px; }
+    .tour-controls {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .tour-ctrl-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(30, 26, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(30, 26, 22, 0.78);
       color: #FFFFFF;
-      backdrop-filter: blur(8px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
-    .tour-ctrl-btn.active, .tour-ctrl-btn:hover {
+    .tour-ctrl-btn.active {
       background: var(--bronze);
       border-color: var(--bronze);
     }
@@ -927,26 +903,26 @@
       position: absolute;
       inset: 0;
       z-index: 12;
-      background: radial-gradient(circle, rgba(30, 26, 22, 0.22), rgba(30, 26, 22, 0.62));
+      background: radial-gradient(circle, rgba(24, 20, 16, 0.30), rgba(24, 20, 16, 0.68));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 20px;
+      padding: 16px;
       text-align: center;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
     .tour-guard.hidden { opacity: 0; pointer-events: none; }
 
-    .tour-exit-touch {
+    .tour-exit-btn {
       position: absolute;
       bottom: 12px;
       right: 12px;
       z-index: 15;
       display: none;
     }
-    .tour-stage.interactive .tour-exit-touch { display: inline-flex; }
+    .tour-stage.interactive .tour-exit-btn { display: inline-flex; }
 
     .hotspots-layer {
       position: absolute;
@@ -962,7 +938,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--bronze);
@@ -971,46 +947,37 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
     .hotspot::before {
       content: "";
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--bronze);
     }
 
-    .tour-bar {
-      background: var(--surface);
+    .tour-footer {
       padding: 12px 14px;
+      background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .scene-tabs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      width: 100%;
+      gap: 8px;
     }
-    @media (min-width: 640px) {
-      .scene-tabs { display: flex; flex-wrap: wrap; width: auto; }
+    @media (min-width: 680px) {
+      .tour-footer { display: flex; flex-wrap: wrap; align-items: center; }
     }
     .scene-tab {
-      min-height: 38px;
-      padding: 7px 14px;
-      border-radius: 999px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--bg);
       color: var(--ink-soft);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      text-align: center;
     }
     .scene-tab.active {
       background: var(--ink);
@@ -1019,7 +986,7 @@
     }
 
     /* =========================================================================
-       BOOKING SECTION (CUSTOM CALENDAR + HOURLY SLOTS + STICKY SUMMARY)
+       SMART BOOKING SECTION
        ========================================================================= */
     .booking-layout {
       display: grid;
@@ -1027,11 +994,8 @@
       gap: 20px;
       align-items: start;
     }
-    @media (min-width: 960px) {
-      .booking-layout {
-        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-        gap: 26px;
-      }
+    @media (min-width: 980px) {
+      .booking-layout { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr); gap: 24px; }
     }
 
     .booking-panel {
@@ -1041,87 +1005,72 @@
       padding: clamp(16px, 3vw, 28px);
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
       box-shadow: var(--shadow-xs);
       min-width: 0;
     }
 
-    .step-head {
+    .step-block {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
     }
     .step-label {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--ink);
-    }
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bronze-bg);
-      color: var(--bronze-dark);
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
     }
 
-    /* Cabin Selector Pills */
-    .cabin-picker {
+    /* Cabin Selector inside Booking */
+    .cabin-picker-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
-    @media (min-width: 620px) {
-      .cabin-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .cabin-picker-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .cabin-pick-btn {
       padding: 11px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--surface-warm);
       text-align: left;
       cursor: pointer;
-      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
       min-width: 0;
-    }
-    .cabin-pick-btn:hover { border-color: var(--bronze); }
-    .cabin-pick-btn.active {
-      background: var(--bronze-bg);
-      border-color: var(--bronze);
-      box-shadow: inset 0 0 0 1px var(--bronze);
+      transition: all 0.16s ease;
     }
     .cabin-pick-btn strong {
       display: block;
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-size: 18px;
-      font-weight: 400;
       color: var(--ink);
       line-height: 1.2;
     }
-    .cabin-pick-btn span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
+    .cabin-pick-btn span { font-size: 11.5px; color: var(--muted); }
+    .cabin-pick-btn.active {
+      border-color: var(--bronze);
+      background: var(--bronze-soft);
+      box-shadow: inset 0 0 0 1px var(--bronze);
     }
 
     /* Custom Interactive Calendar */
     .cal-box {
-      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 14px;
+      background: var(--surface-warm);
     }
     .cal-head {
       display: flex;
@@ -1132,7 +1081,6 @@
     .cal-month {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-size: 20px;
-      font-weight: 400;
       color: var(--ink);
       text-transform: capitalize;
     }
@@ -1143,7 +1091,7 @@
       text-align: center;
     }
     .cal-weekdays span {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       padding-bottom: 6px;
@@ -1154,64 +1102,49 @@
       border: 1px solid transparent;
       background: var(--surface);
       color: var(--ink);
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.14s ease;
     }
     .cal-day:hover:not(:disabled) { border-color: var(--bronze); }
-    .cal-day.is-today { border-color: var(--bronze-border); font-weight: 700; }
-    .cal-day.is-selected {
+    .cal-day.today { border-color: var(--bronze); color: var(--bronze-dark); }
+    .cal-day.selected {
       background: var(--ink);
       border-color: var(--ink);
       color: #FFFFFF;
-      font-weight: 700;
     }
     .cal-day:disabled {
       background: transparent;
-      color: #BEB5A8;
+      color: #C2B8AC;
       cursor: not-allowed;
     }
 
-    /* Duration Pills */
-    .durations-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+    /* Availability Legend & Hourly Slots (10:00 - 23:00) */
+    .avail-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
     }
-    @media (min-width: 620px) {
-      .durations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .dur-btn {
-      padding: 10px 10px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      text-align: left;
-      cursor: pointer;
-      min-width: 0;
-      transition: all 0.16s ease;
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
     }
-    .dur-btn strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); }
-    .dur-btn span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .dur-btn:hover:not(:disabled) { border-color: var(--bronze); }
-    .dur-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-    .dur-btn.active strong, .dur-btn.active span { color: #FFFFFF; }
-    .dur-btn:disabled {
-      opacity: 0.55;
-      background: var(--busy-bg);
-      border-color: var(--busy-border);
-      cursor: not-allowed;
-    }
+    .legend-dot.free { background: #16A34A; }
+    .legend-dot.pending { background: #D97706; }
+    .legend-dot.busy { background: #DC2626; }
 
-    /* Hourly Time Slots Grid (10:00 -> 23:00 every 1 hour) */
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1231,9 +1164,9 @@
       width: 100%;
       padding: 7px 4px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--ok-border);
-      background: var(--ok-bg);
-      color: var(--ok-text);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -1245,68 +1178,99 @@
     .slot-time { font-size: 13.5px; font-weight: 600; line-height: 1.1; }
     .slot-status { font-size: 10px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
 
-    .slot-btn:hover:not(:disabled) {
-      border-color: #10B981;
-      transform: translateY(-1px);
-    }
-    .slot-btn.active {
+    .slot-btn.st-free { border-color: #BBF7D0; background: #F7FEF9; }
+    .slot-btn.st-free .slot-status { color: var(--ok-text); }
+    .slot-btn.st-free:hover { border-color: var(--bronze); }
+
+    .slot-btn.st-active {
       background: var(--ink);
       border-color: var(--ink);
       color: #FFFFFF;
     }
-    .slot-btn.status-pending {
+    .slot-btn.st-active .slot-status { color: #E8D2B0; }
+
+    .slot-btn.st-pending {
       background: var(--warn-bg);
       border-color: var(--warn-border);
       color: var(--warn-text);
       cursor: not-allowed;
     }
-    .slot-btn.status-busy {
+    .slot-btn.st-busy {
       background: var(--busy-bg);
       border-color: var(--busy-border);
       color: var(--busy-text);
       cursor: not-allowed;
-      opacity: 0.85;
     }
-    .slot-btn.status-busy .slot-time { text-decoration: line-through; }
-    .slot-btn.status-short {
-      background: var(--warn-bg);
-      border-color: #FDE68A;
-      color: var(--warn-text);
-      cursor: not-allowed;
-    }
-    .slot-btn.status-past {
-      background: var(--surface-soft);
+    .slot-btn.st-busy .slot-time { text-decoration: line-through; }
+
+    .slot-btn.st-short, .slot-btn.st-past {
+      background: #F4F1EC;
       border-color: var(--border);
-      color: #A89E92;
+      color: #A2978B;
       cursor: not-allowed;
-      opacity: 0.72;
     }
 
-    .slots-hint {
-      margin-top: 10px;
+    /* Durations / Packages */
+    .durations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .durations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .dur-btn {
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      background: var(--surface-soft);
       border: 1px solid var(--border);
-      font-size: 12.5px;
-      color: var(--ink-soft);
+      background: var(--surface-warm);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
       display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .dur-btn strong { font-size: 13.5px; }
+    .dur-btn span { font-size: 11.5px; color: var(--muted); }
+    .dur-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .dur-btn.active span { color: #E5D4BA; }
+    .dur-btn:disabled { opacity: 0.48; cursor: not-allowed; text-decoration: line-through; }
+
+    /* Guests & Inputs */
+    .guests-row {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
     }
 
-    /* Guests & Contact Inputs */
     .inputs-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 12px;
     }
-    @media (min-width: 560px) {
+    @media (min-width: 600px) {
       .inputs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .span-2 { grid-column: span 2; }
     }
-    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
     .field label {
       font-size: 12px;
       font-weight: 600;
@@ -1317,133 +1281,113 @@
       min-height: 46px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 16px; /* Prevents iOS Safari zoom */
-      outline: none;
-      transition: border-color 0.18s ease;
-    }
-    .field input:focus, .field textarea:focus { border-color: var(--bronze); }
-
-    .guests-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-soft);
       border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--ink);
+      font-size: 16px; /* Без автозума на iOS */
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--bronze);
+      background: var(--surface);
     }
 
     /* Sticky Summary Card */
     .summary-card {
       background: var(--surface);
-      border: 1px solid var(--bronze-border);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-lg);
-      padding: clamp(18px, 3vw, 26px);
+      padding: clamp(18px, 3vw, 24px);
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
     }
-    @media (min-width: 960px) {
-      .summary-card { position: sticky; top: calc(var(--header-h) + 20px); }
+    @media (min-width: 980px) {
+      .summary-card { position: sticky; top: calc(var(--header-h) + 18px); }
     }
-    .summary-title { font-size: 25px; color: var(--ink); }
 
+    .summary-title { font-size: 25px; color: var(--ink); }
     .summary-rows {
-      list-style: none;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      font-size: 14px;
+      font-size: 13.5px;
     }
-    .summary-rows li {
+    .summary-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 9px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-    .summary-rows span { color: var(--muted); }
-    .summary-rows strong { text-align: right; color: var(--ink); }
+    .summary-row span { color: var(--muted); }
+    .summary-row strong { color: var(--ink); text-align: right; }
 
-    .summary-items {
+    .summary-sublist {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
+      font-size: 13px;
     }
-    .summary-subhead {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--bronze);
-    }
-    .summary-chip-row {
+    .summary-subitem {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 13px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--surface-soft);
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
     }
-    .chip-remove {
+    .remove-chip-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       border: none;
       background: transparent;
       color: var(--muted);
-      cursor: pointer;
       display: inline-flex;
-      padding: 2px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .chip-remove:hover { color: var(--busy-text); }
+    .remove-chip-btn:hover { background: var(--busy-bg); color: var(--busy-text); }
 
-    .summary-total-box {
-      padding-top: 12px;
-      border-top: 1px solid var(--border-strong);
+    .summary-total-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--ink);
     }
     .summary-total-val {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-size: 30px;
-      font-weight: 400;
       color: var(--ink);
     }
 
-    .booking-feedback {
-      display: none;
-      padding: 14px;
+    .form-notice {
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      line-height: 1.5;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
     }
-    .booking-feedback.ok {
-      display: block;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok-text);
-    }
-    .booking-feedback.err {
-      display: block;
-      background: var(--busy-bg);
-      border: 1px solid var(--busy-border);
-      color: var(--busy-text);
-    }
+    .form-notice.show { display: block; }
+    .form-notice.err { background: var(--busy-bg); border: 1px solid var(--busy-border); color: var(--busy-text); }
+    .form-notice.ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text); }
 
     /* =========================================================================
-       FOOTER
+       FOOTER & MOBILE QUICK BAR
        ========================================================================= */
     .footer {
       background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: clamp(36px, 5vw, 56px) 0 36px;
+      padding: 44px 0 36px;
     }
     .footer-grid {
       display: grid;
@@ -1451,77 +1395,59 @@
       gap: 24px;
     }
     @media (min-width: 780px) {
-      .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
     }
     .footer-col-title {
       font-family: 'Tenor Sans', 'Onest', sans-serif;
       font-size: 20px;
-      font-weight: 400;
       color: var(--ink);
       margin-bottom: 10px;
     }
-    .footer-text { font-size: 13.5px; color: var(--muted); }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .footer-bottom {
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .footer-text { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-    /* =========================================================================
-       MOBILE BOTTOM QUICK BAR
-       ========================================================================= */
     .mobile-bar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 80;
+      z-index: 85;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
-      padding: 8px 10px calc(8px + var(--safe-bottom));
-      background: rgba(255, 255, 255, 0.95);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 9px 12px calc(9px + var(--safe-bottom));
+      background: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
     }
-    @media (min-width: 960px) { .mobile-bar { display: none; } }
-
     .mobile-bar a {
       min-height: 44px;
-      border-radius: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      background: var(--surface-soft);
+      gap: 6px;
     }
     .mobile-bar a.primary {
       background: var(--ink);
+      border-color: var(--ink);
       color: #FFFFFF;
     }
+    @media (min-width: 960px) { .mobile-bar { display: none; } }
 
-    /* =========================================================================
-       MODAL: LOCAL PHOTO PREVIEW
-       ========================================================================= */
+    /* Local Photo Preview Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 250;
-      background: rgba(30, 26, 22, 0.52);
-      backdrop-filter: blur(5px);
+      z-index: 260;
+      background: rgba(30, 26, 22, 0.48);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1530,29 +1456,40 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 86dvh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
     }
-    .upload-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .upload-item {
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .upload-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .upload-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
+      border-radius: 12px;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       font-size: 13px;
-      cursor: pointer;
     }
-    .upload-item input { display: none; }
+    .upload-row input[type="file"] { display: none; }
   </style>
 </head>
 <body>
@@ -1563,7 +1500,7 @@
        ========================================================================= -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="SAQ Сакский банный комплекс">
+      <a href="#top" class="brand" aria-label="SAQ — Сакский банный комплекс">
         <img id="headerLogoImg" class="brand-logo-img" alt="SAQ" style="display:none;" />
         <svg id="headerLogoSvg" class="brand-svg" viewBox="0 0 240 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <text x="120" y="33" text-anchor="middle" fill="#1E1A16" font-family="Onest, sans-serif" font-weight="500" font-size="32" letter-spacing="15">SAQ</text>
@@ -1575,7 +1512,7 @@
         </svg>
       </a>
 
-      <nav class="nav-desktop" aria-label="Основная навигация">
+      <nav class="nav-desktop" aria-label="Навигация">
         <a href="#cabins">Срубы</a>
         <a href="#services">Услуги</a>
         <a href="#menu">Меню</a>
@@ -1584,27 +1521,31 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#booking" class="btn btn-primary btn-sm desktop-only">Забронировать</a>
+        <a href="#booking" class="btn btn-primary desktop-only" style="min-height:42px; padding:8px 18px;">Забронировать</a>
         <button type="button" class="burger" id="burgerBtn" aria-label="Открыть меню">
-          <span></span><span></span><span></span>
+          <svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Mobile Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer">
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="display-font" style="font-size:24px; letter-spacing:0.14em;">SAQ</span>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Закрыть меню">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
     <nav class="drawer-nav">
-      <a href="#cabins"><span>Срубы комплекса</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
-      <a href="#services"><span>Доп. услуги и парение</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
-      <a href="#menu"><span>Меню кухни и чайной</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#cabins"><span>Срубы</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#services"><span>Услуги и парение</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#menu"><span>Меню кухни</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
       <a href="#tour"><span>3D рум-тур</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
       <a href="#booking"><span>Бронирование</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
+      <a href="#contacts"><span>Контакты и 2ГИС</span><svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></a>
     </nav>
-    <div style="display:flex; flex-direction:column; gap:10px;">
-      <a href="#booking" class="btn btn-primary drawer-close">Забронировать визит</a>
-      <a id="drawer2gisLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Открыть маршрут в 2ГИС</a>
-    </div>
+    <a href="#booking" class="btn btn-primary" id="drawerBookBtn" style="width:100%;">Забронировать визит</a>
   </div>
 
   <!-- =========================================================================
@@ -1616,30 +1557,28 @@
         <div class="eyebrow"><span class="eyebrow-line"></span><span>Алматы · Талгарский район</span></div>
         <h1 class="hero-title">Отдых, который нужен каждому: <em>сакская баня, парение, чан и природа</em></h1>
         <p class="hero-lead">
-          Живой пар на дровах без духоты, грамотный пармастер, горячий чан под открытым небом,
-          ледяная купель и национальная кухня. Выберите сруб и забронируйте удобное время онлайн.
+          Пять приватных срубов на дровах у подножия гор. Мягкий целебный пар с травами, опытные пармастера, горячий чан, ледяная купель и национальная кухня к вашему приезду.
         </p>
-        <div class="hero-actions">
+        <div class="hero-cta">
           <a href="#booking" class="btn btn-primary">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             Забронировать
           </a>
           <a href="#tour" class="btn btn-outline">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
             Смотреть 3D-тур
           </a>
         </div>
-
         <div class="hero-facts">
-          <div class="fact-item">
-            <div class="fact-value">До 40 гостей</div>
-            <div class="fact-label">Просторные залы</div>
+          <div class="fact-card">
+            <div class="fact-value tabular">До 40</div>
+            <div class="fact-label">Гостей в одном срубе</div>
           </div>
-          <div class="fact-item">
-            <div class="fact-value">5 срубов</div>
-            <div class="fact-label">Приватный отдых</div>
+          <div class="fact-card">
+            <div class="fact-value tabular">5 срубов</div>
+            <div class="fact-label">Полная приватность</div>
           </div>
-          <div class="fact-item">
+          <div class="fact-card">
             <div class="fact-value">На дровах</div>
             <div class="fact-label">Живой сакский пар</div>
           </div>
@@ -1648,27 +1587,21 @@
 
       <div class="hero-card">
         <div class="hero-media">
-          <svg class="hero-art" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg class="hero-fallback" viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#F2EAE0" />
-                <stop offset="58%" stop-color="#E2D3BE" />
-                <stop offset="100%" stop-color="#CBB596" />
+              <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F2E9DC"/>
+                <stop offset="55%" stop-color="#DFCCB2"/>
+                <stop offset="100%" stop-color="#C6A984"/>
               </linearGradient>
-              <radialGradient id="hSun" cx="72%" cy="28%" r="34%">
-                <stop offset="0%" stop-color="#FFF9EF" stop-opacity="0.95" />
-                <stop offset="100%" stop-color="#F2EAE0" stop-opacity="0" />
-              </radialGradient>
             </defs>
-            <rect width="640" height="480" fill="url(#hSky)" />
-            <rect width="640" height="480" fill="url(#hSun)" />
-            <path d="M0 320 L130 205 L245 280 L385 170 L520 265 L640 205 L640 480 L0 480 Z" fill="#C4AD8E" opacity="0.55" />
-            <path d="M0 365 L175 260 L330 335 L490 240 L640 315 L640 480 L0 480 Z" fill="#9A7443" opacity="0.34" />
-            <rect x="170" y="295" width="300" height="120" rx="8" fill="#463729" opacity="0.88" />
-            <polygon points="150,300 320,235 490,300" fill="#2E241C" />
-            <rect x="278" y="340" width="84" height="75" rx="4" fill="#F2D7AE" opacity="0.85" />
-            <circle cx="320" cy="142" r="46" stroke="#9A7443" stroke-width="1" stroke-opacity="0.45" fill="none" />
-            <text x="320" y="150" text-anchor="middle" fill="#6F522D" font-family="Tenor Sans, sans-serif" font-size="24" letter-spacing="8">SAQ</text>
+            <rect width="640" height="480" fill="url(#hg1)"/>
+            <path d="M0 330 Q150 215 310 285 T640 250 L640 480 L0 480 Z" fill="#B69469" fill-opacity="0.28"/>
+            <path d="M0 375 Q220 295 430 345 T640 325 L640 480 L0 480 Z" fill="#8E6C42" fill-opacity="0.24"/>
+            <circle cx="490" cy="126" r="56" fill="#FFFFFF" fill-opacity="0.34"/>
+            <rect x="64" y="54" width="512" height="372" rx="18" fill="none" stroke="#8E6C42" stroke-opacity="0.24" stroke-width="1.2"/>
+            <text x="320" y="236" text-anchor="middle" fill="#5D4629" fill-opacity="0.62" font-family="Tenor Sans, Onest, sans-serif" font-size="48" letter-spacing="18">SAQ</text>
+            <text x="320" y="270" text-anchor="middle" fill="#6F5637" fill-opacity="0.58" font-family="Onest, sans-serif" font-size="11" font-weight="600" letter-spacing="5">САҚ МОНША КЕШЕНІ</text>
           </svg>
           <img id="heroBgImg" alt="Сакский банный комплекс SAQ" style="display:none;" />
         </div>
@@ -1681,7 +1614,7 @@
             <span class="tabular" style="font-size:12.5px; color:var(--muted); font-weight:600;">10:00 — 02:00</span>
           </div>
           <p style="font-size:13.5px; color:var(--ink-soft);">
-            Парная и банный чан прогреваются заранее точно к вашему приезду — без ожидания на месте.
+            Парная и банный чан прогреваются заранее к точному времени вашего визита. Выберите удобный час в расписании ниже.
           </p>
         </div>
       </div>
@@ -1695,9 +1628,9 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span><span>Локации комплекса</span></div>
-          <h2 class="section-title">Пять просторных срубов</h2>
-          <p class="section-desc">Выберите подходящий формат — от уютного семейного вечера до масштабного отдыха большой компанией.</p>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Приватные резиденции</span></div>
+          <h2 class="section-title">Срубы комплекса SAQ</h2>
+          <p class="section-desc">Пять отдельных локаций для семейного отдыха, встреч с друзьями и масштабных праздников.</p>
         </div>
       </div>
       <div class="cabins-grid" id="cabinsGrid"></div>
@@ -1705,7 +1638,7 @@
   </section>
 
   <!-- =========================================================================
-       ADDITIONAL SERVICES & RITUALS SECTION
+       SERVICES SECTION
        ========================================================================= -->
   <section class="section" id="services">
     <div class="container">
@@ -1713,7 +1646,7 @@
         <div>
           <div class="eyebrow"><span class="eyebrow-line"></span><span>Парение и SPA</span></div>
           <h2 class="section-title">Дополнительные услуги</h2>
-          <p class="section-desc">Отметьте нужные ритуалы и аксессуары — они автоматически добавятся в расчёт вашей брони.</p>
+          <p class="section-desc">Добавьте ритуалы парения, горячий чан или веники прямо в расчёт вашей брони.</p>
         </div>
       </div>
       <div class="tabs-row" id="serviceTabs"></div>
@@ -1722,15 +1655,15 @@
   </section>
 
   <!-- =========================================================================
-       KITCHEN & TEA MENU SECTION
+       MENU SECTION
        ========================================================================= -->
   <section class="section section-alt" id="menu">
     <div class="container">
       <div class="section-head">
         <div>
           <div class="eyebrow"><span class="eyebrow-line"></span><span>Кухня и чайная</span></div>
-          <h2 class="section-title">Меню комплекса</h2>
-          <p class="section-desc">Вы можете оформить предзаказ горячих блюд и самовара заранее, чтобы стол накрыли точно к нужному времени.</p>
+          <h2 class="section-title">Меню предзаказа</h2>
+          <p class="section-desc">Приготовим сырне, наваристую сорпу и поставим самовар на дровах точно к вашему столу.</p>
         </div>
       </div>
       <div class="tabs-row" id="menuTabs"></div>
@@ -1745,13 +1678,13 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="eyebrow"><span class="eyebrow-line"></span><span>Обзор 360°</span></div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span>Обзор пространства</span></div>
           <h2 class="section-title">Интерактивный 3D рум-тур</h2>
-          <p class="section-desc">Осмотрите зоны комплекса внутри. Вы также можете загрузить собственную 360°-панораму с устройства.</p>
+          <p class="section-desc">Осмотрите парную, чан под открытым небом, гостиную и раздевалку в обзоре 360°.</p>
         </div>
-        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+        <label class="btn btn-outline" style="cursor:pointer;">
           <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Загрузить 360° фото
+          Своё 360° фото
           <input type="file" id="panoUploadInput" accept="image/*" style="display:none;" />
         </label>
       </div>
@@ -1764,47 +1697,44 @@
           <div class="tour-top-bar">
             <div class="tour-badge" id="tourSceneLabel">Сакская парная на дровах</div>
             <div class="tour-controls">
-              <button type="button" class="tour-ctrl-btn active" id="btnAutoRotate" aria-label="Автовращение" title="Автовращение">
+              <button type="button" class="tour-ctrl-btn active" id="btnAutoRotate" aria-label="Автовращение">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               </button>
-              <button type="button" class="tour-ctrl-btn" id="btnZoomIn" aria-label="Приблизить" title="Приблизить">
+              <button type="button" class="tour-ctrl-btn" id="btnZoomIn" aria-label="Приблизить">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
-              <button type="button" class="tour-ctrl-btn" id="btnZoomOut" aria-label="Отдалить" title="Отдалить">
+              <button type="button" class="tour-ctrl-btn" id="btnZoomOut" aria-label="Отдалить">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
-              <button type="button" class="tour-ctrl-btn" id="btnFullscreen" aria-label="Во весь экран" title="Во весь экран">
+              <button type="button" class="tour-ctrl-btn" id="btnFullscreen" aria-label="Во весь экран">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               </button>
             </div>
           </div>
 
           <div class="tour-guard" id="tourGuard">
-            <button type="button" class="btn btn-primary" id="startTourBtn">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <button type="button" class="btn btn-bronze" id="startTourBtn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
               Коснитесь для обзора 360°
             </button>
-            <span style="font-size:12.5px; color:rgba(255,255,255,0.85);">Скролл страницы защищён от случайных касаний</span>
+            <span style="font-size:12.5px; color:rgba(255,255,255,0.85);">Скролл страницы защищён от случайного вращения</span>
           </div>
 
-          <button type="button" class="btn btn-outline btn-sm tour-exit-touch" id="exitTouchBtn">Завершить обзор</button>
+          <button type="button" class="btn btn-outline tour-exit-btn" id="exitTouchBtn" style="min-height:38px; padding:6px 14px; font-size:12.5px;">Завершить обзор</button>
         </div>
 
-        <div class="tour-bar">
-          <div class="scene-tabs" id="sceneTabs">
-            <button type="button" class="scene-tab active" data-scene="steam">Сакская парная</button>
-            <button type="button" class="scene-tab" data-scene="vat">Чан и купель</button>
-            <button type="button" class="scene-tab" data-scene="lounge">Комната отдыха</button>
-            <button type="button" class="scene-tab" data-scene="locker">Раздевалка</button>
-          </div>
-          <span style="font-size:12.5px; color:var(--muted);">Переходите по точкам внутри панорамы</span>
+        <div class="tour-footer" id="sceneTabs">
+          <button type="button" class="scene-tab active" data-scene="steam">Сакская парная</button>
+          <button type="button" class="scene-tab" data-scene="vat">Чан и купель</button>
+          <button type="button" class="scene-tab" data-scene="lounge">Комната отдыха</button>
+          <button type="button" class="scene-tab" data-scene="locker">Раздевалка</button>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       SMART BOOKING SECTION (DATE + HOURLY SLOTS + LIVE SUMMARY)
+       SMART BOOKING SECTION
        ========================================================================= -->
   <section class="section section-alt" id="booking">
     <div class="container">
@@ -1816,34 +1746,30 @@
         </div>
       </div>
 
-      <div class="booking-layout">
-        <!-- Left Steps -->
-        <form id="bookingForm" class="booking-panel" novalidate>
+      <form id="bookingForm" class="booking-layout" novalidate>
+        <!-- Left Column: Steps -->
+        <div class="booking-panel">
           <!-- Step 1: Cabin -->
-          <div>
-            <div class="step-head">
-              <span class="step-label"><span class="step-num">1</span>Выберите сруб</span>
-            </div>
-            <div class="cabin-picker" id="cabinPicker"></div>
+          <div class="step-block">
+            <div class="step-label"><span>1. Выберите сруб</span></div>
+            <div class="cabin-picker-grid" id="bookingCabinPicker"></div>
           </div>
 
-          <!-- Step 2: Custom Calendar -->
-          <div>
-            <div class="step-head">
-              <span class="step-label"><span class="step-num">2</span>Дата посещения</span>
-              <span id="selectedDateBadge" style="font-size:13px; font-weight:600; color:var(--bronze);">—</span>
+          <!-- Step 2: Calendar -->
+          <div class="step-block">
+            <div class="step-label">
+              <span>2. Дата посещения</span>
+              <span id="selectedDateReadable" style="color:var(--ink); text-transform:none; letter-spacing:0;">—</span>
             </div>
             <div class="cal-box">
               <div class="cal-head">
-                <div class="cal-month" id="calMonthTitle"></div>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Предыдущий месяц">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                  </button>
-                  <button type="button" class="icon-btn" id="calNextBtn" aria-label="Следующий месяц">
-                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                  </button>
-                </div>
+                <button type="button" class="icon-btn" id="calPrevBtn" aria-label="Предыдущий месяц">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="cal-month" id="calMonthLabel"></div>
+                <button type="button" class="icon-btn" id="calNextBtn" aria-label="Следующий месяц">
+                  <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
               </div>
               <div class="cal-weekdays">
                 <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
@@ -1853,46 +1779,39 @@
           </div>
 
           <!-- Step 3: Duration / Package -->
-          <div>
-            <div class="step-head">
-              <span class="step-label"><span class="step-num">3</span>Длительность или пакет</span>
-            </div>
+          <div class="step-block">
+            <div class="step-label"><span>3. Длительность или пакет</span></div>
             <div class="durations-grid" id="durationsGrid"></div>
           </div>
 
-          <!-- Step 4: Start Time (Every 1 hour 10:00 - 23:00) -->
-          <div id="timeSlotsSection">
-            <div class="step-head">
-              <span class="step-label"><span class="step-num">4</span>Время заезда</span>
-              <button type="button" class="btn btn-soft btn-sm" id="refreshSlotsBtn" style="min-height:32px; padding:4px 12px; font-size:12px;">
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                Обновить
-              </button>
+          <!-- Step 4: Hourly Start Time (10:00 - 23:00) -->
+          <div class="step-block">
+            <div class="step-label">
+              <span>4. Время заезда (каждый час)</span>
+              <span id="busySyncLabel" style="font-size:11.5px; color:var(--muted); text-transform:none; letter-spacing:0; font-weight:500;"></span>
             </div>
-            <div class="slots-grid tabular" id="slotsGrid"></div>
-            <div class="slots-hint" id="slotsHint">
-              <span id="slotsHintText">Выберите свободное время заезда</span>
-              <span class="tabular" id="computedIntervalLabel" style="font-weight:700; color:var(--ink);"></span>
+            <div class="avail-legend">
+              <span class="legend-chip"><span class="legend-dot free"></span>Свободно</span>
+              <span class="legend-chip"><span class="legend-dot pending"></span>Ожидает подтверждения</span>
+              <span class="legend-chip"><span class="legend-dot busy"></span>Занято</span>
             </div>
+            <div class="slots-grid tabular" id="timeSlotsGrid"></div>
           </div>
 
           <!-- Step 5: Guests & Contacts -->
-          <div>
-            <div class="step-head">
-              <span class="step-label"><span class="step-num">5</span>Гости и контакты</span>
-            </div>
-
-            <div class="guests-bar" style="margin-bottom:12px;">
+          <div class="step-block">
+            <div class="step-label"><span>5. Гости и контакты</span></div>
+            <div class="guests-row">
               <div>
-                <div style="font-size:14px; font-weight:600;">Количество гостей</div>
-                <div id="guestsLimitHint" style="font-size:12px; color:var(--muted);">До 12 человек</div>
+                <div style="font-size:14px; font-weight:600; color:var(--ink);">Количество гостей</div>
+                <div id="guestLimitHint" style="font-size:12px; color:var(--muted);">Максимум для сруба</div>
               </div>
-              <div class="stepper">
-                <button type="button" class="step-btn" id="guestsMinusBtn" aria-label="Уменьшить">
+              <div class="qty-control">
+                <button type="button" class="qty-btn" id="guestsMinusBtn" aria-label="Уменьшить">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </button>
-                <span class="step-val tabular" id="guestsCountVal">6</span>
-                <button type="button" class="step-btn" id="guestsPlusBtn" aria-label="Увеличить">
+                <span class="qty-val tabular" id="guestsCountVal">8</span>
+                <button type="button" class="qty-btn" id="guestsPlusBtn" aria-label="Увеличить">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </button>
               </div>
@@ -1900,70 +1819,64 @@
 
             <div class="inputs-grid">
               <div class="field">
-                <label for="clientNameInput">Ваше имя</label>
-                <input type="text" id="clientNameInput" placeholder="Как к вам обращаться" required />
+                <label for="clientName">Ваше имя *</label>
+                <input type="text" id="clientName" placeholder="Например, Арман" autocomplete="name" required />
               </div>
               <div class="field">
-                <label for="clientPhoneInput">Телефон / WhatsApp</label>
-                <input type="tel" id="clientPhoneInput" class="tabular" placeholder="+7 (7__) ___-__-__" required />
+                <label for="clientPhone">Телефон / WhatsApp *</label>
+                <input type="tel" id="clientPhone" placeholder="+7 (7__) ___-__-__" autocomplete="tel" required />
               </div>
-              <div class="field" style="grid-column:1 / -1;">
-                <label for="clientNoteInput">Пожелания (необязательно)</label>
-                <textarea id="clientNoteInput" rows="2" placeholder="Например: прогреть чан с цитрусами к 19:00"></textarea>
+              <div class="field span-2">
+                <label for="clientComment">Пожелания к визиту (необязательно)</label>
+                <textarea id="clientComment" rows="2" placeholder="Например: прогреть чан с цитрусами к началу, подготовить детские халаты"></textarea>
               </div>
             </div>
           </div>
-        </form>
+        </div>
 
-        <!-- Right Sticky Summary -->
+        <!-- Right Column: Sticky Summary -->
         <aside class="summary-card">
-          <h3 class="summary-title">Ваш визит в SAQ</h3>
-          <ul class="summary-rows">
-            <li><span>Сруб</span><strong id="sumCabin">—</strong></li>
-            <li><span>Дата</span><strong id="sumDate">—</strong></li>
-            <li><span>Время</span><strong class="tabular" id="sumTime">—</strong></li>
-            <li><span>Гостей</span><strong class="tabular" id="sumGuests">—</strong></li>
-            <li><span>Аренда сруба</span><strong class="tabular" id="sumCabinPrice">—</strong></li>
-          </ul>
+          <h3 class="summary-title">Ваше бронирование</h3>
+          <div class="summary-rows tabular" id="summaryMainRows"></div>
 
-          <div class="summary-items" id="sumServicesWrap" style="display:none;">
-            <div class="summary-subhead">Дополнительные услуги</div>
-            <div id="sumServicesList"></div>
+          <div id="summaryExtrasWrap" style="display:none; flex-direction:column; gap:8px;">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--bronze);">Доп. услуги</div>
+            <div class="summary-sublist" id="summaryServicesList"></div>
           </div>
 
-          <div class="summary-items" id="sumMenuWrap" style="display:none;">
-            <div class="summary-subhead">Предзаказ по меню</div>
-            <div id="sumMenuList"></div>
+          <div id="summaryMenuWrap" style="display:none; flex-direction:column; gap:8px;">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--bronze);">Предзаказ меню</div>
+            <div class="summary-sublist" id="summaryMenuList"></div>
           </div>
 
-          <div class="summary-total-box">
-            <span style="font-size:13.5px; color:var(--muted);">Предварительно</span>
-            <span class="summary-total-val tabular" id="sumTotal">0 ₸</span>
+          <div class="summary-total-row">
+            <span style="font-size:14px; font-weight:600; color:var(--muted);">Предварительно</span>
+            <span class="summary-total-val tabular" id="summaryTotalVal">0 ₸</span>
           </div>
 
-          <div class="booking-feedback" id="bookingFeedback"></div>
+          <div class="form-notice" id="bookingNotice"></div>
 
-          <button type="submit" form="bookingForm" class="btn btn-primary" id="submitBookingBtn" style="width:100%;">
-            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <button type="submit" class="btn btn-primary" id="submitBookingBtn" style="width:100%;">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             Отправить бронь в WhatsApp
           </button>
 
           <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-            Заявка фиксируется в графике комплекса и сразу открывается в WhatsApp администратора для подтверждения.
+            После отправки заявка сразу фиксируется у администратора и открывается чат WhatsApp для подтверждения визита.
           </p>
         </aside>
-      </div>
+      </form>
     </div>
   </section>
 
   <!-- =========================================================================
-       FOOTER & 2GIS
+       FOOTER & CONTACTS
        ========================================================================= -->
   <footer class="footer" id="contacts">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <svg class="brand-svg" style="height:48px; margin-bottom:12px;" viewBox="0 0 240 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg class="brand-svg" style="height:48px; margin-bottom:14px;" viewBox="0 0 240 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <text x="120" y="33" text-anchor="middle" fill="#1E1A16" font-family="Onest, sans-serif" font-weight="500" font-size="32" letter-spacing="15">SAQ</text>
             <line x1="22" y1="44" x2="108" y2="44" stroke="#9A7443" stroke-width="1" stroke-opacity="0.8" />
             <polygon points="120,39.5 124.5,44 120,48.5 115.5,44" stroke="#9A7443" stroke-width="1.2" fill="none" />
@@ -1972,66 +1885,50 @@
             <text x="120" y="70" text-anchor="middle" fill="#786D61" font-family="Onest, sans-serif" font-weight="500" font-size="6.5" letter-spacing="2.4">САКСКИЙ БАННЫЙ КОМПЛЕКС</text>
           </svg>
           <p class="footer-text">
-            Сакский банный комплекс в предгорьях Алматы. Живой пар на дровах, горячий чан, купель и отдых на природе.
+            Алматинская область, Талгарский район.<br />
+            Ежедневно с 10:00 до 02:00 по предварительной записи.
           </p>
         </div>
 
         <div>
           <div class="footer-col-title">Как добраться</div>
-          <p class="footer-text">Алматинская область, Талгарский район.<br />Ежедневно с 10:00 до 02:00 по предварительной записи.</p>
-          <div class="footer-actions">
-            <a id="twoGisLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Построить маршрут в 2ГИС</a>
-            <a id="twoGisReviewsLink" href="https://2gis.kz/almaty/firm/70000001116530269/tab/reviews" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Отзывы гостей</a>
+          <p class="footer-text">Откройте карточку SAQ в 2ГИС, чтобы построить точный маршрут до парковки комплекса и посмотреть отзывы гостей.</p>
+          <div class="footer-links">
+            <a id="twoGisRouteLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="min-height:40px; padding:8px 16px; font-size:13px;">Построить маршрут в 2ГИС</a>
+            <a id="twoGisReviewsLink" href="https://2gis.kz/almaty/firm/70000001116530269/tab/reviews" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Отзывы</a>
           </div>
         </div>
 
         <div>
           <div class="footer-col-title">Связь с администратором</div>
-          <p class="footer-text">Ответим по свободным окнам, пармастерам и предзаказу блюд в WhatsApp.</p>
-          <div class="footer-actions">
-            <a id="footerWaLink" href="https://wa.me/77770595858" target="_blank" rel="noopener noreferrer" class="btn btn-bronze btn-sm">Написать в WhatsApp</a>
+          <p class="footer-text">Напишите в WhatsApp по вопросам корпоративных мероприятий, подарков и индивидуальных программ парения.</p>
+          <div class="footer-links">
+            <a id="footerWaLink" href="https://wa.me/77770595858" target="_blank" rel="noopener noreferrer" class="btn btn-bronze" style="min-height:40px; padding:8px 16px; font-size:13px;">Написать в WhatsApp</a>
+            <button type="button" class="btn btn-ghost" id="openPhotoModalBtn">Примерить фото</button>
           </div>
         </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© SAQ — Сақ монша кешені</span>
-        <button type="button" class="btn btn-soft btn-sm" id="openPhotosBtn" style="min-height:34px; font-size:12px;">Примерить свои фото</button>
       </div>
     </div>
   </footer>
 
   <!-- Mobile Bottom Quick Bar -->
-  <nav class="mobile-bar" aria-label="Быстрый доступ">
-    <a href="#cabins">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span>Срубы</span>
-    </a>
-    <a href="#menu">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
-      <span>Меню</span>
-    </a>
-    <a href="#booking" class="primary">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
-      <span>Бронь</span>
-    </a>
-    <a id="mobile2gisLink" href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer">
-      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      <span>2ГИС</span>
-    </a>
+  <nav class="mobile-bar" aria-label="Быстрые действия">
+    <a href="#menu">Меню</a>
+    <a href="#booking" class="primary">Бронь</a>
+    <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener noreferrer">2ГИС</a>
   </nav>
 
   <!-- Local Photo Preview Modal -->
   <div class="modal-backdrop" id="photoModal">
     <div class="modal-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-        <h3 style="font-size:22px;">Примерить свои фото</h3>
-        <button type="button" class="icon-btn" id="closePhotoModal" aria-label="Закрыть">
-          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <div class="modal-head">
+        <h3 style="font-size:24px;">Примерить свои фото</h3>
+        <button type="button" class="icon-btn" id="closePhotoModalBtn" aria-label="Закрыть">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <p style="font-size:13px; color:var(--muted);">
-        Выберите снимки с устройства, чтобы сразу увидеть их на сайте. Для публикации на GitHub загрузите их в папку <code>img/</code> с указанными именами.
+        Выберите фото с устройства, чтобы сразу увидеть их на сайте. Для публикации на GitHub Pages просто сложите файлы с такими же именами в папку <code>img/</code>.
       </p>
       <div class="upload-list" id="uploadList"></div>
     </div>
@@ -2041,7 +1938,7 @@
 
 <script>
   // ===========================================================================
-  // SITE_CONFIG — РЕДАКТИРУЙТЕ НОМЕР, ССЫЛКУ GOOGLE SHEETS, ЦЕНЫ И МЕНЮ ЗДЕСЬ
+  // ЕДИНАЯ КОНФИГУРАЦИЯ САЙТА SAQ (меняйте цены, меню, контакты и фото здесь)
   // ===========================================================================
   const SITE_CONFIG = {
     whatsappPhone: '77770595858',
@@ -2121,70 +2018,15 @@
     ],
 
     services: [
-      {
-        id: 'srv_group_steam',
-        cat: 'rituals',
-        name: 'Коллективное парение на травах',
-        meta: '3 захода · вся компания',
-        desc: 'Аромапарение с горной полынью, мятой и чесноком: прогрев, веерная работа пармастера и контраст.',
-        price: 25000
-      },
-      {
-        id: 'srv_indiv_steam',
-        cat: 'rituals',
-        name: 'Индивидуальное парение «Сакский ритуал»',
-        meta: '40 мин · 1 гость',
-        desc: 'Глубокий прогрев дубовыми и берёзовыми вениками в 4 руки с выходом в ледяную купель.',
-        price: 18000
-      },
-      {
-        id: 'srv_kids_soft',
-        cat: 'rituals',
-        name: 'Мягкое семейное парение',
-        meta: '30 мин · щадящий пар',
-        desc: 'Деликатное парение при комфортной температуре с лавандой и ромашкой.',
-        price: 15000
-      },
-      {
-        id: 'srv_vat_citrus',
-        cat: 'spa',
-        name: 'Горячий чан с цитрусами и хвоей',
-        meta: 'На весь визит',
-        desc: 'Подогрев банного чана на живом огне до 40 °C с апельсинами, грейпфрутом и пихтой.',
-        price: 35000
-      },
-      {
-        id: 'srv_scrub',
-        cat: 'spa',
-        name: 'Медово-солевой скраб тела',
-        meta: '25 мин · 1 гость',
-        desc: 'Очищение кожи натуральным горным мёдом и морской солью после первого захода в парную.',
-        price: 12000
-      },
-      {
-        id: 'srv_massage',
-        cat: 'spa',
-        name: 'Восстанавливающий массаж спины',
-        meta: '40 мин · 1 гость',
-        desc: 'Снятие мышечных зажимов после банных процедур с тёплым травяным маслом.',
-        price: 18000
-      },
-      {
-        id: 'srv_broom_oak',
-        cat: 'gear',
-        name: 'Веник дубовый / берёзовый / эвкалипт',
-        meta: '1 шт · запаренный',
-        desc: 'Отборные свежие веники, правильно запаренные перед вашим заходом.',
-        price: 4500
-      },
-      {
-        id: 'srv_robe_kit',
-        cat: 'gear',
-        name: 'Банный комплект (халат, простыня, тапочки)',
-        meta: 'На 1 гостя',
-        desc: 'Свежий хлопковый текстиль, войлочная шапка и одноразовые тапочки.',
-        price: 3500
-      }
+      { id: 'srv-group', category: 'rituals', name: 'Коллективное парение на травах', meta: '3 захода · 45 мин', desc: 'Полынь, горная мята и чесночный настой — классический сакский прогрев для всей компании.', price: 25000 },
+      { id: 'srv-indiv', category: 'rituals', name: 'Индивидуальное парение', meta: '1 гость · 35 мин', desc: 'Персональная работа пармастера с двумя дубовыми вениками и контрастным погружением в купель.', price: 20000 },
+      { id: 'srv-master', category: 'rituals', name: 'Сопровождение пармастера', meta: '3 часа', desc: 'Персональный мастер готовит парную, подбирает травяные сборы и ведёт все заходы вашей компании.', price: 45000 },
+      { id: 'srv-vat-citrus', category: 'spa', name: 'Горячий чан с цитрусами и хвоей', meta: 'На всё время визита', desc: 'Чан на дровах под открытым небом с пихтовыми ветками, апельсинами и грейпфрутом.', price: 35000 },
+      { id: 'srv-scrub', category: 'spa', name: 'Медово-солевой скраб и помывка', meta: '30 мин', desc: 'Натуральный горный мёд, морская соль и берёзовая мочалка для глубокого обновления кожи.', price: 18000 },
+      { id: 'srv-massage', category: 'spa', name: 'Восстановительный массаж', meta: '50 мин', desc: 'Расслабляющая проработка спины и плечевого пояса на тёплом масле после парной.', price: 22000 },
+      { id: 'srv-oak', category: 'gear', name: 'Веник дубовый кавказский', meta: '1 шт · запаренный', desc: 'Плотный ароматный лист для глубокого нагнетания мягкого пара.', price: 5000 },
+      { id: 'srv-birch', category: 'gear', name: 'Веник берёзовый или эвкалиптовый', meta: '1 шт · запаренный', desc: 'Освежающий лесной аромат для лёгкого дыхания в парной.', price: 4500 },
+      { id: 'srv-kit', category: 'gear', name: 'Банный комплект (халат, простыня, тапочки)', meta: 'На 1 гостя', desc: 'Чистый хлопковый текстиль и войлочная шапка для комфортного отдыха.', price: 4000 }
     ],
 
     menuCategories: [
@@ -2195,143 +2037,55 @@
     ],
 
     menu: [
-      {
-        id: 'm_syrne',
-        cat: 'hot',
-        name: 'Сырне из молодой баранины',
-        weight: '2 кг · на компанию',
-        desc: 'Томлёная баранина в казане на медленном огне с молодым картофелем и луком.',
-        price: 26000
-      },
-      {
-        id: 'm_kazan',
-        cat: 'hot',
-        name: 'Казан-кебаб с картофелем',
-        weight: '1.5 кг',
-        desc: 'Сочная обжаренная баранина с хрустящим золотистым картофелем и свежей зеленью.',
-        price: 19500
-      },
-      {
-        id: 'm_kuyrdak',
-        cat: 'hot',
-        name: 'Домашний куырдак',
-        weight: '1 кг',
-        desc: 'Традиционное блюдо из нежного мяса, печени и картофеля со специями.',
-        price: 14500
-      },
-      {
-        id: 'm_shashlyk',
-        cat: 'hot',
-        name: 'Шашлык ассорти на углях',
-        weight: '6 палочек + лаваш',
-        desc: 'Баранина, утка, куриные крылья, люля-кебаб, маринованный лук и фирменный соус.',
-        price: 18000
-      },
-      {
-        id: 'm_sorpa',
-        cat: 'soups',
-        name: 'Наваристая сорпа в казане',
-        weight: '6 порций',
-        desc: 'Прозрачный крепкий бульон на косточке с куртами и зеленью — идеально после парной.',
-        price: 12000
-      },
-      {
-        id: 'm_shurpa',
-        cat: 'soups',
-        name: 'Шурпа с овощами и бараниной',
-        weight: '450 г · 1 порция',
-        desc: 'Ароматный суп со сладким перцем, томатами и свежей кинзой.',
-        price: 2800
-      },
-      {
-        id: 'm_samovar',
-        cat: 'tea',
-        name: 'Самовар на дровах с горными травами',
-        weight: '5 литров',
-        desc: 'Чёрный листовой чай на родниковой воде с чабрецом, мятой и душицей.',
-        price: 9000
-      },
-      {
-        id: 'm_tashkent',
-        cat: 'tea',
-        name: 'Ташкентский чай с лимоном и мёдом',
-        weight: '1.2 л · чайник',
-        desc: 'Купаж зелёного и чёрного чая с мятой, лимоном и цветочным мёдом.',
-        price: 3800
-      },
-      {
-        id: 'm_oblepiha',
-        cat: 'tea',
-        name: 'Витаминный чай с облепихой и имбирём',
-        weight: '1.2 л · чайник',
-        desc: 'Свежая протёртая облепиха, корень имбиря, апельсин и палочка корицы.',
-        price: 4200
-      },
-      {
-        id: 'm_baursak',
-        cat: 'snacks',
-        name: 'Горячие баурсаки с каймаком',
-        weight: '500 г',
-        desc: 'Пышные домашние баурсаки с деревенским каймаком и сливочным маслом.',
-        price: 3500
-      },
-      {
-        id: 'm_kumys',
-        cat: 'snacks',
-        name: 'Свежий кумыс / шубат',
-        weight: '1 литр',
-        desc: 'Натуральный охлаждённый национальный напиток в графине.',
-        price: 3200
-      },
-      {
-        id: 'm_honey_set',
-        cat: 'snacks',
-        name: 'Чайный сет: мёд, курт, орехи и сухофрукты',
-        weight: '600 г',
-        desc: 'Горный мёд, грецкий орех, миндаль, курага, изюм и мягкий курт.',
-        price: 7500
-      },
-      {
-        id: 'm_kompot',
-        cat: 'snacks',
-        name: 'Домашний ягодный морс / компот',
-        weight: '1.5 л · графин',
-        desc: 'Освежающий напиток из смородины, малины и вишни без лишнего сахара.',
-        price: 2900
-      }
+      { id: 'm-syrne', category: 'hot', name: 'Сырне из молодой баранины', weight: '2 кг · на 4–5 гостей', desc: 'Томится в казане на медленном огне с картофелем, сладким луком и специями.', price: 26000 },
+      { id: 'm-kazan', category: 'hot', name: 'Казан-кебаб по-домашнему', weight: '1.5 кг', desc: 'Сочная баранина с золотистым картофелем, свежей зеленью и соусом.', price: 21000 },
+      { id: 'm-kuyrdak', category: 'hot', name: 'Куырдак традиционный', weight: '1.2 кг', desc: 'Обжаренное мясо и субпродукты с луком, подаётся со свежими баурсаками.', price: 16500 },
+      { id: 'm-shashlik', category: 'hot', name: 'Шашлык ассорти на мангале', weight: '1.6 кг · 6 палочек', desc: 'Баранина, утка, куриные крылышки, люля-кебаб, маринованный лук и лаваш.', price: 24000 },
+      { id: 'm-sorpa', category: 'soups', name: 'Наваристая сорпа', weight: '450 мл', desc: 'Прозрачный крепкий бульон на кости с куском мягкой баранины и зеленью.', price: 3200 },
+      { id: 'm-shurpa', category: 'soups', name: 'Шурпа с овощами', weight: '450 мл', desc: 'Ароматный суп с крупным картофелем, морковью, болгарским перцем и бараниной.', price: 3500 },
+      { id: 'm-samovar', category: 'tea', name: 'Самовар на дровах с горными травами', weight: '5 литров', desc: 'Душица, чабрец, мята и листовой чай — подаётся с мёдом и лимоном.', price: 12000 },
+      { id: 'm-tashkent', category: 'tea', name: 'Ташкентский чай в чайнике', weight: '1.2 л', desc: 'Купаж чёрного и зелёного чая с мятой, лимоном и наватом.', price: 4500 },
+      { id: 'm-seabuck', category: 'tea', name: 'Чай с облепихой и имбирём', weight: '1.2 л', desc: 'Согревающий витаминный настой с апельсином и горным мёдом.', price: 4800 },
+      { id: 'm-baursak', category: 'snacks', name: 'Горячие баурсаки с каймаком', weight: '500 г', desc: 'Пышные домашние баурсаки с фермерским каймаком и домашним вареньем.', price: 4500 },
+      { id: 'm-kumys', category: 'snacks', name: 'Кумыс или шубат натуральный', weight: '1 литр', desc: 'Охлаждённый фермерский напиток из предгорных хозяйств.', price: 4200 },
+      { id: 'm-honey', category: 'snacks', name: 'Тарелка к чаю: мёд, орехи, сухофрукты', weight: '600 г', desc: 'Горный мёд, курага, чернослив, изюм, грецкий орех и миндаль.', price: 8500 },
+      { id: 'm-compote', category: 'snacks', name: 'Домашний ягодный компот', weight: '2 литра', desc: 'Охлаждённый компот из малины, вишни и яблока — идеально после парной.', price: 4000 }
     ],
 
-    // Почасовые слоты заезда каждый час с 10:00 до 23:00
     timeSlots: ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'],
-
     durations: [
-      { id: '3h', label: '3 часа', hours: 3, isPackage: false, sub: 'Почасовая аренда' },
-      { id: '4h', label: '4 часа', hours: 4, isPackage: false, sub: 'Оптимально для парения' },
-      { id: '5h', label: '5 часов', hours: 5, isPackage: false, sub: 'С чаном и застольем' },
-      { id: '6h', label: '6 часов', hours: 6, isPackage: false, sub: 'Без спешки' },
-      { id: 'day', label: 'Дневной пакет', hours: 6, isPackage: true, fixedStart: 12, fixedEnd: 18, sub: '12:00 — 18:00' },
-      { id: 'eve', label: 'Вечерний пакет', hours: 6, isPackage: true, fixedStart: 19, fixedEnd: 25, sub: '19:00 — 01:00' }
+      { id: '2h', label: '2 часа', hours: 2, isPackage: false },
+      { id: '3h', label: '3 часа', hours: 3, isPackage: false },
+      { id: '4h', label: '4 часа', hours: 4, isPackage: false },
+      { id: '5h', label: '5 часов', hours: 5, isPackage: false },
+      { id: '6h', label: '6 часов', hours: 6, isPackage: false },
+      { id: 'day', label: 'Дневной пакет', sub: '12:00 — 18:00', isPackage: true, fixedStart: 12, fixedEnd: 18 },
+      { id: 'eve', label: 'Вечерний пакет', sub: '19:00 — 01:00', isPackage: true, fixedStart: 19, fixedEnd: 25 }
     ]
   };
 
   // ===========================================================================
-  // APPLICATION STATE
+  // СОСТОЯНИЕ ПРИЛОЖЕНИЯ
   // ===========================================================================
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const LOCAL_BRIDGE_KEY = 'saq_local_bookings_bridge';
+
+  const nowDate = new Date();
+  const todayStart = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
 
   const state = {
-    activeServiceCat: 'rituals',
-    activeMenuCat: 'hot',
-    selectedCabinId: SITE_CONFIG.cabins[0].id,
-    selectedDate: new Date(today),
-    calYear: today.getFullYear(),
-    calMonth: today.getMonth(),
-    selectedDurationId: '4h',
-    selectedStartTime: '18:00',
-    guests: 6,
+    activeServiceCat: SITE_CONFIG.serviceCategories[0].id,
+    activeMenuCat: SITE_CONFIG.menuCategories[0].id,
+    cabinId: SITE_CONFIG.cabins[0].id,
+    selectedDate: new Date(todayStart),
+    calYear: todayStart.getFullYear(),
+    calMonth: todayStart.getMonth(),
+    durationId: '4h',
+    startTime: '18:00',
+    guests: 8,
     selectedServices: new Set(),
-    menuOrder: {}, // id -> qty
+    menuCart: {},
     busySlots: [],
     busyLoading: false,
     busyError: false
@@ -2339,12 +2093,8 @@
 
   let busyRequestSeq = 0;
 
-  const MONTHS_FULL = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
-  const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-  const WEEKDAYS_SHORT = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
-
   // ===========================================================================
-  // HELPERS
+  // УТИЛИТЫ ФОРМАТИРОВАНИЯ И ПРОВЕРКИ ЗАНЯТОСТИ
   // ===========================================================================
   function formatPrice(num) {
     const n = Math.round(Number(num) || 0);
@@ -2355,11 +2105,8 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  function formatDateHuman(d) {
-    const iso = toDateISO(d);
-    const tIso = toDateISO(today);
-    const label = `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}, ${WEEKDAYS_SHORT[d.getDay()]}`;
-    return iso === tIso ? `Сегодня, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}` : label;
+  function formatDateReadable(d) {
+    return `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}`;
   }
 
   function formatHour(h) {
@@ -2367,11 +2114,11 @@
   }
 
   function getSelectedCabin() {
-    return SITE_CONFIG.cabins.find((c) => c.id === state.selectedCabinId) || SITE_CONFIG.cabins[0];
+    return SITE_CONFIG.cabins.find((c) => c.id === state.cabinId) || SITE_CONFIG.cabins[0];
   }
 
   function getSelectedDuration() {
-    return SITE_CONFIG.durations.find((d) => d.id === state.selectedDurationId) || SITE_CONFIG.durations[1];
+    return SITE_CONFIG.durations.find((d) => d.id === state.durationId) || SITE_CONFIG.durations[2];
   }
 
   function normalizeTimeStr(val) {
@@ -2437,9 +2184,9 @@
   }
 
   function evaluatePackage(cabin, dur) {
-    if (!dur.isPackage) return { available: true, status: 'free', label: dur.sub };
+    if (!dur.isPackage) return { available: true, status: 'free', label: '' };
     if (isHourPastToday(state.selectedDate, dur.fixedStart)) {
-      return { available: false, status: 'past', label: 'Время прошло' };
+      return { available: false, status: 'past', label: 'Прошло' };
     }
     const list = getCabinBusyBookings(cabin);
     const hit = list.find((b) => {
@@ -2451,7 +2198,7 @@
         ? { available: false, status: 'pending', label: 'Ожидает' }
         : { available: false, status: 'busy', label: 'Занято' };
     }
-    return { available: true, status: 'free', label: dur.sub };
+    return { available: true, status: 'free', label: 'Свободно' };
   }
 
   function evaluateStartSlot(cabin, slotStr, dur) {
@@ -2473,51 +2220,67 @@
       };
     }
 
-    const neededEnd = slotH + (dur.hours || 4);
-    const overlapLater = list
+    const hours = dur.isPackage ? 4 : (dur.hours || 4);
+    const conflictAhead = list
       .map((b) => parseBookingRange(b))
-      .filter((r) => rangesOverlap(slotH, neededEnd, r.start, r.end))
+      .filter((br) => br.start > slotH && br.start < slotH + hours)
       .sort((a, b) => a.start - b.start)[0];
 
-    if (overlapLater) {
+    if (conflictAhead) {
       return {
         available: false,
         status: 'short',
-        label: `До ${formatHour(overlapLater.start)}`
+        label: `До ${formatHour(conflictAhead.start)}`
       };
     }
 
     return { available: true, status: 'free', label: 'Свободно' };
   }
 
-  function getComputedInterval() {
+  function getActiveRange() {
     const dur = getSelectedDuration();
-    if (dur.isPackage) return `${formatHour(dur.fixedStart)} — ${formatHour(dur.fixedEnd)}`;
-    if (!state.selectedStartTime) return 'Время не выбрано';
-    const startH = parseInt(state.selectedStartTime.split(':')[0], 10);
-    return `${state.selectedStartTime} — ${formatHour(startH + dur.hours)}`;
+    if (dur.isPackage) {
+      return {
+        startHour: dur.fixedStart,
+        endHour: dur.fixedEnd,
+        startTime: formatHour(dur.fixedStart),
+        interval: `${formatHour(dur.fixedStart)} — ${formatHour(dur.fixedEnd)}`,
+        durationLabel: `${dur.label} (${dur.sub})`
+      };
+    }
+    const st = state.startTime || '18:00';
+    const startH = parseInt(st.split(':')[0], 10);
+    const endH = startH + dur.hours;
+    return {
+      startHour: startH,
+      endHour: endH,
+      startTime: st,
+      interval: `${st} — ${formatHour(endH)}`,
+      durationLabel: dur.label
+    };
+  }
+
+  function isCurrentSelectionAvailable() {
+    const cabin = getSelectedCabin();
+    const dur = getSelectedDuration();
+    if (dur.isPackage) return evaluatePackage(cabin, dur).available;
+    return evaluateStartSlot(cabin, state.startTime, dur).available;
   }
 
   function ensureValidSelection() {
     const cabin = getSelectedCabin();
-    const dur = getSelectedDuration();
-    if (dur.isPackage) {
-      const pEval = evaluatePackage(cabin, dur);
-      if (!pEval.available) {
-        state.selectedDurationId = '4h';
-      } else {
-        state.selectedStartTime = formatHour(dur.fixedStart);
-        return;
-      }
+    let dur = getSelectedDuration();
+    if (dur.isPackage && !evaluatePackage(cabin, dur).available) {
+      state.durationId = '4h';
+      dur = getSelectedDuration();
     }
-    const activeDur = getSelectedDuration();
-    const currentEval = state.selectedStartTime ? evaluateStartSlot(cabin, state.selectedStartTime, activeDur) : { available: false };
-    if (!currentEval.available) {
-      const firstFree = SITE_CONFIG.timeSlots.find((t) => evaluateStartSlot(cabin, t, activeDur).available);
-      state.selectedStartTime = firstFree || '';
+    if (!dur.isPackage && !evaluateStartSlot(cabin, state.startTime, dur).available) {
+      const firstFree = SITE_CONFIG.timeSlots.find((s) => evaluateStartSlot(cabin, s, dur).available);
+      if (firstFree) state.startTime = firstFree;
     }
   }
 
+  // Безопасная подгрузка локальных картинок ./img/...
   function applyOptionalImage(imgEl, src, onSuccess) {
     if (!src || !imgEl) return;
     const probe = new Image();
@@ -2529,28 +2292,27 @@
     probe.src = src;
   }
 
-  function buildCabinArtSvg(cabin) {
-    const [c1, c2, c3] = cabin.palette || ['#EFE6D8', '#D7C2A3', '#8B6B46'];
+  function createCabinArtSVG(cabin) {
+    const [c1, c2, c3] = cabin.palette;
     return `
       <svg class="cabin-art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="g-${cabin.id}" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${c1}" />
-            <stop offset="100%" stop-color="${c2}" />
+          <linearGradient id="cg-${cabin.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
           </linearGradient>
         </defs>
-        <rect width="480" height="300" fill="url(#g-${cabin.id})" />
-        <path d="M0 225 Q130 165 255 205 T480 185 L480 300 L0 300 Z" fill="${c3}" fill-opacity="0.16" />
-        <circle cx="385" cy="78" r="52" fill="#FFFFFF" fill-opacity="0.28" />
-        <line x1="150" y1="120" x2="330" y2="120" stroke="${c3}" stroke-opacity="0.32" stroke-width="1" />
-        <text x="240" y="164" text-anchor="middle" fill="${c3}" fill-opacity="0.56" font-family="Tenor Sans, Onest, sans-serif" font-size="30" font-weight="400" letter-spacing="5">${cabin.name.toUpperCase()}</text>
-        <text x="240" y="188" text-anchor="middle" fill="${c3}" fill-opacity="0.48" font-family="Onest, sans-serif" font-size="10" font-weight="600" letter-spacing="4">SAQ RESORT</text>
+        <rect width="480" height="300" fill="url(#cg-${cabin.id})"/>
+        <path d="M0 220 Q130 155 250 200 T480 180 L480 300 L0 300 Z" fill="${c3}" fill-opacity="0.16"/>
+        <rect x="28" y="24" width="424" height="252" rx="12" fill="none" stroke="${c3}" stroke-opacity="0.22" stroke-width="1"/>
+        <text x="240" y="156" text-anchor="middle" fill="${c3}" fill-opacity="0.54" font-family="Tenor Sans, Onest, sans-serif" font-size="28" letter-spacing="5">${cabin.name.toUpperCase()}</text>
+        <text x="240" y="182" text-anchor="middle" fill="${c3}" fill-opacity="0.44" font-family="Onest, sans-serif" font-size="10" font-weight="600" letter-spacing="4">SAQ RESORT</text>
       </svg>
     `;
   }
 
   // ===========================================================================
-  // LIVE AVAILABILITY FETCH FROM GOOGLE SHEETS (gas_backend.gs)
+  // ЗАГРУЗКА ЗАНЯТЫХ СЛОТОВ ИЗ GOOGLE ТАБЛИЦ
   // ===========================================================================
   async function fetchBusySlotsForDate(dateObj) {
     const reqId = ++busyRequestSeq;
@@ -2575,7 +2337,7 @@
       const res = await fetch(url, { cache: 'no-store' });
       const data = await res.json();
       if (reqId !== busyRequestSeq) return;
-      if (!data || !data.ok) throw new Error('API error');
+      if (!data || !data.ok) throw new Error('API busy error');
       state.busySlots = (Array.isArray(data.busy) ? data.busy : []).map((item) => ({
         ...item,
         status: normalizeBookingStatus(item.status)
@@ -2583,9 +2345,9 @@
       state.busyError = false;
     } catch (err) {
       if (reqId !== busyRequestSeq) return;
-      console.warn('Busy fetch warning:', err);
-      state.busySlots = [];
+      console.warn('Не удалось получить занятые слоты:', err);
       state.busyError = true;
+      state.busySlots = [];
     } finally {
       if (reqId !== busyRequestSeq) return;
       state.busyLoading = false;
@@ -2596,21 +2358,21 @@
   }
 
   // ===========================================================================
-  // RENDER: CABINS, SERVICES, MENU
+  // РЕНДЕР СЕКЦИЙ: СРУБЫ, УСЛУГИ, МЕНЮ
   // ===========================================================================
   function renderCabins() {
     const grid = document.getElementById('cabinsGrid');
     grid.innerHTML = SITE_CONFIG.cabins.map((c) => `
       <article class="cabin-card">
         <div class="cabin-media">
-          ${buildCabinArtSvg(c)}
-          <img id="img-${c.id}" alt="Сруб ${c.name}" style="display:none;" />
-          <span class="cabin-cap">До ${c.maxGuests} гостей</span>
+          ${createCabinArtSVG(c)}
+          <img id="cabin-img-${c.id}" alt="Сруб ${c.name}" style="display:none;" />
+          <span class="cabin-cap-badge tabular">До ${c.maxGuests} гостей</span>
         </div>
         <div class="cabin-body">
-          <div class="cabin-head">
+          <div class="cabin-top">
             <h3 class="cabin-name">${c.name}</h3>
-            <span class="cabin-price tabular">${formatPrice(c.hourlyPrice)}/ч</span>
+            <span class="cabin-price tabular">от ${formatPrice(c.hourlyPrice)} / ч</span>
           </div>
           <p class="cabin-desc">${c.desc}</p>
           <ul class="cabin-feats">
@@ -2621,15 +2383,13 @@
               </li>
             `).join('')}
           </ul>
-          <div class="cabin-foot">
-            <button type="button" class="btn btn-outline" style="width:100%;" data-select-cabin="${c.id}">Выбрать сруб</button>
-          </div>
+          <button type="button" class="btn btn-outline" data-select-cabin="${c.id}">Выбрать сруб</button>
         </div>
       </article>
     `).join('');
 
     SITE_CONFIG.cabins.forEach((c) => {
-      applyOptionalImage(document.getElementById(`img-${c.id}`), c.image);
+      applyOptionalImage(document.getElementById(`cabin-img-${c.id}`), c.image);
     });
 
     grid.querySelectorAll('[data-select-cabin]').forEach((btn) => {
@@ -2653,20 +2413,22 @@
       });
     });
 
-    const list = SITE_CONFIG.services.filter((s) => s.cat === state.activeServiceCat);
+    const list = SITE_CONFIG.services.filter((s) => s.category === state.activeServiceCat);
     const grid = document.getElementById('servicesGrid');
     grid.innerHTML = list.map((s) => {
       const added = state.selectedServices.has(s.id);
       return `
-        <article class="service-card ${added ? 'is-added' : ''}">
-          <div class="service-top">
-            <h3 class="service-title">${s.name}</h3>
-            <span class="service-meta">${s.meta}</span>
+        <article class="service-card ${added ? 'selected' : ''}">
+          <div class="service-head">
+            <div>
+              <h3 class="service-title">${s.name}</h3>
+              <div class="service-meta">${s.meta}</div>
+            </div>
           </div>
           <p class="service-desc">${s.desc}</p>
           <div class="service-foot">
             <span class="service-price tabular">${formatPrice(s.price)}</span>
-            <button type="button" class="btn btn-sm ${added ? 'btn-added' : 'btn-outline'}" data-toggle-srv="${s.id}">
+            <button type="button" class="btn ${added ? 'btn-bronze' : 'btn-outline'}" data-toggle-srv="${s.id}" style="min-height:40px; padding:7px 15px; font-size:13px;">
               ${added
                 ? '<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Добавлено'
                 : '<svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>К брони'}
@@ -2700,12 +2462,12 @@
       });
     });
 
-    const list = SITE_CONFIG.menu.filter((m) => m.cat === state.activeMenuCat);
+    const list = SITE_CONFIG.menu.filter((m) => m.category === state.activeMenuCat);
     const grid = document.getElementById('menuGrid');
     grid.innerHTML = list.map((m) => {
-      const qty = state.menuOrder[m.id] || 0;
+      const qty = state.menuCart[m.id] || 0;
       return `
-        <article class="menu-item ${qty > 0 ? 'has-qty' : ''}">
+        <article class="menu-item ${qty > 0 ? 'in-cart' : ''}">
           <div class="menu-top">
             <h3 class="menu-name">${m.name}</h3>
             <span class="menu-weight">${m.weight}</span>
@@ -2714,17 +2476,17 @@
           <div class="menu-foot">
             <span class="menu-price tabular">${formatPrice(m.price)}</span>
             ${qty > 0 ? `
-              <div class="stepper">
-                <button type="button" class="step-btn" data-menu-dec="${m.id}" aria-label="Убрать">
+              <div class="qty-control">
+                <button type="button" class="qty-btn" data-menu-dec="${m.id}" aria-label="Убрать">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </button>
-                <span class="step-val tabular">${qty}</span>
-                <button type="button" class="step-btn" data-menu-inc="${m.id}" aria-label="Добавить">
+                <span class="qty-val tabular">${qty}</span>
+                <button type="button" class="qty-btn" data-menu-inc="${m.id}" aria-label="Добавить">
                   <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 </button>
               </div>
             ` : `
-              <button type="button" class="btn btn-outline btn-sm" data-menu-inc="${m.id}">
+              <button type="button" class="btn btn-outline" data-menu-inc="${m.id}" style="min-height:38px; padding:6px 14px; font-size:13px;">
                 <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 В предзаказ
               </button>
@@ -2737,7 +2499,7 @@
     grid.querySelectorAll('[data-menu-inc]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.menuInc;
-        state.menuOrder[id] = (state.menuOrder[id] || 0) + 1;
+        state.menuCart[id] = (state.menuCart[id] || 0) + 1;
         renderMenu();
         renderSummary();
       });
@@ -2745,9 +2507,9 @@
     grid.querySelectorAll('[data-menu-dec]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.menuDec;
-        const next = (state.menuOrder[id] || 0) - 1;
-        if (next <= 0) delete state.menuOrder[id];
-        else state.menuOrder[id] = next;
+        const next = (state.menuCart[id] || 0) - 1;
+        if (next <= 0) delete state.menuCart[id];
+        else state.menuCart[id] = next;
         renderMenu();
         renderSummary();
       });
@@ -2755,10 +2517,10 @@
   }
 
   // ===========================================================================
-  // RENDER: BOOKING CONTROLS (CABIN PICKER, CALENDAR, DURATIONS, HOURLY SLOTS)
+  // РЕНДЕР КАЛЕНДАРЯ, СЛОТОВ И СВОДКИ БРОНИРОВАНИЯ
   // ===========================================================================
   function selectCabin(cabinId) {
-    state.selectedCabinId = cabinId;
+    state.cabinId = cabinId;
     const cabin = getSelectedCabin();
     if (state.guests > cabin.maxGuests) state.guests = cabin.maxGuests;
     ensureValidSelection();
@@ -2767,8 +2529,8 @@
   }
 
   function renderCalendar() {
-    document.getElementById('calMonthTitle').textContent = `${MONTHS_FULL[state.calMonth]} ${state.calYear}`;
-    document.getElementById('selectedDateBadge').textContent = formatDateHuman(state.selectedDate);
+    document.getElementById('calMonthLabel').textContent = `${MONTHS_FULL[state.calMonth]} ${state.calYear}`;
+    document.getElementById('selectedDateReadable').textContent = formatDateReadable(state.selectedDate);
 
     const grid = document.getElementById('calDaysGrid');
     grid.innerHTML = '';
@@ -2780,27 +2542,24 @@
 
     for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('div'));
 
-    const todayISO = toDateISO(today);
     const selISO = toDateISO(state.selectedDate);
+    const todISO = toDateISO(todayStart);
 
     for (let day = 1; day <= daysInMonth; day++) {
       const dt = new Date(state.calYear, state.calMonth, day);
       const iso = toDateISO(dt);
-      const isPast = dt < today;
+      const isPast = dt < todayStart;
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `cal-day${iso === todayISO ? ' is-today' : ''}${iso === selISO ? ' is-selected' : ''}`;
+      btn.className = `cal-day${iso === todISO ? ' today' : ''}${iso === selISO ? ' selected' : ''}`;
       btn.textContent = day;
       btn.disabled = isPast;
-
-      if (!isPast) {
-        btn.addEventListener('click', () => {
-          state.selectedDate = dt;
-          renderCalendar();
-          fetchBusySlotsForDate(dt);
-        });
-      }
+      btn.addEventListener('click', () => {
+        state.selectedDate = dt;
+        renderCalendar();
+        fetchBusySlotsForDate(dt);
+      });
       grid.appendChild(btn);
     }
   }
@@ -2809,127 +2568,146 @@
     const cabin = getSelectedCabin();
     const dur = getSelectedDuration();
 
-    // 1. Cabin Picker
-    const picker = document.getElementById('cabinPicker');
-    picker.innerHTML = SITE_CONFIG.cabins.map((c) => {
-      const busyCnt = getCabinBusyBookings(c).length;
-      return `
-        <button type="button" class="cabin-pick-btn ${c.id === cabin.id ? 'active' : ''}" data-pick-c="${c.id}">
-          <strong>${c.name}</strong>
-          <span class="tabular">до ${c.maxGuests} чел. · ${formatPrice(c.hourlyPrice)}/ч</span>
-          ${busyCnt > 0 ? `<span style="color:var(--bronze); font-weight:600;">Броней на дату: ${busyCnt}</span>` : ''}
-        </button>
-      `;
-    }).join('');
-    picker.querySelectorAll('[data-pick-c]').forEach((btn) => {
-      btn.addEventListener('click', () => selectCabin(btn.dataset.pickC));
+    // 1. Срубы
+    const picker = document.getElementById('bookingCabinPicker');
+    picker.innerHTML = SITE_CONFIG.cabins.map((c) => `
+      <button type="button" class="cabin-pick-btn ${c.id === state.cabinId ? 'active' : ''}" data-pick-cab="${c.id}">
+        <strong>${c.name}</strong>
+        <span class="tabular">до ${c.maxGuests} чел · ${formatPrice(c.hourlyPrice)}/ч</span>
+      </button>
+    `).join('');
+    picker.querySelectorAll('[data-pick-cab]').forEach((btn) => {
+      btn.addEventListener('click', () => selectCabin(btn.dataset.pickCab));
     });
 
-    // 2. Calendar
-    renderCalendar();
-
-    // 3. Durations / Packages
+    // 2. Длительность и пакеты
     const durGrid = document.getElementById('durationsGrid');
     durGrid.innerHTML = SITE_CONFIG.durations.map((d) => {
-      const pEval = evaluatePackage(cabin, d);
-      const price = d.isPackage ? cabin.packagePrice : cabin.hourlyPrice * d.hours;
+      const pkgEval = d.isPackage ? evaluatePackage(cabin, d) : { available: true };
+      const priceHint = d.isPackage ? formatPrice(cabin.packagePrice) : formatPrice(cabin.hourlyPrice * d.hours);
+      const subText = d.isPackage ? (pkgEval.available ? `${d.sub} · ${priceHint}` : `${d.sub} · ${pkgEval.label}`) : priceHint;
       return `
-        <button type="button" class="dur-btn ${d.id === state.selectedDurationId ? 'active' : ''}" data-pick-dur="${d.id}" ${!pEval.available ? 'disabled' : ''}>
+        <button type="button" class="dur-btn ${d.id === state.durationId ? 'active' : ''}" data-pick-dur="${d.id}" ${!pkgEval.available ? 'disabled' : ''}>
           <strong>${d.label}</strong>
-          <span class="tabular">${!pEval.available ? pEval.label : `${d.sub} · ${formatPrice(price)}`}</span>
+          <span class="tabular">${subText}</span>
         </button>
       `;
     }).join('');
     durGrid.querySelectorAll('[data-pick-dur]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.selectedDurationId = btn.dataset.pickDur;
+        state.durationId = btn.dataset.pickDur;
         ensureValidSelection();
         renderBookingControls();
         renderSummary();
       });
     });
 
-    // 4. Time slots (10:00 -> 23:00 every 1 hour)
-    const slotsGrid = document.getElementById('slotsGrid');
-    const hintText = document.getElementById('slotsHintText');
-    const intervalEl = document.getElementById('computedIntervalLabel');
+    // 3. Почасовые слоты времени
+    const syncLabel = document.getElementById('busySyncLabel');
+    if (state.busyLoading) syncLabel.textContent = 'Проверяем расписание...';
+    else if (state.busyError) syncLabel.textContent = 'Не удалось проверить занятость';
+    else syncLabel.textContent = '';
 
-    if (dur.isPackage) {
-      slotsGrid.innerHTML = '';
-      hintText.textContent = `Выбран фиксированный пакет «${dur.label}»`;
-      intervalEl.textContent = getComputedInterval();
-    } else {
-      slotsGrid.innerHTML = SITE_CONFIG.timeSlots.map((t) => {
-        const ev = evaluateStartSlot(cabin, t, dur);
-        const isActive = ev.available && state.selectedStartTime === t;
+    const slotsGrid = document.getElementById('timeSlotsGrid');
+    slotsGrid.innerHTML = SITE_CONFIG.timeSlots.map((slot) => {
+      if (dur.isPackage) {
+        const slotH = parseInt(slot.split(':')[0], 10);
+        const inPkg = slotH >= dur.fixedStart && slotH < dur.fixedEnd;
+        const pkgEval = evaluatePackage(cabin, dur);
         return `
-          <button type="button" class="slot-btn status-${ev.status} ${isActive ? 'active' : ''}" data-pick-time="${t}" ${!ev.available ? 'disabled' : ''}>
-            <span class="slot-time">${t}</span>
-            <span class="slot-status">${state.busyLoading ? '...' : ev.label}</span>
+          <button type="button" class="slot-btn ${inPkg && pkgEval.available ? 'st-active' : 'st-short'}" disabled>
+            <span class="slot-time">${slot}</span>
+            <span class="slot-status">${inPkg ? 'Пакет' : '—'}</span>
           </button>
         `;
-      }).join('');
-
-      slotsGrid.querySelectorAll('[data-pick-time]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.selectedStartTime = btn.dataset.pickTime;
-          renderBookingControls();
-          renderSummary();
-        });
-      });
-
-      if (state.busyLoading) {
-        hintText.textContent = 'Проверяем свободные окна...';
-        intervalEl.textContent = '';
-      } else if (!state.selectedStartTime) {
-        hintText.textContent = 'На выбранную длительность нет свободных окон — попробуйте другую дату или сруб.';
-        intervalEl.textContent = '';
-      } else {
-        hintText.textContent = `Выбранный интервал (${dur.label}):`;
-        intervalEl.textContent = getComputedInterval();
       }
-    }
 
-    // 5. Guests counter
-    document.getElementById('guestsLimitHint').textContent = `Сруб «${cabin.name}» вмещает до ${cabin.maxGuests} гостей`;
+      const ev = evaluateStartSlot(cabin, slot, dur);
+      const isSelected = ev.available && state.startTime === slot;
+      const cls = isSelected ? 'st-active' : `st-${ev.status}`;
+      return `
+        <button type="button" class="slot-btn ${cls}" data-pick-slot="${slot}" ${!ev.available ? 'disabled' : ''}>
+          <span class="slot-time">${slot}</span>
+          <span class="slot-status">${isSelected ? 'Выбрано' : ev.label}</span>
+        </button>
+      `;
+    }).join('');
+
+    slotsGrid.querySelectorAll('[data-pick-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.startTime = btn.dataset.pickSlot;
+        renderBookingControls();
+        renderSummary();
+      });
+    });
+
+    // 4. Гости
     document.getElementById('guestsCountVal').textContent = state.guests;
+    document.getElementById('guestLimitHint').textContent = `Для сруба «${cabin.name}» до ${cabin.maxGuests} гостей`;
+  }
+
+  function calculateTotals() {
+    const cabin = getSelectedCabin();
+    const dur = getSelectedDuration();
+    const baseCost = dur.isPackage ? cabin.packagePrice : cabin.hourlyPrice * dur.hours;
+
+    let servicesCost = 0;
+    const selectedSrvObjs = [];
+    state.selectedServices.forEach((id) => {
+      const s = SITE_CONFIG.services.find((x) => x.id === id);
+      if (s) {
+        servicesCost += s.price;
+        selectedSrvObjs.push(s);
+      }
+    });
+
+    let menuCost = 0;
+    const menuItems = [];
+    Object.entries(state.menuCart).forEach(([id, qty]) => {
+      const m = SITE_CONFIG.menu.find((x) => x.id === id);
+      if (m && qty > 0) {
+        menuCost += m.price * qty;
+        menuItems.push({ ...m, qty, subtotal: m.price * qty });
+      }
+    });
+
+    return { baseCost, servicesCost, menuCost, total: baseCost + servicesCost + menuCost, selectedSrvObjs, menuItems };
   }
 
   function renderSummary() {
     const cabin = getSelectedCabin();
-    const dur = getSelectedDuration();
-    const cabinPrice = dur.isPackage ? cabin.packagePrice : cabin.hourlyPrice * dur.hours;
+    const range = getActiveRange();
+    const totals = calculateTotals();
+    const canBook = isCurrentSelectionAvailable();
 
-    document.getElementById('sumCabin').textContent = cabin.name;
-    document.getElementById('sumDate').textContent = formatDateHuman(state.selectedDate);
-    document.getElementById('sumTime').textContent = `${getComputedInterval()} (${dur.label})`;
-    document.getElementById('sumGuests').textContent = `${state.guests} чел.`;
-    document.getElementById('sumCabinPrice').textContent = formatPrice(cabinPrice);
+    document.getElementById('summaryMainRows').innerHTML = `
+      <div class="summary-row"><span>Сруб</span><strong>${cabin.name}</strong></div>
+      <div class="summary-row"><span>Дата</span><strong>${formatDateReadable(state.selectedDate)}</strong></div>
+      <div class="summary-row"><span>Время</span><strong>${range.interval}</strong></div>
+      <div class="summary-row"><span>Формат</span><strong>${range.durationLabel}</strong></div>
+      <div class="summary-row"><span>Гостей</span><strong>${state.guests} чел.</strong></div>
+      <div class="summary-row"><span>Аренда сруба</span><strong>${formatPrice(totals.baseCost)}</strong></div>
+    `;
 
-    // Extra Services
-    const srvWrap = document.getElementById('sumServicesWrap');
-    const srvList = document.getElementById('sumServicesList');
-    let srvTotal = 0;
-    const chosenServices = SITE_CONFIG.services.filter((s) => state.selectedServices.has(s.id));
-    if (chosenServices.length > 0) {
+    // Доп. услуги
+    const srvWrap = document.getElementById('summaryExtrasWrap');
+    const srvList = document.getElementById('summaryServicesList');
+    if (totals.selectedSrvObjs.length > 0) {
       srvWrap.style.display = 'flex';
-      srvList.innerHTML = chosenServices.map((s) => {
-        srvTotal += s.price;
-        return `
-          <div class="summary-chip-row">
-            <span>${s.name}</span>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <strong class="tabular">${formatPrice(s.price)}</strong>
-              <button type="button" class="chip-remove" data-rm-srv="${s.id}" aria-label="Удалить">
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
+      srvList.innerHTML = totals.selectedSrvObjs.map((s) => `
+        <div class="summary-subitem">
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">${s.name}</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <strong class="tabular">${formatPrice(s.price)}</strong>
+            <button type="button" class="remove-chip-btn" data-rm-srv="${s.id}" aria-label="Убрать">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
-        `;
-      }).join('');
-      srvList.querySelectorAll('[data-rm-srv]').forEach((b) => {
-        b.addEventListener('click', () => {
-          state.selectedServices.delete(b.dataset.rmSrv);
+        </div>
+      `).join('');
+      srvList.querySelectorAll('[data-rm-srv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedServices.delete(btn.dataset.rmSrv);
           renderServices();
           renderSummary();
         });
@@ -2938,32 +2716,25 @@
       srvWrap.style.display = 'none';
     }
 
-    // Menu Preorder
-    const menuWrap = document.getElementById('sumMenuWrap');
-    const menuList = document.getElementById('sumMenuList');
-    let menuTotal = 0;
-    const chosenMenu = SITE_CONFIG.menu.filter((m) => (state.menuOrder[m.id] || 0) > 0);
-    if (chosenMenu.length > 0) {
+    // Меню
+    const menuWrap = document.getElementById('summaryMenuWrap');
+    const menuList = document.getElementById('summaryMenuList');
+    if (totals.menuItems.length > 0) {
       menuWrap.style.display = 'flex';
-      menuList.innerHTML = chosenMenu.map((m) => {
-        const qty = state.menuOrder[m.id];
-        const sum = m.price * qty;
-        menuTotal += sum;
-        return `
-          <div class="summary-chip-row">
-            <span>${m.name} × ${qty}</span>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              <strong class="tabular">${formatPrice(sum)}</strong>
-              <button type="button" class="chip-remove" data-rm-menu="${m.id}" aria-label="Удалить">
-                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
+      menuList.innerHTML = totals.menuItems.map((m) => `
+        <div class="summary-subitem">
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis;">${m.name} × ${m.qty}</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <strong class="tabular">${formatPrice(m.subtotal)}</strong>
+            <button type="button" class="remove-chip-btn" data-rm-menu="${m.id}" aria-label="Убрать">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
-        `;
-      }).join('');
-      menuList.querySelectorAll('[data-rm-menu]').forEach((b) => {
-        b.addEventListener('click', () => {
-          delete state.menuOrder[b.dataset.rmMenu];
+        </div>
+      `).join('');
+      menuList.querySelectorAll('[data-rm-menu]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          delete state.menuCart[btn.dataset.rmMenu];
           renderMenu();
           renderSummary();
         });
@@ -2972,75 +2743,82 @@
       menuWrap.style.display = 'none';
     }
 
-    const grandTotal = cabinPrice + srvTotal + menuTotal;
-    document.getElementById('sumTotal').textContent = formatPrice(grandTotal);
+    document.getElementById('summaryTotalVal').textContent = formatPrice(totals.total);
+
+    const submitBtn = document.getElementById('submitBookingBtn');
+    submitBtn.disabled = !canBook;
+    if (!canBook) {
+      showBookingNotice('На выбранную дату и длительность в этом срубе нет свободного окна — выберите другое время или сруб.', 'err');
+    } else {
+      const notice = document.getElementById('bookingNotice');
+      if (notice.classList.contains('err') && notice.textContent.includes('свободного окна')) {
+        notice.classList.remove('show');
+      }
+    }
+  }
+
+  function showBookingNotice(text, type) {
+    const el = document.getElementById('bookingNotice');
+    el.textContent = text;
+    el.className = `form-notice show ${type}`;
   }
 
   // ===========================================================================
-  // SUBMIT BOOKING -> GOOGLE SHEETS + WHATSAPP
+  // ОТПРАВКА БРОНИ В GOOGLE ТАБЛИЦЫ + WHATSAPP
   // ===========================================================================
   async function handleBookingSubmit(e) {
     e.preventDefault();
-    const fb = document.getElementById('bookingFeedback');
-    fb.className = 'booking-feedback';
-    fb.innerHTML = '';
+    const nameEl = document.getElementById('clientName');
+    const phoneEl = document.getElementById('clientPhone');
+    const commentEl = document.getElementById('clientComment');
+    const submitBtn = document.getElementById('submitBookingBtn');
 
-    const clientName = document.getElementById('clientNameInput').value.trim();
-    const clientPhone = document.getElementById('clientPhoneInput').value.trim();
-    const clientNote = document.getElementById('clientNoteInput').value.trim();
-
-    if (!state.selectedStartTime) {
-      fb.className = 'booking-feedback err';
-      fb.textContent = 'На выбранную дату нет свободного окна для этой длительности. Выберите другое время, дату или сруб.';
+    const clientName = nameEl.value.trim();
+    const clientPhone = phoneEl.value.trim();
+    if (!clientName || clientPhone.replace(/\D/g, '').length < 10) {
+      showBookingNotice('Укажите ваше имя и корректный номер телефона для связи.', 'err');
+      (!clientName ? nameEl : phoneEl).focus();
       return;
     }
-    if (!clientName || !clientPhone) {
-      fb.className = 'booking-feedback err';
-      fb.textContent = 'Пожалуйста, укажите ваше имя и номер телефона / WhatsApp.';
+
+    if (!isCurrentSelectionAvailable()) {
+      showBookingNotice('Выбранное время уже занято. Пожалуйста, выберите другой слот.', 'err');
       return;
     }
 
     const cabin = getSelectedCabin();
-    const dur = getSelectedDuration();
+    const range = getActiveRange();
+    const totals = calculateTotals();
     const dateISO = toDateISO(state.selectedDate);
-    const interval = getComputedInterval();
-    const startTime = dur.isPackage ? formatHour(dur.fixedStart) : state.selectedStartTime;
-
-    const chosenServices = SITE_CONFIG.services.filter((s) => state.selectedServices.has(s.id));
-    const chosenMenu = SITE_CONFIG.menu.filter((m) => (state.menuOrder[m.id] || 0) > 0);
-    const cabinPrice = dur.isPackage ? cabin.packagePrice : cabin.hourlyPrice * dur.hours;
-    const srvTotal = chosenServices.reduce((a, s) => a + s.price, 0);
-    const menuTotal = chosenMenu.reduce((a, m) => a + m.price * state.menuOrder[m.id], 0);
-    const totalPrice = cabinPrice + srvTotal + menuTotal;
-
-    const servicesText = chosenServices.map((s) => s.name).join(', ');
-    const menuText = chosenMenu.map((m) => `${m.name} × ${state.menuOrder[m.id]}`).join(', ');
+    const servicesText = totals.selectedSrvObjs.map((s) => s.name).join(', ');
+    const menuText = totals.menuItems.map((m) => `${m.name} × ${m.qty}`).join(', ');
+    const comment = commentEl.value.trim();
 
     const bookingPayload = {
       source: 'Сайт',
       cabinId: cabin.id,
       cabinName: cabin.name,
       date: dateISO,
-      startTime,
-      timeInterval: interval,
-      durationLabel: dur.isPackage ? `${dur.label} (${dur.sub})` : dur.label,
+      startTime: range.startTime,
+      timeInterval: range.interval,
+      durationLabel: range.durationLabel,
       guests: state.guests,
       clientName,
       clientPhone,
-      totalPrice,
+      totalPrice: totals.total,
       prepayment: 0,
       servicesText,
       menuText,
-      managerNote: clientNote
+      comment
     };
 
-    const submitBtn = document.getElementById('submitBookingBtn');
-    const origHtml = submitBtn.innerHTML;
     submitBtn.disabled = true;
+    const origText = submitBtn.innerHTML;
     submitBtn.textContent = 'Отправляем заявку...';
 
-    try {
-      if (SITE_CONFIG.crmApiUrl && SITE_CONFIG.crmApiUrl.trim().startsWith('http')) {
+    // Сохранение в Google Таблицы (если указан URL)
+    if (SITE_CONFIG.crmApiUrl && SITE_CONFIG.crmApiUrl.trim().startsWith('http')) {
+      try {
         const res = await fetch(SITE_CONFIG.crmApiUrl.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -3048,158 +2826,192 @@
         });
         const data = await res.json();
         if (data && data.conflict) {
-          fb.className = 'booking-feedback err';
-          fb.textContent = data.error || 'Это время только что заняли. Выберите другое окно.';
+          showBookingNotice(data.error || 'Это время только что забронировали. Обновляем слоты...', 'err');
+          submitBtn.innerHTML = origText;
+          submitBtn.disabled = false;
           fetchBusySlotsForDate(state.selectedDate);
           return;
         }
+      } catch (err) {
+        console.warn('Ошибка записи в Google Таблицы, продолжаем через WhatsApp:', err);
       }
-    } catch (err) {
-      console.warn('CRM API post error (proceeding to WhatsApp):', err);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = origHtml;
+    } else {
+      // Локальный мост для теста без сервера
+      try {
+        const arr = JSON.parse(localStorage.getItem(LOCAL_BRIDGE_KEY) || '[]');
+        arr.push({ ...bookingPayload, id: `SAQ-${Math.floor(1100 + Math.random() * 8800)}`, status: 'new' });
+        localStorage.setItem(LOCAL_BRIDGE_KEY, JSON.stringify(arr));
+      } catch {}
     }
 
-    // Build structured WhatsApp message
+    // Формируем структурированное сообщение в WhatsApp
     const waLines = [
-      'Здравствуйте! Заявка на бронь в SAQ:',
-      `Сруб: ${cabin.name}`,
-      `Дата: ${formatDateHuman(state.selectedDate)} (${dateISO})`,
-      `Время: ${interval} (${dur.label})`,
-      `Гостей: ${state.guests}`,
-      servicesText ? `Доп. услуги: ${servicesText}` : null,
-      menuText ? `Предзаказ меню: ${menuText}` : null,
-      `Предварительный итог: ${formatPrice(totalPrice)}`,
-      `Имя: ${clientName}`,
-      `Телефон: ${clientPhone}`,
-      clientNote ? `Пожелания: ${clientNote}` : null
+      'Здравствуйте! Заявка на бронирование в SAQ:',
+      `• Сруб: ${cabin.name}`,
+      `• Дата: ${formatDateReadable(state.selectedDate)}`,
+      `• Время: ${range.interval} (${range.durationLabel})`,
+      `• Гостей: ${state.guests}`,
+      servicesText ? `• Доп. услуги: ${servicesText}` : null,
+      menuText ? `• Предзаказ меню: ${menuText}` : null,
+      `• Предварительная сумма: ${formatPrice(totals.total)}`,
+      `• Имя: ${clientName}`,
+      `• Телефон: ${clientPhone}`,
+      comment ? `• Пожелания: ${comment}` : null
     ].filter(Boolean).join('\n');
 
     const waUrl = `https://wa.me/${SITE_CONFIG.whatsappPhone}?text=${encodeURIComponent(waLines)}`;
+    showBookingNotice('Заявка принята! Открываем WhatsApp для подтверждения визита...', 'ok');
 
-    fb.className = 'booking-feedback ok';
-    fb.innerHTML = `
-      <strong>Заявка принята!</strong> Сруб «${cabin.name}» на ${formatDateHuman(state.selectedDate)} (${interval}) передан менеджеру.
-      <div style="margin-top:8px;">
-        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-bronze btn-sm" style="width:100%;">Открыть WhatsApp для подтверждения</a>
-      </div>
-    `;
+    submitBtn.innerHTML = origText;
+    submitBtn.disabled = false;
 
-    // Refresh busy slots so selected time immediately reflects as pending
-    fetchBusySlotsForDate(state.selectedDate);
-
-    // Open WhatsApp automatically
     window.open(waUrl, '_blank', 'noopener,noreferrer');
+    fetchBusySlotsForDate(state.selectedDate);
   }
 
   // ===========================================================================
-  // 3D ROOM TOUR (THREE.JS r128)
+  // ПРИМЕРКА ЛОКАЛЬНЫХ ФОТО (МОДАЛКА)
   // ===========================================================================
-  const TOUR_SCENES = {
-    steam: {
-      title: 'Сакская парная на дровах',
-      hotspots: [
-        { lon: 25, lat: -5, label: 'Выйти к чану и купели', target: 'vat' },
-        { lon: -65, lat: -4, label: 'В комнату отдыха', target: 'lounge' }
-      ]
-    },
-    vat: {
-      title: 'Горячий чан и ледяная купель',
-      hotspots: [
-        { lon: -25, lat: -4, label: 'Зайти в парную', target: 'steam' },
-        { lon: 75, lat: -5, label: 'В комнату отдыха', target: 'lounge' }
-      ]
-    },
-    lounge: {
-      title: 'Комната отдыха и самовар',
-      hotspots: [
-        { lon: 40, lat: -4, label: 'Перейти в парную', target: 'steam' },
-        { lon: -85, lat: -5, label: 'Раздевалка', target: 'locker' }
-      ]
-    },
-    locker: {
-      title: 'Просторная раздевалка',
-      hotspots: [
-        { lon: 15, lat: -5, label: 'В комнату отдыха', target: 'lounge' },
-        { lon: -55, lat: -4, label: 'К чану и купели', target: 'vat' }
-      ]
-    }
-  };
+  function initPhotoModal() {
+    const modal = document.getElementById('photoModal');
+    const list = document.getElementById('uploadList');
+    const items = [
+      {
+        label: 'Логотип (img/logo.png)',
+        apply: (url) => {
+          const img = document.getElementById('headerLogoImg');
+          img.src = url;
+          img.style.display = 'block';
+          document.getElementById('headerLogoSvg').style.display = 'none';
+        }
+      },
+      {
+        label: 'Главное фото (img/hero.jpg)',
+        apply: (url) => {
+          const img = document.getElementById('heroBgImg');
+          img.src = url;
+          img.style.display = 'block';
+        }
+      },
+      ...SITE_CONFIG.cabins.map((c) => ({
+        label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
+        apply: (url) => {
+          const img = document.getElementById(`cabin-img-${c.id}`);
+          if (img) { img.src = url; img.style.display = 'block'; }
+        }
+      }))
+    ];
 
-  function createProceduralPanorama(type) {
-    const w = 1536, h = 768;
-    const cv = document.createElement('canvas');
-    cv.width = w; cv.height = h;
-    const ctx = cv.getContext('2d');
-
-    if (type === 'steam') {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#442A17'); g.addColorStop(0.5, '#7A4C28'); g.addColorStop(1, '#311D0E');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      for (let y = 0; y < h; y += 26) {
-        ctx.strokeStyle = 'rgba(28, 15, 6, 0.28)';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-      const glow = ctx.createRadialGradient(w * 0.5, h * 0.62, 12, w * 0.5, h * 0.62, 270);
-      glow.addColorStop(0, 'rgba(255, 185, 102, 0.92)');
-      glow.addColorStop(0.45, 'rgba(218, 134, 62, 0.35)');
-      glow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#5B3519';
-      ctx.fillRect(0, h * 0.68, w * 0.34, h * 0.12);
-      ctx.fillRect(w * 0.66, h * 0.68, w * 0.34, h * 0.12);
-    } else if (type === 'vat') {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#1B2D47'); g.addColorStop(0.46, '#395576'); g.addColorStop(0.52, '#2B2B28'); g.addColorStop(1, '#1A1C19');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#25354B';
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.52);
-      for (let x = 0; x <= w; x += 64) ctx.lineTo(x, h * 0.45 - Math.abs(Math.sin(x * 0.008)) * 90);
-      ctx.lineTo(w, h * 0.56); ctx.lineTo(0, h * 0.56); ctx.closePath(); ctx.fill();
-      const vatGlow = ctx.createRadialGradient(w * 0.42, h * 0.66, 20, w * 0.42, h * 0.66, 240);
-      vatGlow.addColorStop(0, 'rgba(255, 205, 138, 0.72)');
-      vatGlow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = vatGlow; ctx.fillRect(0, 0, w, h);
-      const iceGlow = ctx.createRadialGradient(w * 0.72, h * 0.68, 15, w * 0.72, h * 0.68, 180);
-      iceGlow.addColorStop(0, 'rgba(130, 215, 245, 0.55)');
-      iceGlow.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = iceGlow; ctx.fillRect(0, 0, w, h);
-    } else if (type === 'lounge') {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#2D251E'); g.addColorStop(0.5, '#544334'); g.addColorStop(1, '#27201A');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(223, 202, 168, 0.45)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(0, h * 0.42, w, 18);
-      [0.2, 0.5, 0.8].forEach((pos) => {
-        const lamp = ctx.createRadialGradient(w * pos, h * 0.34, 8, w * pos, h * 0.34, 210);
-        lamp.addColorStop(0, 'rgba(248, 218, 168, 0.75)');
-        lamp.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
+    list.innerHTML = '';
+    items.forEach((it) => {
+      const row = document.createElement('label');
+      row.className = 'upload-row';
+      row.innerHTML = `<span>${it.label}</span><span class="btn btn-outline" style="min-height:34px; padding:5px 12px; font-size:12px;">Выбрать</span><input type="file" accept="image/*" />`;
+      row.querySelector('input').addEventListener('change', (ev) => {
+        const file = ev.target.files[0];
+        if (file) it.apply(URL.createObjectURL(file));
       });
-    } else {
-      const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#36322D'); g.addColorStop(0.5, '#504940'); g.addColorStop(1, '#2D2924');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-      for (let x = 0; x < w; x += 96) {
-        ctx.fillStyle = 'rgba(235, 218, 192, 0.1)';
-        ctx.fillRect(x + 8, h * 0.28, 80, h * 0.44);
-        ctx.strokeStyle = 'rgba(235, 218, 192, 0.28)';
-        ctx.strokeRect(x + 8, h * 0.28, 80, h * 0.44);
-      }
-    }
+      list.appendChild(row);
+    });
 
-    const tex = new THREE.CanvasTexture(cv);
-    tex.minFilter = THREE.LinearFilter;
-    return tex;
+    document.getElementById('openPhotoModalBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closePhotoModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
   }
 
-  function init3DTour() {
+  // ===========================================================================
+  // 3D РУМ-ТУР НА THREE.JS (С ЗАЩИТОЙ СКРОЛЛА НА МОБИЛЬНЫХ)
+  // ===========================================================================
+  function initRoomTour() {
+    if (typeof THREE === 'undefined') return;
     try {
-      if (typeof THREE === 'undefined') return;
+      const SCENES = {
+        steam: {
+          title: 'Сакская парная на дровах',
+          hotspots: [
+            { lon: 24, lat: -5, label: 'К чану и купели', target: 'vat' },
+            { lon: -68, lat: -4, label: 'В комнату отдыха', target: 'lounge' }
+          ]
+        },
+        vat: {
+          title: 'Горячий чан и ледяная купель',
+          hotspots: [
+            { lon: -24, lat: -4, label: 'В парную', target: 'steam' },
+            { lon: 74, lat: -5, label: 'В комнату отдыха', target: 'lounge' }
+          ]
+        },
+        lounge: {
+          title: 'Комната отдыха и самовар',
+          hotspots: [
+            { lon: 38, lat: -4, label: 'В парную', target: 'steam' },
+            { lon: -82, lat: -5, label: 'Раздевалка', target: 'locker' }
+          ]
+        },
+        locker: {
+          title: 'Просторная раздевалка',
+          hotspots: [
+            { lon: 18, lat: -5, label: 'В комнату отдыха', target: 'lounge' },
+            { lon: -56, lat: -4, label: 'К чану и купели', target: 'vat' }
+          ]
+        }
+      };
+
+      function createProceduralPanorama(type) {
+        const w = 1536, h = 768;
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        const ctx = cv.getContext('2d');
+
+        if (type === 'steam') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#59361D'); g.addColorStop(0.5, '#8A5730'); g.addColorStop(1, '#3D2412');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          for (let y = 0; y < h; y += 26) {
+            ctx.strokeStyle = 'rgba(30, 15, 6, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+          const glow = ctx.createRadialGradient(w * 0.5, h * 0.62, 10, w * 0.5, h * 0.62, 260);
+          glow.addColorStop(0, 'rgba(255, 190, 105, 0.92)');
+          glow.addColorStop(0.45, 'rgba(220, 138, 62, 0.36)');
+          glow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+        } else if (type === 'vat') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#1B2D45'); g.addColorStop(0.48, '#3B5674'); g.addColorStop(0.55, '#3E362E'); g.addColorStop(1, '#26211B');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#24354A';
+          ctx.beginPath();
+          ctx.moveTo(0, h * 0.52);
+          for (let x = 0; x <= w; x += 64) ctx.lineTo(x, h * 0.45 - Math.abs(Math.sin(x * 0.008)) * 90);
+          ctx.lineTo(w, h * 0.56); ctx.lineTo(0, h * 0.56); ctx.closePath(); ctx.fill();
+          const vatGlow = ctx.createRadialGradient(w * 0.42, h * 0.66, 20, w * 0.42, h * 0.66, 230);
+          vatGlow.addColorStop(0, 'rgba(255, 208, 140, 0.78)'); vatGlow.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = vatGlow; ctx.fillRect(0, 0, w, h);
+        } else if (type === 'lounge') {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#5A4A3B'); g.addColorStop(0.5, '#8B735B'); g.addColorStop(1, '#46382B');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          [0.22, 0.5, 0.78].forEach((pos) => {
+            const lamp = ctx.createRadialGradient(w * pos, h * 0.34, 10, w * pos, h * 0.34, 210);
+            lamp.addColorStop(0, 'rgba(255, 238, 205, 0.85)'); lamp.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = lamp; ctx.fillRect(0, 0, w, h);
+          });
+        } else {
+          const g = ctx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, '#6E6357'); g.addColorStop(0.5, '#998B7C'); g.addColorStop(1, '#524940');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          for (let x = 0; x < w; x += 96) {
+            ctx.fillStyle = 'rgba(255, 250, 240, 0.14)';
+            ctx.fillRect(x + 8, h * 0.28, 80, h * 0.44);
+          }
+        }
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.minFilter = THREE.LinearFilter;
+        return tex;
+      }
+
       const stage = document.getElementById('tourStage');
       const shell = document.getElementById('tourShell');
       const canvas = document.getElementById('tourCanvas');
@@ -3211,14 +3023,12 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(72, stage.clientWidth / stage.clientHeight, 1, 1100);
-
+      const camera = new THREE.PerspectiveCamera(72, (stage.clientWidth || 320) / (stage.clientHeight || 320), 1, 1100);
       const geometry = new THREE.SphereGeometry(500, 48, 32);
       geometry.scale(-1, 1, 1);
 
-      const texCache = {};
-      texCache.steam = createProceduralPanorama('steam');
-      const material = new THREE.MeshBasicMaterial({ map: texCache.steam });
+      const cache = { steam: createProceduralPanorama('steam') };
+      const material = new THREE.MeshBasicMaterial({ map: cache.steam });
       scene.add(new THREE.Mesh(geometry, material));
 
       let lon = 0, lat = 0;
@@ -3234,15 +3044,10 @@
         guard.classList.toggle('hidden', active);
       }
 
-      document.getElementById('startTourBtn').addEventListener('click', () => setInteractive(true));
-      document.getElementById('exitTouchBtn').addEventListener('click', () => setInteractive(false));
-
       function buildHotspots(key) {
         hotspotsLayer.innerHTML = '';
         hotspotEls = [];
-        const cfg = TOUR_SCENES[key];
-        if (!cfg) return;
-        cfg.hotspots.forEach((h) => {
+        (SCENES[key]?.hotspots || []).forEach((h) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'hotspot';
@@ -3257,16 +3062,21 @@
       }
 
       function switchScene(key) {
-        if (!TOUR_SCENES[key]) return;
-        if (!texCache[key]) texCache[key] = createProceduralPanorama(key);
-        material.map = texCache[key];
+        if (!SCENES[key]) return;
+        if (!cache[key]) cache[key] = createProceduralPanorama(key);
+        material.map = cache[key];
         material.needsUpdate = true;
-        sceneLabel.textContent = TOUR_SCENES[key].title;
+        sceneLabel.textContent = SCENES[key].title;
         buildHotspots(key);
-        document.querySelectorAll('.scene-tab').forEach((t) => t.classList.toggle('active', t.dataset.scene === key));
+        document.querySelectorAll('.scene-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.scene === key);
+        });
       }
 
       buildHotspots('steam');
+
+      document.getElementById('startTourBtn').addEventListener('click', () => setInteractive(true));
+      document.getElementById('exitTouchBtn').addEventListener('click', () => setInteractive(false));
       document.querySelectorAll('.scene-tab').forEach((tab) => {
         tab.addEventListener('click', () => switchScene(tab.dataset.scene));
       });
@@ -3274,11 +3084,10 @@
       document.getElementById('panoUploadInput').addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        const url = URL.createObjectURL(file);
-        new THREE.TextureLoader().load(url, (tex) => {
+        new THREE.TextureLoader().load(URL.createObjectURL(file), (tex) => {
           material.map = tex;
           material.needsUpdate = true;
-          sceneLabel.textContent = `Ваша панорама: ${file.name}`;
+          sceneLabel.textContent = `Ваше 360° фото: ${file.name}`;
           hotspotsLayer.innerHTML = '';
           hotspotEls = [];
           setInteractive(true);
@@ -3288,8 +3097,10 @@
       stage.addEventListener('pointerdown', (e) => {
         if (!isInteractive || e.target.closest('button')) return;
         isDragging = true;
-        startX = e.clientX; startY = e.clientY;
-        startLon = lon; startLat = lat;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLon = lon;
+        startLat = lat;
       });
       window.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
@@ -3303,11 +3114,11 @@
         e.currentTarget.classList.toggle('active', autoRotate);
       });
       document.getElementById('btnZoomIn').addEventListener('click', () => {
-        camera.fov = Math.max(40, camera.fov - 8);
+        camera.fov = Math.max(42, camera.fov - 8);
         camera.updateProjectionMatrix();
       });
       document.getElementById('btnZoomOut').addEventListener('click', () => {
-        camera.fov = Math.min(95, camera.fov + 8);
+        camera.fov = Math.min(92, camera.fov + 8);
         camera.updateProjectionMatrix();
       });
       document.getElementById('btnFullscreen').addEventListener('click', () => {
@@ -3326,11 +3137,8 @@
         renderer.setSize(w, h, false);
       }
 
-      if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(handleResize).observe(stage);
-      } else {
-        window.addEventListener('resize', handleResize);
-      }
+      if (typeof ResizeObserver !== 'undefined') new ResizeObserver(handleResize).observe(stage);
+      window.addEventListener('resize', handleResize);
       handleResize();
 
       function sphericalToVec(degLon, degLat, r = 420) {
@@ -3353,17 +3161,18 @@
         const h = stage.clientHeight;
         hotspotEls.forEach((item) => {
           const vec = sphericalToVec(item.lon, item.lat, 400).project(camera);
-          const x = (vec.x * 0.5 + 0.5) * w;
-          const y = (-vec.y * 0.5 + 0.5) * h;
-          if (vec.z > 1 || x < 40 || x > w - 40 || y < 56 || y > h - 44) {
+          const px = (vec.x * 0.5 + 0.5) * w;
+          const py = (-vec.y * 0.5 + 0.5) * h;
+          if (vec.z > 1 || px < 48 || px > w - 48 || py < 56 || py > h - 42) {
             item.el.style.display = 'none';
           } else {
             item.el.style.display = 'inline-flex';
-            item.el.style.left = `${x}px`;
-            item.el.style.top = `${y}px`;
+            item.el.style.left = `${px}px`;
+            item.el.style.top = `${py}px`;
           }
         });
       }
+
       animate();
     } catch (err) {
       console.warn('3D Tour fallback:', err);
@@ -3371,80 +3180,34 @@
   }
 
   // ===========================================================================
-  // LOCAL PHOTO PREVIEW MODAL
-  // ===========================================================================
-  function initPhotoModal() {
-    const modal = document.getElementById('photoModal');
-    const list = document.getElementById('uploadList');
-
-    const targets = [
-      { label: 'Главный экран (img/hero.jpg)', apply: (u) => { const el = document.getElementById('heroBgImg'); el.src = u; el.style.display = 'block'; } },
-      { label: 'Логотип в шапке (img/logo.png)', apply: (u) => { const el = document.getElementById('headerLogoImg'); el.src = u; el.style.display = 'block'; document.getElementById('headerLogoSvg').style.display = 'none'; } },
-      ...SITE_CONFIG.cabins.map((c) => ({
-        label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
-        apply: (u) => { const el = document.getElementById(`img-${c.id}`); if (el) { el.src = u; el.style.display = 'block'; } }
-      }))
-    ];
-
-    list.innerHTML = '';
-    targets.forEach((t) => {
-      const row = document.createElement('label');
-      row.className = 'upload-item';
-      row.innerHTML = `<span>${t.label}</span><span class="btn btn-outline btn-sm" style="min-height:32px; padding:4px 12px;">Выбрать</span><input type="file" accept="image/*" />`;
-      row.querySelector('input').addEventListener('change', (ev) => {
-        const file = ev.target.files[0];
-        if (!file) return;
-        t.apply(URL.createObjectURL(file));
-      });
-      list.appendChild(row);
-    });
-
-    document.getElementById('openPhotosBtn').addEventListener('click', () => modal.classList.add('open'));
-    document.getElementById('closePhotoModal').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
-  }
-
-  // ===========================================================================
-  // BOOTSTRAP ON DOM READY
+  // ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
   // ===========================================================================
   window.addEventListener('DOMContentLoaded', () => {
-    // External links
-    document.getElementById('twoGisLink').href = SITE_CONFIG.twoGisUrl;
-    document.getElementById('twoGisReviewsLink').href = SITE_CONFIG.twoGisReviewsUrl;
-    document.getElementById('mobile2gisLink').href = SITE_CONFIG.twoGisUrl;
-    document.getElementById('drawer2gisLink').href = SITE_CONFIG.twoGisUrl;
-    document.getElementById('footerWaLink').href = `https://wa.me/${SITE_CONFIG.whatsappPhone}`;
-
-    // Optional local images
+    // Логотип и фоновое фото
     applyOptionalImage(document.getElementById('headerLogoImg'), SITE_CONFIG.logoImage, () => {
       document.getElementById('headerLogoSvg').style.display = 'none';
     });
     applyOptionalImage(document.getElementById('heroBgImg'), SITE_CONFIG.heroImage);
 
-    // Mobile drawer
-    const burger = document.getElementById('burgerBtn');
+    // Ссылки в футере
+    document.getElementById('twoGisRouteLink').href = SITE_CONFIG.twoGisUrl;
+    document.getElementById('twoGisReviewsLink').href = SITE_CONFIG.twoGisReviewsUrl;
+    document.getElementById('footerWaLink').href = `https://wa.me/${SITE_CONFIG.whatsappPhone}`;
+
+    // Мобильное меню
     const drawer = document.getElementById('mobileDrawer');
-    function toggleDrawer(force) {
-      const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+    function setDrawer(open) {
       drawer.classList.toggle('open', open);
-      burger.classList.toggle('active', open);
+      drawer.setAttribute('aria-hidden', String(!open));
       document.body.classList.toggle('lock-scroll', open);
     }
-    burger.addEventListener('click', () => toggleDrawer());
-    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleDrawer(false)));
+    document.getElementById('burgerBtn').addEventListener('click', () => setDrawer(true));
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawer(false));
+    document.getElementById('drawerBookBtn').addEventListener('click', () => setDrawer(false));
+    drawer.querySelectorAll('.drawer-nav a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
-    // Render all UI blocks immediately
-    renderCabins();
-    renderServices();
-    renderMenu();
-    ensureValidSelection();
-    renderBookingControls();
-    renderSummary();
-    initPhotoModal();
-
-    // Calendar navigation
+    // Календарь
     document.getElementById('calPrevBtn').addEventListener('click', () => {
-      if (state.calYear === today.getFullYear() && state.calMonth === today.getMonth()) return;
       state.calMonth--;
       if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
       renderCalendar();
@@ -3455,10 +3218,7 @@
       renderCalendar();
     });
 
-    // Manual slots refresh
-    document.getElementById('refreshSlotsBtn').addEventListener('click', () => fetchBusySlotsForDate(state.selectedDate));
-
-    // Guests stepper
+    // Счётчик гостей
     document.getElementById('guestsMinusBtn').addEventListener('click', () => {
       state.guests = Math.max(1, state.guests - 1);
       renderBookingControls();
@@ -3471,15 +3231,21 @@
       renderSummary();
     });
 
-    // Form submit
+    // Форма бронирования
     document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmit);
 
-    // Fetch live busy slots for today
-    fetchBusySlotsForDate(state.selectedDate);
+    // Первичный рендер всех секций
+    renderCabins();
+    renderServices();
+    renderMenu();
+    renderCalendar();
+    renderBookingControls();
+    renderSummary();
+    initPhotoModal();
+    initRoomTour();
 
-    // Init 3D Tour (wait briefly if Three.js script is still loading)
-    if (typeof THREE !== 'undefined') init3DTour();
-    else window.addEventListener('load', init3DTour);
+    // Подгрузка занятых часов из Google Таблицы на сегодня
+    fetchBusySlotsForDate(state.selectedDate);
   });
 </script>
 </body>
