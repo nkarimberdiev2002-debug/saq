@@ -1316,21 +1316,6 @@
     .confirm-list li { display: flex; justify-content: space-between; gap: 10px; }
     .confirm-list span { color: var(--muted); }
     .confirm-list strong { text-align: right; color: var(--ink); }
-
-    .upload-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .upload-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .upload-item input { display: none; }
   </style>
 </head>
 <body>
@@ -1568,11 +1553,6 @@
           <h2>Прогулка 360 по зонам комплекса</h2>
           <p>Осмотрите парную, зону чана и купели, комнату отдыха и раздевалку.</p>
         </div>
-        <label class="btn btn-outline" style="cursor:pointer;">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          Загрузить 360 фото
-          <input type="file" id="panoUploadInput" accept="image/*" style="display:none;" />
-        </label>
       </div>
 
       <div class="tour-shell" id="tourShell">
@@ -1790,7 +1770,6 @@
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
           Маршрут в 2ГИС
         </a>
-        <button type="button" class="btn btn-ghost" id="openPhotosBtn">Примерить фото</button>
       </div>
     </div>
   </footer>
@@ -1877,22 +1856,6 @@
     </div>
   </div>
 
-  <!-- Modal 3: Local Photo Preview -->
-  <div class="modal-backdrop" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="photoModalTitle">Примерить свои фото</h3>
-        <button type="button" class="modal-close" data-close-modal="photoModal" aria-label="Закрыть">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-        </button>
-      </div>
-      <p style="font-size:13px; color:var(--muted);">
-        Проверьте, как сайт выглядит с вашими фотографиями локально. Для публикации на Cloudflare Pages загрузите файлы в папку <code>img/</code> с теми же именами.
-      </p>
-      <div class="upload-list" id="uploadList"></div>
-    </div>
-  </div>
-
 </div>
 
 <script>
@@ -1901,7 +1864,7 @@
   // =========================================================================
   const SITE_CONFIG = {
     whatsappPhone: '77770595858',
-    crmApiUrl: 'https://script.google.com/macros/s/AKfycbwF34S54MAHVDiUeBXw3o19_sOdQBsVg4U85VRl0dTzoYdwBurTnaksy8sq-ccX1QRDUA/exec',
+    crmApiUrl: 'https://script.google.com/macros/s/AKfycbw4-oG-5T-Qp3NzuTOXHDa1T49e6Wo-ZvO_jvjnkDcHhEvIFlsZ50ziW8FZE2oW4KvW_w/exec',
     twoGisUrl: 'https://2gis.kz/almaty/firm/70000001116530269',
     logoImage: './img/logo.png',
     heroImage: './img/hero.jpg',
@@ -3250,20 +3213,6 @@
         tab.addEventListener('click', () => switchScene(tab.dataset.scene));
       });
 
-      document.getElementById('panoUploadInput').addEventListener('change', (ev) => {
-        const file = ev.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        texLoader.load(url, (tex) => {
-          material.map = tex;
-          material.needsUpdate = true;
-          sceneLabel.textContent = `360-панорама: ${file.name}`;
-          hotspotsLayer.innerHTML = '';
-          hotspotEls = [];
-          setInteractive(true);
-        });
-      });
-
       stage.addEventListener('pointerdown', (ev) => {
         if (!isInteractive || ev.target.closest('button')) return;
         isDragging = true;
@@ -3397,38 +3346,6 @@
     document.querySelectorAll('.modal-backdrop').forEach((bd) => {
       bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); });
     });
-
-    // Модалка примерки фото
-    const uploadList = document.getElementById('uploadList');
-    const targets = [
-      {
-        label: 'Главное фото (img/hero.jpg)',
-        apply: (url) => {
-          ['heroBgImg', 'heroCardImg'].forEach((id) => {
-            const el = document.getElementById(id);
-            el.src = url; el.style.display = 'block'; el.classList.add('loaded');
-          });
-        }
-      },
-      ...SITE_CONFIG.cabins.map((c) => ({
-        label: `Сруб «${c.name}» (img/${c.id}.jpg)`,
-        apply: (url) => {
-          const el = document.getElementById(`cabinImg-${c.id}`);
-          if (el) { el.src = url; el.style.display = 'block'; }
-        }
-      }))
-    ];
-    targets.forEach((t) => {
-      const row = document.createElement('label');
-      row.className = 'upload-item';
-      row.innerHTML = `<span>${t.label}</span><span class="btn btn-ghost" style="min-height:38px;padding:6px 12px;">Выбрать</span><input type="file" accept="image/*" />`;
-      row.querySelector('input').addEventListener('change', (ev) => {
-        const f = ev.target.files[0];
-        if (f) t.apply(URL.createObjectURL(f));
-      });
-      uploadList.appendChild(row);
-    });
-    document.getElementById('openPhotosBtn').addEventListener('click', () => openModal('photoModal'));
 
     // Скрытие плавающей плашки, когда блок брони на экране
     if ('IntersectionObserver' in window) {
