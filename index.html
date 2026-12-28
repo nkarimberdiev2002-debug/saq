@@ -121,8 +121,21 @@
     ::selection { background: var(--espresso); color: var(--bg); }
     img { display: block; max-width: 100%; }
     button, input, textarea, select { font-family: inherit; color: inherit; }
-    button { background: none; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
     .tabular { font-variant-numeric: tabular-nums; }
 
     .container {
@@ -1040,8 +1053,11 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; touch-action: manipulation; }
     .step-btn {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       width: 42px;
       height: 42px;
       border-radius: var(--radius-sm);
@@ -1308,70 +1324,115 @@
 
 
     /* ============================================================
-       FLOATING COLORED SOCIAL BUTTONS (LEFT SIDE: WHATSAPP & INSTAGRAM)
+       ORGANIC CONCIERGE DOCK (WHATSAPP • INSTAGRAM • 2ГИС)
+       Appears after Hero, hides inside Booking & Footer
     ============================================================ */
-    .social-dock {
+    .concierge-dock {
       position: fixed;
-      left: 20px;
+      right: 24px;
       bottom: 24px;
-      z-index: 410;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      transition: bottom 0.35s var(--ease-lux);
+      z-index: 415;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: rgba(26, 23, 20, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(198, 164, 116, 0.28);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(18, 16, 14, 0.26);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px);
+      transition: opacity 0.4s var(--ease-lux), transform 0.4s var(--ease-lux), visibility 0.4s var(--ease-lux);
     }
 
-    .social-fab {
-      position: relative;
-      width: 48px;
-      height: 48px;
+    .concierge-dock.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .concierge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      color: var(--bg);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background-color 0.25s ease, transform 0.25s var(--ease-lux);
+      white-space: nowrap;
+    }
+
+    .concierge-item:hover {
+      background: rgba(246, 242, 235, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .concierge-dot {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #FFFFFF;
-      box-shadow: 0 8px 24px rgba(18, 16, 14, 0.24);
-      transition: transform 0.3s var(--ease-lux), box-shadow 0.3s var(--ease-lux);
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
-    .social-fab:hover {
-      transform: translateY(-3px) scale(1.06);
-      box-shadow: 0 12px 28px rgba(18, 16, 14, 0.34);
+    .concierge-dot.is-wa {
+      background: linear-gradient(145deg, #25D366 0%, #1BA851 100%);
     }
 
-    .social-fab.is-wa {
-      background: linear-gradient(145deg, #25D366 0%, #1EBE5D 100%);
-    }
-
-    .social-fab.is-ig {
+    .concierge-dot.is-ig {
       background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
     }
 
-    .social-fab-tip {
-      position: absolute;
-      left: 58px;
-      top: 50%;
-      transform: translateY(-50%) translateX(-6px);
-      padding: 6px 11px;
-      background: rgba(26, 23, 20, 0.92);
-      color: var(--bg);
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      border-radius: 4px;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-lux), visibility 0.25s ease;
+    .concierge-dot.is-2gis {
+      background: linear-gradient(145deg, #26C958 0%, #169C3E 100%);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .social-fab:hover .social-fab-tip {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(-50%) translateX(0);
-      }
+    .concierge-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(246, 242, 235, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* Colored inline pills inside Mobile Menu & Footer */
+    .social-inline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .social-inline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px 7px 7px;
+      background: rgba(246, 242, 235, 0.06);
+      border: 1px solid rgba(246, 242, 235, 0.14);
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--bg);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .social-inline-pill:hover {
+      border-color: var(--bronze-light);
+      background: rgba(246, 242, 235, 0.12);
+    }
+
+    .social-inline-pill .concierge-dot {
+      width: 26px;
+      height: 26px;
     }
 
     /* ============================================================
@@ -1718,9 +1779,26 @@
 
       .gallery-thumbs { display: none; }
       .floating-bar { width: calc(100% - 24px); justify-content: space-between; bottom: 14px; }
-      .social-dock { left: 14px; bottom: 18px; gap: 9px; }
-      .social-dock.is-shifted { bottom: 76px; }
-      .social-fab { width: 44px; height: 44px; }
+      .concierge-dock {
+        right: auto;
+        left: 50%;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        transform: translate(-50%, 24px);
+        padding: 5px;
+        gap: 2px;
+      }
+      .concierge-dock.is-visible {
+        transform: translate(-50%, 0);
+      }
+      .concierge-item {
+        padding: 5px 10px 5px 5px;
+        font-size: 11.5px;
+        gap: 6px;
+      }
+      .concierge-dot {
+        width: 28px;
+        height: 28px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1802,6 +1880,26 @@
     <div class="mobile-menu-foot">
       <span data-i18n="mobile_addr">Алматы, Талгарский район, с. Береке, ул. Жандосова, 1а</span>
       <a href="tel:+77770595858">+7 777 059 58 58</a>
+      <div class="social-inline-pills">
+        <a href="https://wa.me/77770595858" target="_blank" rel="noopener" class="social-inline-pill">
+          <span class="concierge-dot is-wa">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </span>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/saq.bath" target="_blank" rel="noopener" class="social-inline-pill">
+          <span class="concierge-dot is-ig">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </span>
+          <span>Instagram</span>
+        </a>
+        <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener" class="social-inline-pill">
+          <span class="concierge-dot is-2gis">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </span>
+          <span>2ГИС</span>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2150,8 +2248,10 @@
             <li data-i18n="footer_addr_2">с. Береке, ул. Жандосова, 1а</li>
             <li data-i18n="footer_hours">Ежедневно • 11:00 — 24:00</li>
             <li>
-              <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener" class="social-inline-pill" style="margin-top:4px;">
+                <span class="concierge-dot is-2gis">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </span>
                 <span data-i18n="footer_2gis">Открыть маршрут в 2ГИС</span>
               </a>
             </li>
@@ -2168,16 +2268,20 @@
               </a>
             </li>
             <li>
-              <a href="https://wa.me/77770595858" target="_blank" rel="noopener">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                <span data-i18n="footer_wa">WhatsApp</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/saq.bath" target="_blank" rel="noopener">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                <span>@saq.bath</span>
-              </a>
+              <div class="social-inline-pills" style="margin-top:2px;">
+                <a href="https://wa.me/77770595858" target="_blank" rel="noopener" class="social-inline-pill">
+                  <span class="concierge-dot is-wa">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                  </span>
+                  <span data-i18n="footer_wa">WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/saq.bath" target="_blank" rel="noopener" class="social-inline-pill">
+                  <span class="concierge-dot is-ig">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                  </span>
+                  <span>@saq.bath</span>
+                </a>
+              </div>
             </li>
           </ul>
         </div>
@@ -2190,24 +2294,39 @@
     </div>
   </footer>
 
-  <!-- Floating Colored Social Buttons (Left Side: WhatsApp & Instagram) -->
-  <div class="social-dock" id="socialDock" aria-label="Социальные сети">
-    <a href="https://wa.me/77770595858" target="_blank" rel="noopener" class="social-fab is-wa" aria-label="WhatsApp">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-        <path d="M9.5 9.5c.3 1.4 1.6 3.2 3.2 4.2.5.3 1 .2 1.3-.1l.6-.6c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1-.7.7-1.8 1-2.8.7-2.6-.8-5.1-3.3-5.9-5.9-.3-1 0-2.1.7-2.8.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1l-.6.6c-.3.3-.4.8-.1 1.3z" stroke-width="1.4"></path>
-      </svg>
-      <span class="social-fab-tip">WhatsApp</span>
+  <!-- Organic Concierge Dock (WhatsApp • Instagram • 2ГИС) -->
+  <nav class="concierge-dock" id="conciergeDock" aria-label="Быстрая связь и маршрут">
+    <a href="https://wa.me/77770595858" target="_blank" rel="noopener" class="concierge-item" aria-label="WhatsApp">
+      <span class="concierge-dot is-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          <path d="M9.5 9.5c.3 1.4 1.6 3.2 3.2 4.2.5.3 1 .2 1.3-.1l.6-.6c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1-.7.7-1.8 1-2.8.7-2.6-.8-5.1-3.3-5.9-5.9-.3-1 0-2.1.7-2.8.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1l-.6.6c-.3.3-.4.8-.1 1.3z" stroke-width="1.4"></path>
+        </svg>
+      </span>
+      <span>WhatsApp</span>
     </a>
-    <a href="https://www.instagram.com/saq.bath" target="_blank" rel="noopener" class="social-fab is-ig" aria-label="Instagram">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-      </svg>
-      <span class="social-fab-tip">Instagram</span>
+    <span class="concierge-sep" aria-hidden="true"></span>
+    <a href="https://www.instagram.com/saq.bath" target="_blank" rel="noopener" class="concierge-item" aria-label="Instagram">
+      <span class="concierge-dot is-ig">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </span>
+      <span>Instagram</span>
     </a>
-  </div>
+    <span class="concierge-sep" aria-hidden="true"></span>
+    <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener" class="concierge-item" aria-label="2ГИС">
+      <span class="concierge-dot is-2gis">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </span>
+      <span>2ГИС</span>
+    </a>
+  </nav>
 
   <!-- Floating Extras Bar -->
   <div class="floating-bar" id="floatingBar" aria-live="polite">
@@ -2312,7 +2431,7 @@
     const CONFIG = {
       apiUrl: 'https://script.google.com/macros/s/AKfycbyhOuM2y2EKpTiHqZOBy1lsWhtCeTWH3nbuxVV3PuV8W9hOWOe0my6gyaIuWqVt8t_M5A/exec',
       whatsappPhone: '77770595858',
-      cacheKey: 'saq_busy_range_v5',
+      cacheKey: 'saq_busy_range_v6',
       cacheDays: 60,
       openHour: 11,
       lastStartHour: 23
@@ -3175,11 +3294,18 @@
       document.getElementById('floatingSum').textContent = '+ ' + formatPrice(sum);
 
       const bookingRect = document.getElementById('booking').getBoundingClientRect();
-      const inBookingView = bookingRect.top < window.innerHeight * 0.72;
-      const showBar = count > 0 && !inBookingView;
+      const footerRect = document.getElementById('contacts').getBoundingClientRect();
+      const inBookingView = bookingRect.top < window.innerHeight * 0.78 && bookingRect.bottom > 80;
+      const inFooterView = footerRect.top < window.innerHeight * 0.92;
+      const showBar = count > 0 && !inBookingView && !inFooterView;
       bar.classList.toggle('is-visible', showBar);
-      const dock = document.getElementById('socialDock');
-      if (dock) dock.classList.toggle('is-shifted', showBar);
+
+      const dock = document.getElementById('conciergeDock');
+      if (dock) {
+        const pastHero = window.scrollY > 340;
+        const showDock = pastHero && !showBar && !inBookingView && !inFooterView;
+        dock.classList.toggle('is-visible', showDock);
+      }
     }
 
     function renderBookingCabins() {
