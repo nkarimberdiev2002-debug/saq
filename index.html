@@ -75,7 +75,6 @@
       --radius-sm: 4px;
       --radius-md: 8px;
       --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
       --font-display: 'Tenor Sans', Georgia, serif;
       --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
       --container: 1320px;
@@ -164,7 +163,7 @@
     }
 
     /* ============================================================
-       PRELOADER (Fast Architectural Curtain <= 0.85s)
+       PRELOADER (Fast Architectural Curtain <= 0.8s)
     ============================================================ */
     .preloader {
       position: fixed;
@@ -383,8 +382,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      border: 1px solid currentColor;
-      border-color: rgba(246, 242, 235, 0.28);
+      border: 1px solid rgba(246, 242, 235, 0.28);
       border-radius: 999px;
       padding: 3px;
       font-size: 11px;
@@ -531,7 +529,6 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      clip-path: inset(0% 0% 0% 0%);
     }
 
     .hero-bg-img {
@@ -702,56 +699,6 @@
     }
 
     /* ============================================================
-       ARCHITECTURAL STANDARDS STRIP (No Cards, Pure Hairlines)
-    ============================================================ */
-    .standards {
-      padding: 0;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .standards-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .standard-cell {
-      padding: clamp(28px, 3.6vw, 44px) clamp(20px, 2.4vw, 32px);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: background-color 0.4s var(--ease-lux);
-    }
-
-    .standard-cell:first-child {
-      padding-left: 0;
-    }
-
-    .standard-cell:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .standard-icon {
-      width: 24px;
-      height: 24px;
-      color: var(--bronze);
-    }
-
-    .standard-title {
-      font-family: var(--font-display);
-      font-size: 19px;
-      color: var(--ink);
-    }
-
-    .standard-text {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--ink-muted);
-    }
-
-    /* ============================================================
        COMMON SECTION HEADERS
     ============================================================ */
     .section {
@@ -800,13 +747,6 @@
       color: var(--ink-muted);
       max-width: 48ch;
       justify-self: end;
-    }
-
-    .hairline-draw {
-      height: 1px;
-      background: var(--line);
-      width: 100%;
-      transform-origin: left;
     }
 
     /* ============================================================
@@ -1519,6 +1459,7 @@
       color: var(--ink-muted);
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .stepper {
@@ -2440,10 +2381,6 @@
     @media (max-width: 1100px) {
       .nav-links { display: none; }
       .burger-btn { display: inline-flex; }
-      .standards-grid { grid-template-columns: repeat(2, 1fr); }
-      .standard-cell { border-bottom: 1px solid var(--line); padding: 28px 20px; }
-      .standard-cell:first-child { padding-left: 20px; }
-      .standard-cell:nth-child(2n) { border-right: none; }
       .programs-grid { grid-template-columns: 1fr; }
       .booking-layout { grid-template-columns: 1fr; }
       .summary-card { position: static; }
@@ -2469,9 +2406,6 @@
 
     @media (max-width: 560px) {
       .btn-header { display: none; }
-      .standards-grid { grid-template-columns: 1fr; }
-      .standard-cell { border-right: none; padding: 22px 0; }
-      .standard-cell:first-child { padding-left: 0; }
       .cabin-selector { grid-template-columns: repeat(2, 1fr); }
       .hero-metrics { grid-template-columns: 1fr; gap: 12px; }
       .cabin-actions { width: 100%; }
@@ -2542,7 +2476,7 @@
     <div class="mobile-menu-head">
       <div class="brand-wordmark">
         <span class="brand-name">SAQ</span>
-        <span class="brand-sub">Сақ монша кешені</span>
+        <span class="brand-sub" data-i18n="brand_sub">Сақ монша кешені</span>
       </div>
       <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Закрыть меню">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -2559,7 +2493,7 @@
       <a href="#booking" class="mobile-nav-link" data-i18n="cta_book">Забронировать</a>
     </nav>
     <div class="mobile-menu-foot">
-      <span>Алматы, Талгарский район, с. Береке, ул. Жандосова, 1а</span>
+      <span data-i18n="mobile_addr">Алматы, Талгарский район, с. Береке, ул. Жандосова, 1а</span>
       <a href="tel:+77770595858">+7 777 059 58 58</a>
     </div>
   </div>
@@ -2616,48 +2550,6 @@
           <div class="metric-item">
             <span class="metric-val" data-i18n="m3_val">Закрытый двор</span>
             <span class="metric-label" data-i18n="m3_lbl">Отдельный вход, охраняемая парковка и тишина</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARCHITECTURAL STANDARDS STRIP -->
-    <section class="standards" aria-label="Стандарты комплекса">
-      <div class="container">
-        <div class="standards-grid">
-          <div class="standard-cell js-reveal">
-            <svg class="standard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-3-2-5-3-8.5"></path>
-              <path d="M8.5 14.5A3.5 3.5 0 0 0 12 18a3.5 3.5 0 0 0 3.5-3.5"></path>
-              <line x1="4" y1="21" x2="20" y2="21"></line>
-            </svg>
-            <h2 class="standard-title" data-i18n="std1_t">Печь на дровах</h2>
-            <p class="standard-text" data-i18n="std1_d">Парная протоплена мягким сухим жаром точно к часу вашего заезда.</p>
-          </div>
-
-          <div class="standard-cell js-reveal">
-            <svg class="standard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-            </svg>
-            <h2 class="standard-title" data-i18n="std2_t">Чан и купель</h2>
-            <p class="standard-text" data-i18n="std2_d">Горячий чан под открытым небом и свежая холодная купель для контраста.</p>
-          </div>
-
-          <div class="standard-cell js-reveal">
-            <svg class="standard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <h2 class="standard-title" data-i18n="std3_t">Полная приватность</h2>
-            <p class="standard-text" data-i18n="std3_d">Отдельный вход, закрытый двор без пересечения с другими гостями.</p>
-          </div>
-
-          <div class="standard-cell js-reveal">
-            <svg class="standard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-              <path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"></path>
-            </svg>
-            <h2 class="standard-title" data-i18n="std4_t">Охраняемая стоянка</h2>
-            <p class="standard-text" data-i18n="std4_d">Свободный въезд на закрытую территорию и парковка прямо у срубов.</p>
           </div>
         </div>
       </div>
@@ -2760,11 +2652,11 @@
           </p>
         </div>
 
-        <div class="booking-layout">
-          <form class="booking-steps" id="bookingForm" novalidate>
-            <!-- Honeypot (anti-spam API v2) -->
-            <input type="text" name="website" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form class="booking-layout" id="bookingForm" novalidate>
+          <!-- Honeypot (anti-spam API v2) -->
+          <input type="text" name="website" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+          <div class="booking-steps">
             <!-- Step 1: Cabin -->
             <div class="step-block">
               <div class="step-header">
@@ -2798,7 +2690,7 @@
                 <div class="control-box">
                   <div class="control-label">
                     <span data-i18n="duration_label">Длительность</span>
-                    <span id="durationHint">От 3 часов</span>
+                    <span id="durationHint">Минимум 3 часа</span>
                   </div>
                   <div class="duration-pills" id="durationPills"></div>
                 </div>
@@ -2809,7 +2701,6 @@
             <div class="step-block">
               <div class="step-header">
                 <h3 class="step-title"><span class="step-num">03</span> <span data-i18n="step3">Дата визита</span></h3>
-                <span class="step-hint" id="calSyncStatus">Актуальное расписание</span>
               </div>
               <div class="calendar-wrap">
                 <div class="cal-head">
@@ -2823,7 +2714,7 @@
                     </button>
                   </div>
                 </div>
-                <div class="cal-weekdays">
+                <div class="cal-weekdays" id="calWeekdays">
                   <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
                 </div>
                 <div class="cal-grid" id="calGrid"></div>
@@ -2868,9 +2759,9 @@
                 </div>
               </div>
             </div>
-          </form>
+          </div>
 
-          <!-- Sticky Summary Card -->
+          <!-- Sticky Summary Card (inside form for 100% reliable submit) -->
           <aside class="summary-card" aria-label="Детали бронирования">
             <div class="summary-head">
               <h3 class="summary-title" data-i18n="sum_title">Ваша бронь</h3>
@@ -2913,7 +2804,7 @@
 
             <div class="form-banner-error" id="formBannerError" role="alert"></div>
 
-            <button type="submit" form="bookingForm" class="btn-submit" id="submitBookingBtn">
+            <button type="submit" class="btn-submit" id="submitBookingBtn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 <path d="M9.5 9.5c.3 1.4 1.6 3.2 3.2 4.2.5.3 1 .2 1.3-.1l.6-.6c.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1-.7.7-1.8 1-2.8.7-2.6-.8-5.1-3.3-5.9-5.9-.3-1 0-2.1.7-2.8.3-.3.8-.3 1.1 0l1.1 1.1c.3.3.3.8 0 1.1l-.6.6c-.3.3-.4.8-.1 1.3z" stroke-width="1.3"></path>
@@ -2925,7 +2816,7 @@
               Заявка фиксируется в расписании комплекса и открывается в чате WhatsApp с администратором для подтверждения.
             </p>
           </aside>
-        </div>
+        </form>
       </div>
     </section>
   </main>
@@ -2937,7 +2828,7 @@
         <div>
           <div class="brand-wordmark">
             <span class="brand-name">SAQ</span>
-            <span class="brand-sub">Сақ монша кешені</span>
+            <span class="brand-sub" data-i18n="brand_sub">Сақ монша кешені</span>
           </div>
           <p class="footer-brand-desc" data-i18n="footer_desc">
             Сакский банный комплекс закрытого типа в предгорьях Алматы. Приватный отдых, натуральный сруб, живой пар на дровах и безупречный сервис.
@@ -2947,9 +2838,9 @@
         <div>
           <div class="footer-col-title" data-i18n="footer_addr_title">Адрес и маршрут</div>
           <ul class="footer-list">
-            <li>Алматы, Талгарский район</li>
-            <li>с. Береке, ул. Жандосова, 1а</li>
-            <li>Ежедневно • 10:00 — 02:00</li>
+            <li data-i18n="footer_addr_1">Алматы, Талгарский район</li>
+            <li data-i18n="footer_addr_2">с. Береке, ул. Жандосова, 1а</li>
+            <li data-i18n="footer_hours">Ежедневно • 10:00 — 02:00</li>
             <li>
               <a href="https://2gis.kz/almaty/firm/70000001116530269" target="_blank" rel="noopener">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -2971,7 +2862,7 @@
             <li>
               <a href="https://wa.me/77770595858" target="_blank" rel="noopener">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                <span>WhatsApp администратора</span>
+                <span data-i18n="footer_wa">WhatsApp администратора</span>
               </a>
             </li>
             <li>
@@ -2985,8 +2876,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 SAQ — Сақ монша кешені. Все права защищены.</span>
-        <span>Закрытая территория • Предварительная запись</span>
+        <span data-i18n="footer_copy">© 2026 SAQ — Сақ монша кешені. Все права защищены.</span>
+        <span data-i18n="footer_private">Закрытая территория • Предварительная запись</span>
       </div>
     </div>
   </footer>
@@ -3053,7 +2944,7 @@
       <div>
         <h3 class="confirm-title" data-i18n="conf_title">Заявка принята</h3>
         <p class="confirm-subtitle" id="confirmSubtitle" data-i18n="conf_sub">
-          Бронь сохранена в расписании комплекса. Перейдите в WhatsApp, чтобы подтвердить детали с администратором.
+          Бронь сохранена в расписании комплекса. Если WhatsApp не открылся автоматически, нажмите кнопку ниже.
         </p>
       </div>
 
@@ -3080,10 +2971,10 @@
     'use strict';
 
     /* ============================================================
-       1. CONFIG & CATALOG DATA
+       1. CONFIG & CATALOG DATA (FULL RU + KZ)
     ============================================================ */
     const CONFIG = {
-      apiUrl: 'https://script.google.com/macros/s/AKfycbwF34S54MAHVDiUeBXw3o19_sOdQBsVg4U85VRl0dTzoYdwBurTnaksy8sq-ccX1QRDUA/exec',
+      apiUrl: 'https://script.google.com/macros/s/AKfycbwexWgw7vcepfBZfjbixMOFVlMjpgQ6Rc0sV5O0jQ0Aga1m078m_WO_RDsatFFHSrHD/exec',
       whatsappPhone: '77770595858',
       cacheKey: 'saq_busy_range_v2',
       cacheDays: 60,
@@ -3101,6 +2992,7 @@
         desc: 'Камерный сруб для узкого круга. Мягкий пар на берёзовых дровах, собственный дворик с горячим чаном и уютная гостиная у стола.',
         descKz: 'Шағын ортаға арналған оңаша ағаш үй. Қайың отынының жұмсақ буы, ыстық чан бар жеке аула және жайлы демалыс бөлмесі.',
         specs: ['Парная на дровах', 'Горячий чан и купель', 'Закрытый двор'],
+        specsKz: ['Отынмен жағылатын бу бөлмесі', 'Ыстық чан мен купель', 'Жабық аула'],
         flagship: false
       },
       {
@@ -3112,6 +3004,7 @@
         desc: 'Просторная гостиная из натурального бруса, панорамная терраса с чаном под открытым небом и приватная зона отдыха для семейного вечера.',
         descKz: 'Табиғи ағаштан жасалған кең қонақ бөлме, ашық аспан астындағы ыстық чан және отбасылық кешке арналған жеке демалыс аймағы.',
         specs: ['До 15 гостей', 'Терраса с чаном', 'Отдельный въезд'],
+        specsKz: ['15 қонаққа дейін', 'Чан бар терраса', 'Бөлек кіреберіс'],
         flagship: false
       },
       {
@@ -3123,6 +3016,7 @@
         desc: 'Сбалансированное пространство для деловых встреч и тёплых приёмов. Глубокая парная, широкая обеденная зона и полная тишина.',
         descKz: 'Іскерлік кездесулер мен жылы қабылдауларға арналған кеңістік. Терең бу бөлмесі, кең дастархан аймағы және толық тыныштық.',
         specs: ['До 20 гостей', 'Просторная гостиная', 'Чан и холодная купель'],
+        specsKz: ['20 қонаққа дейін', 'Кең қонақ бөлме', 'Чан және суық купель'],
         flagship: false
       },
       {
@@ -3134,6 +3028,7 @@
         desc: 'Резиденция с выразительной архитектурой сруба, увеличенной парной для коллективных парений и закрытым двором с видом на предгорья.',
         descKz: 'Ерекше сәулеті бар резиденция, ұжымдық буға түсуге арналған үлкен бу бөлмесі және тау бөктеріне қараған жабық аула.',
         specs: ['До 25 гостей', 'Большая парная', 'Приватная территория'],
+        specsKz: ['25 қонаққа дейін', 'Үлкен бу бөлмесі', 'Жеке аумақ'],
         flagship: false
       },
       {
@@ -3145,6 +3040,7 @@
         desc: 'Флагманская резиденция комплекса SAQ. Масштабный сруб для статусных приёмов, больших семейных торжеств и закрытых вечеров с полным сопровождением пармастеров и кухни.',
         descKz: 'SAQ кешенінің флагмандық резиденциясы. Мәртебелі қабылдауларға, үлкен отбасылық жиындар мен жабық кештерге арналған ең кең ағаш үй.',
         specs: ['Флагман • до 40 гостей', 'Зал для приёмов', 'Двор с чаном и купелью', 'Отдельная парковка'],
+        specsKz: ['Флагман • 40 қонаққа дейін', 'Қонақ қабылдау залы', 'Чан және купель бар аула', 'Жеке автотұрақ'],
         flagship: true
       }
     ];
@@ -3157,23 +3053,121 @@
     ];
 
     const SERVICES = [
-      { id: 'srv_ind_steam', name: 'Индивидуальное парение от пармастера', desc: 'Авторский сеанс прогрева в два веника с контрастом и восстановлением дыхания', price: 25000 },
-      { id: 'srv_honey', name: 'Медово-солевой скраб и массаж', desc: 'Натуральный горный мёд, морская соль и глубокое расслабление после пара', price: 20000 },
-      { id: 'srv_tub_decor', name: 'Цитрусово-хвойное оформление чана', desc: 'Пихтовые ветви, свежий грейпфрут, апельсин и травяной настой', price: 25000 },
-      { id: 'srv_brooms', name: 'Набор авторских веников', desc: 'Свежезапаренные дубовый, берёзовый и пихтовый веники', price: 8000 },
-      { id: 'srv_textile', name: 'Комплект текстиля (халат и полотенце)', desc: 'Тёплый махровый халат и большое банное полотенце к аренде', price: 5000 },
-      { id: 'srv_aroma', name: 'Степная ароматерапия в парной', desc: 'Настои полыни, чабреца, мяты и высокогорных трав', price: 15000 }
+      {
+        id: 'srv_ind_steam',
+        name: 'Индивидуальное парение от пармастера',
+        nameKz: 'Бу шеберінен жеке буға түсіру',
+        desc: 'Авторский сеанс прогрева в два веника с контрастом и восстановлением дыхания',
+        descKz: 'Екі сыпыртқымен авторлық қыздыру, контрастты сергіту және тынысты қалпына келтіру',
+        price: 25000
+      },
+      {
+        id: 'srv_honey',
+        name: 'Медово-солевой скраб и массаж',
+        nameKz: 'Бал-тұз скрабы және массаж',
+        desc: 'Натуральный горный мёд, морская соль и глубокое расслабление после пара',
+        descKz: 'Табиғи тау балы, теңіз тұзы және будан кейінгі терең босаңсу',
+        price: 20000
+      },
+      {
+        id: 'srv_tub_decor',
+        name: 'Цитрусово-хвойное оформление чана',
+        nameKz: 'Чанды цитрус пен қылқанмен безендіру',
+        desc: 'Пихтовые ветви, свежий грейпфрут, апельсин и травяной настой',
+        descKz: 'Шырша бұтақтары, жаңа грейпфрут, апельсин және шөп тұнбасы',
+        price: 25000
+      },
+      {
+        id: 'srv_brooms',
+        name: 'Набор авторских веников',
+        nameKz: 'Авторлық сыпыртқылар жинағы',
+        desc: 'Свежезапаренные дубовый, берёзовый и пихтовый веники',
+        descKz: 'Жаңа бұқтырылған емен, қайың және шырша сыпыртқылары',
+        price: 8000
+      },
+      {
+        id: 'srv_textile',
+        name: 'Комплект текстиля (халат и полотенце)',
+        nameKz: 'Текстиль жинағы (халат және сүлгі)',
+        desc: 'Тёплый махровый халат и большое банное полотенце к аренде',
+        descKz: 'Жалға алуға қосымша жылы халат және үлкен монша сүлгісі',
+        price: 5000
+      },
+      {
+        id: 'srv_aroma',
+        name: 'Степная ароматерапия в парной',
+        nameKz: 'Бу бөлмесіндегі дала ароматерапиясы',
+        desc: 'Настои полыни, чабреца, мяты и высокогорных трав',
+        descKz: 'Жусан, жебір, жалбыз және биік тау шөптерінің тұнбалары',
+        price: 15000
+      }
     ];
 
     const KITCHEN = [
-      { id: 'kit_sirne', name: 'Сірне из ягнёнка в казане', desc: 'Томлёная баранина с овощами и зеленью, подача на компанию', price: 48000 },
-      { id: 'kit_sorpa', name: 'Сорпа по-казахски', desc: 'Насыщенный наваристый бульон с нежным мясом и зеленью', price: 24000 },
-      { id: 'kit_shashlik', name: 'Ассорти шашлыков на углях', desc: 'Баранина, телятина, куриные крылья, маринованный лук и соусы', price: 38000 },
-      { id: 'kit_plov', name: 'Праздничный плов в казане', desc: 'Рассыпчатый плов на костре с подачей салата ачучук', price: 36000 },
-      { id: 'kit_samovar', name: 'Самовар на дровах с мёдом и баурсаками', desc: 'Ароматный чай с травами, горный мёд, варенье и тёплые баурсаки', price: 18000 },
-      { id: 'kit_fruits', name: 'Сезонная фруктовая ваза и сухофрукты', desc: 'Отборные сезонные фрукты, орехи и восточные сладости', price: 18000 },
-      { id: 'kit_compote', name: 'Домашний компот и ягодный морс', desc: 'Охлаждённые графины для восполнения баланса после парной', price: 9000 },
-      { id: 'kit_baursak', name: 'Тёплые баурсаки и лепёшки из тандыра', desc: 'Свежая выпечка прямо к подаче горячего стола', price: 8000 }
+      {
+        id: 'kit_sirne',
+        name: 'Сірне из ягнёнка в казане',
+        nameKz: 'Қазанда пісірілген қозы сірнесі',
+        desc: 'Томлёная баранина с овощами и зеленью, подача на компанию',
+        descKz: 'Көкөністер мен көк шөп қосып бұқтырылған қозы еті, компанияға арналған',
+        price: 48000
+      },
+      {
+        id: 'kit_sorpa',
+        name: 'Сорпа по-казахски',
+        nameKz: 'Қазақша сорпа',
+        desc: 'Насыщенный наваристый бульон с нежным мясом и зеленью',
+        descKz: 'Жұмсақ ет пен көк шөп қосылған нәрлі ыстық сорпа',
+        price: 24000
+      },
+      {
+        id: 'kit_shashlik',
+        name: 'Ассорти шашлыков на углях',
+        nameKz: 'Шоқта піскен кәуап ассортиі',
+        desc: 'Баранина, телятина, куриные крылья, маринованный лук и соусы',
+        descKz: 'Қой еті, бұзау еті, тауық қанаттары, маринадталған пияз және тұздықтар',
+        price: 38000
+      },
+      {
+        id: 'kit_plov',
+        name: 'Праздничный плов в казане',
+        nameKz: 'Қазанда пісірілген мерекелік палау',
+        desc: 'Рассыпчатый плов на костре с подачей салата ачучук',
+        descKz: 'Отқа піскен шашыранды палау және ачучук салаты',
+        price: 36000
+      },
+      {
+        id: 'kit_samovar',
+        name: 'Самовар на дровах с мёдом и баурсаками',
+        nameKz: 'Бал мен бауырсақ қосылған отын самаурыны',
+        desc: 'Ароматный чай с травами, горный мёд, варенье и тёплые баурсаки',
+        descKz: 'Шөп шайы, тау балы, тосап және ыстық бауырсақтар',
+        price: 18000
+      },
+      {
+        id: 'kit_fruits',
+        name: 'Сезонная фруктовая ваза и сухофрукты',
+        nameKz: 'Маусымдық жемістер мен кептірілген жемістер',
+        desc: 'Отборные сезонные фрукты, орехи и восточные сладости',
+        descKz: 'Таңдаулы маусымдық жемістер, жаңғақтар және шығыс тәттілері',
+        price: 18000
+      },
+      {
+        id: 'kit_compote',
+        name: 'Домашний компот и ягодный морс',
+        nameKz: 'Үй компоты және жидек морсы',
+        desc: 'Охлаждённые графины для восполнения баланса после парной',
+        descKz: 'Будан кейін шөлді басатын салқын графиндер',
+        price: 9000
+      },
+      {
+        id: 'kit_baursak',
+        name: 'Тёплые баурсаки и лепёшки из тандыра',
+        nameKz: 'Ыстық бауырсақ және тандыр нан',
+        desc: 'Свежая выпечка прямо к подаче горячего стола',
+        descKz: 'Ыстық дастарханға арналған жаңа піскен нан өнімдері',
+        price: 8000
+      }
     ];
 
     const I18N = {
@@ -3185,6 +3179,7 @@
         nav_kitchen: 'Кухня и самовар',
         nav_contacts: 'Контакты',
         cta_book: 'Забронировать',
+        mobile_addr: 'Алматы, Талгарский район, с. Береке, ул. Жандосова, 1а',
         hero_location: 'Алматы • Талгарский район • с. Береке',
         hero_h1_1: 'Тишина предгорий,',
         hero_h1_2: 'живой сакский пар',
@@ -3198,14 +3193,6 @@
         m2_lbl: 'Горячий чан и купель включены в каждый визит',
         m3_val: 'Закрытый двор',
         m3_lbl: 'Отдельный вход, охраняемая парковка и тишина',
-        std1_t: 'Печь на дровах',
-        std1_d: 'Парная протоплена мягким сухим жаром точно к часу вашего заезда.',
-        std2_t: 'Чан и купель',
-        std2_d: 'Горячий чан под открытым небом и свежая холодная купель для контраста.',
-        std3_t: 'Полная приватность',
-        std3_d: 'Отдельный вход, закрытый двор без пересечения с другими гостями.',
-        std4_t: 'Охраняемая стоянка',
-        std4_d: 'Свободный въезд на закрытую территорию и парковка прямо у срубов.',
         cabins_eyebrow: 'Резиденции комплекса',
         cabins_title: 'Срубы SAQ',
         cabins_lead: 'Нажмите на фотографию сруба или кнопку «Смотреть внутри», чтобы осмотреть парную, зону чана и гостиную каждого пространства.',
@@ -3238,6 +3225,8 @@
         lbl_name: 'Имя',
         lbl_phone: 'Телефон (WhatsApp)',
         lbl_comment: 'Пожелания к визиту (необязательно)',
+        ph_name: 'Как к вам обращаться',
+        ph_comment: 'Температура парной, особые пожелания по подаче стола или времени',
         sum_title: 'Ваша бронь',
         sum_cabin: 'Сруб',
         sum_format: 'Формат',
@@ -3247,17 +3236,57 @@
         sum_base: 'Базовая стоимость',
         sum_total: 'Итого за визит',
         btn_submit: 'Забронировать',
+        btn_submitting: 'Фиксируем время...',
         sum_disclaimer: 'Заявка фиксируется в расписании комплекса и открывается в чате WhatsApp с администратором для подтверждения.',
         footer_desc: 'Сакский банный комплекс закрытого типа в предгорьях Алматы. Приватный отдых, натуральный сруб, живой пар на дровах и безупречный сервис.',
         footer_addr_title: 'Адрес и маршрут',
+        footer_addr_1: 'Алматы, Талгарский район',
+        footer_addr_2: 'с. Береке, ул. Жандосова, 1а',
+        footer_hours: 'Ежедневно • 10:00 — 02:00',
         footer_2gis: 'Открыть маршрут в 2ГИС',
         footer_comm_title: 'Связь с комплексом',
+        footer_wa: 'WhatsApp администратора',
+        footer_copy: '© 2026 SAQ — Сақ монша кешені. Все права защищены.',
+        footer_private: 'Закрытая территория • Предварительная запись',
         float_cta: 'К брони',
         gal_book_btn: 'Выбрать этот сруб',
         conf_title: 'Заявка принята',
-        conf_sub: 'Бронь сохранена в расписании комплекса. Перейдите в WhatsApp, чтобы подтвердить детали с администратором.',
+        conf_sub: 'Бронь сохранена в расписании комплекса. Если WhatsApp не открылся автоматически, нажмите кнопку ниже.',
         conf_wa_btn: 'Подтвердить в WhatsApp',
-        conf_close: 'Вернуться на сайт'
+        conf_close: 'Вернуться на сайт',
+        // Dynamic booking strings
+        up_to_guests: 'до {n} гостей',
+        up_to_short: 'до {n}',
+        guests_range: 'От {min} до {max}',
+        guests_5_6: '5–6 гостей',
+        guests_count: '{n} гостей',
+        tariff_wknd_hint: 'Тариф даты: Пт – Вс (Выходные)',
+        tariff_wkdy_hint: 'Тариф даты: Пн – Чт (Будни)',
+        tariff_wknd_badge: 'Выходной тариф (Пт–Вс)',
+        tariff_wkdy_badge: 'Будний тариф (Пн–Чт)',
+        tariff_wknd_short: 'Пт – Вс',
+        tariff_wkdy_short: 'Пн – Чт',
+        dur_fixed_3: 'Фиксировано 3 ч',
+        dur_fixed_4: 'Полный цикл 4 ч',
+        dur_min_3: 'Минимум 3 часа',
+        dur_3_word: '3 часа',
+        dur_4_word: '4 часа',
+        hour_short: 'ч',
+        no_slots: 'Нет свободных окон на эту дату',
+        choose_time: 'Выберите время',
+        err_name: 'Укажите ваше имя',
+        err_phone: 'Введите номер полностью в формате +7 (7XX) XXX XX XX',
+        err_fill_contacts: 'Пожалуйста, заполните имя и корректный номер телефона для подтверждения брони.',
+        err_no_slot: 'На выбранную дату нет свободного окна для этой длительности. Выберите другую дату или время.',
+        err_slot_taken: 'Выбранное время уже занято. Обновите слот и повторите.',
+        conf_row_id: 'Заявка',
+        conf_row_cabin: 'Сруб',
+        conf_row_format: 'Формат',
+        conf_row_dt: 'Дата и время',
+        conf_row_guests: 'Компания',
+        conf_row_total: 'Итого',
+        months: ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
+        weekdays: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс']
       },
       kz: {
         brand_sub: 'Сақ монша кешені',
@@ -3267,6 +3296,7 @@
         nav_kitchen: 'Асүй және самаурын',
         nav_contacts: 'Байланыс',
         cta_book: 'Брондау',
+        mobile_addr: 'Алматы, Талғар ауданы, Береке ауылы, Жандосов көш., 1а',
         hero_location: 'Алматы • Талғар ауданы • Береке ауылы',
         hero_h1_1: 'Тау бөктерінің тыныштығы,',
         hero_h1_2: 'тірі сақ буы',
@@ -3280,14 +3310,6 @@
         m2_lbl: 'Ыстық чан мен суық купель бағаға кіреді',
         m3_val: 'Жабық аула',
         m3_lbl: 'Жеке кіреберіс, күзетілетін тұрақ және тыныштық',
-        std1_t: 'Отын пеші',
-        std1_d: 'Бу бөлмесі сіз келер уақытқа дәл дайындалады.',
-        std2_t: 'Чан және купель',
-        std2_d: 'Ашық аспан астындағы ыстық чан және сергітетін суық купель.',
-        std3_t: 'Толық жекелік',
-        std3_d: 'Бөлек кіреберіс пен жабық аула — тек сіздің компанияңыз.',
-        std4_t: 'Күзетілетін тұрақ',
-        std4_d: 'Жабық аумаққа еркін кіру және үй жанындағы автотұрақ.',
         cabins_eyebrow: 'Кешен резиденциялары',
         cabins_title: 'SAQ ағаш үйлері',
         cabins_lead: 'Әр кеңістіктің бу бөлмесін, чан аймағын және қонақ бөлмесін көру үшін суретке немесе «Ішін көру» батырмасына басыңыз.',
@@ -3307,7 +3329,7 @@
         kitchen_lead: 'Қазан тағамдары, кәуап және отын самаурыны — дәл уақытында ыстықтай ұсынылады.',
         book_eyebrow: 'Онлайн-брондау',
         book_title: 'Күн мен уақытты таңдау',
-        book_lead: 'Ағаш үйді, форматты және қолайлы уақытты таңдаңыз — өтінім бірден кестеге тіркеледі.',
+        book_lead: 'Ағаш үйді, форматты және қолайлы уақытты таңдаңыз — өтінім бірден кестеге тіркеледі және WhatsApp ашылады.',
         step1: 'Ағаш үйді таңдаңыз',
         step2: 'Формат және қонақтар',
         step3: 'Келу күні',
@@ -3320,6 +3342,8 @@
         lbl_name: 'Есіміңіз',
         lbl_phone: 'Телефон (WhatsApp)',
         lbl_comment: 'Тілектеріңіз (міндетті емес)',
+        ph_name: 'Сізге қалай жүгінуге болады',
+        ph_comment: 'Бу бөлмесінің температурасы, дастархан немесе уақыт бойынша тілектер',
         sum_title: 'Сіздің броныңыз',
         sum_cabin: 'Ағаш үй',
         sum_format: 'Формат',
@@ -3329,19 +3353,68 @@
         sum_base: 'Негізгі құны',
         sum_total: 'Жалпы сомасы',
         btn_submit: 'Брондау',
+        btn_submitting: 'Уақытты тіркеудеміз...',
         sum_disclaimer: 'Өтінім кешен кестесінде сақталады және растау үшін әкімшімен WhatsApp чатында ашылады.',
         footer_desc: 'Алматы тау бөктеріндегі жабық үлгідегі сақ монша кешені. Жеке демалыс, табиғи ағаш үй және отынның тірі буы.',
         footer_addr_title: 'Мекенжай және бағыт',
+        footer_addr_1: 'Алматы, Талғар ауданы',
+        footer_addr_2: 'Береке ауылы, Жандосов көш., 1а',
+        footer_hours: 'Күн сайын • 10:00 — 02:00',
         footer_2gis: '2ГИС арқылы бағыт ашу',
         footer_comm_title: 'Кешенмен байланыс',
+        footer_wa: 'Әкімшінің WhatsApp-ы',
+        footer_copy: '© 2026 SAQ — Сақ монша кешені. Барлық құқықтар қорғалған.',
+        footer_private: 'Жабық аумақ • Алдын ала жазылу',
         float_cta: 'Броньға',
         gal_book_btn: 'Осы үйді таңдау',
         conf_title: 'Өтінім қабылданды',
-        conf_sub: 'Бронь кешен кестесінде сақталды. Егжей-тегжейін растау үшін WhatsApp-қа өтіңіз.',
+        conf_sub: 'Бронь кешен кестесінде сақталды. WhatsApp автоматты түрде ашылмаса, төмендегі батырманы басыңыз.',
         conf_wa_btn: 'WhatsApp арқылы растау',
-        conf_close: 'Сайтқа оралу'
+        conf_close: 'Сайтқа оралу',
+        // Dynamic booking strings
+        up_to_guests: '{n} қонаққа дейін',
+        up_to_short: '{n} дейін',
+        guests_range: '{min}–{max} қонақ',
+        guests_5_6: '5–6 қонақ',
+        guests_count: '{n} қонақ',
+        tariff_wknd_hint: 'Күн тарифі: Жм – Жс (Демалыс)',
+        tariff_wkdy_hint: 'Күн тарифі: Дс – Бс (Жұмыс күндері)',
+        tariff_wknd_badge: 'Демалыс тарифі (Жм–Жс)',
+        tariff_wkdy_badge: 'Жұмыс күндері тарифі (Дс–Бс)',
+        tariff_wknd_short: 'Жм – Жс',
+        tariff_wkdy_short: 'Дс – Бс',
+        dur_fixed_3: 'Тұрақты 3 сағ',
+        dur_fixed_4: 'Толық цикл 4 сағ',
+        dur_min_3: 'Кемінде 3 сағат',
+        dur_3_word: '3 сағат',
+        dur_4_word: '4 сағат',
+        hour_short: 'сағ',
+        no_slots: 'Бұл күнге бос уақыт жоқ',
+        choose_time: 'Уақытты таңдаңыз',
+        err_name: 'Есіміңізді көрсетіңіз',
+        err_phone: 'Нөмірді +7 (7XX) XXX XX XX форматында толық енгізіңіз',
+        err_fill_contacts: 'Броньды растау үшін есіміңізді және телефон нөміріңізді толық толтырыңыз.',
+        err_no_slot: 'Таңдалған күнге бос уақыт жоқ. Басқа күн немесе уақыт таңдаңыз.',
+        err_slot_taken: 'Таңдалған уақыт бос емес. Басқа уақыт таңдап көріңіз.',
+        conf_row_id: 'Өтінім',
+        conf_row_cabin: 'Ағаш үй',
+        conf_row_format: 'Формат',
+        conf_row_dt: 'Күні мен уақыты',
+        conf_row_guests: 'Компания',
+        conf_row_total: 'Жалпы сомасы',
+        months: ['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'],
+        weekdays: ['Дс','Сс','Ср','Бс','Жм','Сб','Жс']
       }
     };
+
+    function t(key, vars) {
+      const dict = I18N[state.lang] || I18N.ru;
+      let str = dict[key] !== undefined ? dict[key] : (I18N.ru[key] || key);
+      if (vars && typeof str === 'string') {
+        Object.keys(vars).forEach(k => { str = str.replace('{' + k + '}', vars[k]); });
+      }
+      return str;
+    }
 
     /* ============================================================
        2. STATE
@@ -3351,7 +3424,7 @@
       lang: 'ru',
       programsDayPreview: isWeekendIso(toIsoDate(todayDate)) ? 'weekend' : 'weekday',
       cabinId: 'berel',
-      format: 'rent', // rent | program_lite | program_full
+      format: 'rent',
       guests: 6,
       durationHours: 3,
       selectedDate: toIsoDate(todayDate),
@@ -3363,17 +3436,18 @@
       busySlots: [],
       idempotencyKey: generateIdempotencyKey(),
       displayedTotal: 0,
+      isSubmitting: false,
       gallery: { cabinId: 'berel', index: 0 },
       utm: captureUtm()
     };
 
     /* ============================================================
-       3. PRICING ENGINE (Updated RU/KZ Tariffs — Total Company Price)
+       3. PRICING ENGINE (Total Company Price, RU/KZ Tariffs)
     ============================================================ */
     function isWeekendIso(isoStr) {
       const parts = isoStr.split('-').map(Number);
       const d = new Date(parts[0], parts[1] - 1, parts[2]);
-      const day = d.getDay(); // 0 Sun, 5 Fri, 6 Sat
+      const day = d.getDay();
       return day === 0 || day === 5 || day === 6;
     }
 
@@ -3395,14 +3469,12 @@
       }
 
       if (format === 'program_lite') {
-        // 3 hours, up to 6 guests
         const effGuests = Math.max(5, Math.min(6, guests));
         if (effGuests <= 5) return isWknd ? 175000 : 150000;
         return isWknd ? 210000 : 180000;
       }
 
       if (format === 'program_full') {
-        // Full program (4 hours): 6 / 8 / 10 guests + 25 000 per extra guest over 10
         const effGuests = Math.max(6, guests);
         if (effGuests <= 6) return isWknd ? 240000 : 210000;
         if (effGuests === 7) return isWknd ? 280000 : 245000;
@@ -3426,7 +3498,7 @@
     function getFormatTitle(fmt) {
       if (fmt === 'program_lite') return state.lang === 'kz' ? '6 қонаққа дейінгі бағдарлама (3 сағ)' : 'Банная программа до 6 гостей (3 ч)';
       if (fmt === 'program_full') return state.lang === 'kz' ? 'Толық монша бағдарламасы (4 сағ)' : 'Полная банная программа (4 ч)';
-      return state.lang === 'kz' ? 'Ағаш үйді жалға алу' : 'Аренда бани';
+      return state.lang === 'kz' ? 'Ағаш үйді жалға алу' : 'Аренда сруба';
     }
 
     /* ============================================================
@@ -3495,6 +3567,10 @@
       return CABINS.find(c => c.id === id) || CABINS[0];
     }
 
+    function getCabinName(cabin) {
+      return state.lang === 'kz' ? cabin.nameKz : cabin.name;
+    }
+
     function isSlotBusy(cabinId, dateIso, startHour, durationHours) {
       const cStart = startHour;
       const cEnd = startHour + durationHours;
@@ -3543,7 +3619,7 @@
     }
 
     /* ============================================================
-       5. RENDER FUNCTIONS
+       5. RENDER FUNCTIONS (100% RU/KZ Synchronized)
     ============================================================ */
     function renderCabins() {
       const grid = document.getElementById('cabinsGrid');
@@ -3552,7 +3628,8 @@
       grid.innerHTML = CABINS.map(c => {
         const name = isKz ? c.nameKz : c.name;
         const desc = isKz ? c.descKz : c.desc;
-        const capText = isKz ? `${c.capacity} қонаққа дейін` : `До ${c.capacity} гостей`;
+        const specs = isKz ? c.specsKz : c.specs;
+        const capText = t('up_to_guests', { n: c.capacity });
         const badgeText = isKz ? 'Ішкі фото • 4 аймақ' : 'Фото внутри • 4 зоны';
         const btnInside = isKz ? 'Ішін көру' : 'Смотреть внутри';
         const btnSelect = isKz ? 'Таңдау' : 'Выбрать сруб';
@@ -3560,12 +3637,12 @@
         return `
           <article class="cabin-card ${c.flagship ? 'is-flagship' : ''} js-reveal">
             <div class="cabin-media js-cursor-target" data-cursor="${isKz ? 'ІШІНДЕ' : 'ВНУТРИ'}" data-open-gallery="${c.id}">
-              <img src="img/${c.id}.jpg" alt="Сруб ${name} — SAQ" class="cabin-img js-parallax-img" loading="lazy" onerror="this.style.opacity='0'">
+              <img src="img/${c.id}.jpg" alt="${name} — SAQ" class="cabin-img js-parallax-img" loading="lazy" onerror="this.style.opacity='0'">
               <span class="cabin-badge">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                 ${badgeText}
               </span>
-              ${c.flagship ? `<span class="cabin-flag-tag">${isKz ? 'Флагман' : 'Флагман'}</span>` : ''}
+              ${c.flagship ? `<span class="cabin-flag-tag">Флагман</span>` : ''}
             </div>
             <div class="cabin-meta-row">
               <div class="cabin-name-group">
@@ -3578,7 +3655,7 @@
               <div>
                 <p class="cabin-desc">${desc}</p>
                 <div class="cabin-specs-inline">
-                  ${c.specs.map(s => `<span>${s}</span>`).join('')}
+                  ${specs.map(s => `<span>${s}</span>`).join('')}
                 </div>
               </div>
               <div class="cabin-actions">
@@ -3605,19 +3682,28 @@
           tag: isKz ? 'Жеке жалға алу' : 'Приватная аренда',
           meta: isKz ? '3 сағаттан бастап' : 'От 3 часов',
           title: isKz ? 'Моншаны жалға алу' : 'Аренда сруба',
-          sub: isKz ? 'Еркін ырғақтағы тыныш демалыс — ыстық чан мен суық купель бағаға кіреді.' : 'Спокойный отдых в своём ритме — горячий чан и холодная купель уже включены.',
+          sub: isKz
+            ? 'Еркін ырғақтағы тыныш демалыс — ыстық чан мен суық купель бағаға кіреді.'
+            : 'Спокойный отдых в своём ритме — горячий чан и холодная купель уже включены.',
           tiers: [
             { label: isKz ? '6 қонаққа дейін (1 сағ)' : 'До 6 гостей (1 час)', price: isWknd ? 25000 : 20000 },
             { label: isKz ? '7–10 қонақ (1 сағ)' : '7–10 гостей (1 час)', price: isWknd ? 30000 : 25000 },
             { label: isKz ? '11–15 қонақ (1 сағ)' : '11–15 гостей (1 час)', price: isWknd ? 35000 : 30000 }
           ],
-          includes: [
+          includes: isKz ? [
+            'Отынмен жағылатын бу бөлмесі және демалыс бөлмесі',
+            'Ашық аспан астындағы ыстық чан және купель',
+            'Ыдыс-аяқ, монша бас киімдері мен тәпішкелер',
+            'Жеке жабық аула және күзетілетін автотұрақ'
+          ] : [
             'Баня на дровах и комната отдыха',
             'Горячий чан под открытым небом и купель',
             'Посуда, банные шапочки и тапочки',
             'Отдельный закрытый двор и охраняемая стоянка'
           ],
-          note: 'Халаты, полотенца, веники, парение и кухня заказываются отдельно.',
+          note: isKz
+            ? 'Халаттар, сүлгілер, сыпыртқылар, буға түсіру және асүй бөлек тапсырыс беріледі.'
+            : 'Халаты, полотенца, веники, парение и кухня заказываются отдельно.',
           signature: false
         },
         {
@@ -3625,17 +3711,25 @@
           tag: isKz ? 'Дайын сценарий' : 'Готовый сценарий',
           meta: isKz ? '3 сағат • 6 қонаққа дейін' : '3 часа • до 6 гостей',
           title: isKz ? '6 қонаққа дейінгі бағдарлама' : 'Банная программа до 6 гостей',
-          sub: isKz ? 'Топтық аромабуға түсу, ыстық чан және дәстүрлі дастархан.' : 'Три вида группового аромапарения, горячий чан и накрытый стол к приезду.',
+          sub: isKz
+            ? 'Топтық аромабуға түсу, ыстық чан және дәстүрлі дастархан.'
+            : 'Три вида группового аромапарения, горячий чан и накрытый стол к приезду.',
           tiers: [
             { label: isKz ? '5 қонаққа (3 сағ)' : 'Компания 5 гостей (3 ч)', price: isWknd ? 175000 : 150000 },
             { label: isKz ? '6 қонаққа (3 сағ)' : 'Компания 6 гостей (3 ч)', price: isWknd ? 210000 : 180000 }
           ],
-          includes: [
+          includes: isKz ? [
+            'Топтық аромабуға түсудің 3 түрі, чан және купель',
+            'Сорпа, бауырсақ, салат, жемістер, бал шайы және компот',
+            'Әр қонаққа халат, сүлгі, бас киім және тәпішке'
+          ] : [
             '3 вида группового аромапарения, чан и купель',
             'Сорпа, баурсаки, салат, фрукты, чай с мёдом и компот',
             'Халат, полотенце, шапочка и тапочки каждому гостю'
           ],
-          note: 'Без индивидуального парения и медового массажа.',
+          note: isKz
+            ? 'Жеке буға түсіру және бал массажы кірмейді.'
+            : 'Без индивидуального парения и медового массажа.',
           signature: false
         },
         {
@@ -3643,19 +3737,28 @@
           tag: isKz ? 'Флагмандық бағдарлама' : 'Авторский флагман',
           meta: isKz ? '4 сағат • Толық сүйемелдеу' : '4 часа • Под ключ',
           title: isKz ? 'Толық монша бағдарламасы' : 'Полная банная программа',
-          sub: isKz ? 'Әр қонаққа жеке буға түсу, бал массажы және сірне мен сорпа қойылған кең дастархан.' : 'Индивидуальное парение каждому гостю, медовый массаж, чан и богатый стол из казана.',
+          sub: isKz
+            ? 'Әр қонаққа жеке буға түсу, бал массажы және сірне мен сорпа қойылған кең дастархан.'
+            : 'Индивидуальное парение каждому гостю, медовый массаж, чан и богатый стол из казана.',
           tiers: [
             { label: isKz ? '6 қонаққа (4 сағ)' : 'Компания 6 гостей (4 ч)', price: isWknd ? 240000 : 210000 },
             { label: isKz ? '8 қонаққа (4 сағ)' : 'Компания 8 гостей (4 ч)', price: isWknd ? 320000 : 280000 },
             { label: isKz ? '10 қонаққа (4 сағ)' : 'Компания 10 гостей (4 ч)', price: isWknd ? 400000 : 350000 }
           ],
-          includes: [
+          includes: isKz ? [
+            '3 түрлі аромабуға түсу + әр қонаққа жеке буға түсіру',
+            'Бал массажы, ыстық чан және суық купель',
+            'Сорпа, сірне, бауырсақ, 3 салат, жемістер, шай, бал, компот',
+            'Толық текстиль жинағы (халат, сүлгі, бас киім, тәпішке)'
+          ] : [
             '3 вида аромапарения + индивидуальное парение каждому',
             'Медовый массаж, горячий чан и холодная купель',
             'Сорпа, сірне, баурсаки, 3 салата, фрукты, чай, мёд, компот',
             'Полный комплект текстиля (халат, полотенце, шапочка, тапочки)'
           ],
-          note: 'Для компаний свыше 10 гостей стоимость рассчитывается автоматически при выборе количества гостей.',
+          note: isKz
+            ? '10 қонақтан асқан компаниялар үшін сома қонақ санын таңдағанда автоматты есептеледі.'
+            : 'Для компаний свыше 10 гостей стоимость рассчитывается автоматически при выборе количества гостей.',
           signature: true
         }
       ];
@@ -3671,10 +3774,10 @@
             <p class="program-subtitle">${p.sub}</p>
 
             <div class="program-tiers">
-              ${p.tiers.map(t => `
+              ${p.tiers.map(tRow => `
                 <div class="tier-row">
-                  <span>${t.label}</span>
-                  <span class="tier-price tabular">${formatPrice(t.price)}</span>
+                  <span>${tRow.label}</span>
+                  <span class="tier-price tabular">${formatPrice(tRow.price)}</span>
                 </div>
               `).join('')}
             </div>
@@ -3694,15 +3797,18 @@
     }
 
     function renderMenus() {
+      const isKz = state.lang === 'kz';
       const renderList = (items, selectedSet, containerId, type) => {
         const el = document.getElementById(containerId);
         el.innerHTML = items.map(item => {
           const active = selectedSet.has(item.id);
+          const name = isKz ? item.nameKz : item.name;
+          const desc = isKz ? item.descKz : item.desc;
           return `
             <div class="menu-item ${active ? 'is-selected' : ''}" data-toggle-extra="${type}:${item.id}" role="button" tabindex="0">
               <div class="menu-item-info">
-                <span class="menu-item-name">${item.name}</span>
-                <span class="menu-item-desc">${item.desc}</span>
+                <span class="menu-item-name">${name}</span>
+                <span class="menu-item-desc">${desc}</span>
               </div>
               <div class="menu-item-right">
                 <span class="menu-item-price tabular">${formatPrice(item.price)}</span>
@@ -3727,7 +3833,7 @@
       const count = state.selectedServices.size + state.selectedKitchen.size;
       const sum = getExtrasTotal();
       const bar = document.getElementById('floatingBar');
-      document.getElementById('floatingCount').textContent = (state.lang === 'kz' ? 'Қосылды: ' : 'Добавлено: ') + count + (state.lang === 'kz' ? ' поз.' : ' поз.');
+      document.getElementById('floatingCount').textContent = (state.lang === 'kz' ? 'Қосылды: ' : 'Добавлено: ') + count + ' поз.';
       document.getElementById('floatingSum').textContent = '+ ' + formatPrice(sum);
 
       const bookingRect = document.getElementById('booking').getBoundingClientRect();
@@ -3738,12 +3844,12 @@
     function renderBookingCabins() {
       const wrap = document.getElementById('bookingCabins');
       const cabin = getCabinById(state.cabinId);
-      document.getElementById('selectedCabinHint').textContent = `${cabin.name} • до ${cabin.capacity} гостей`;
+      document.getElementById('selectedCabinHint').textContent = `${getCabinName(cabin)} • ${t('up_to_guests', { n: cabin.capacity })}`;
 
       wrap.innerHTML = CABINS.map(c => `
         <button type="button" class="choice-chip ${c.id === state.cabinId ? 'is-active' : ''}" data-book-cabin="${c.id}">
-          <span class="choice-chip-title">${c.name}</span>
-          <span class="choice-chip-sub">до ${c.capacity}</span>
+          <span class="choice-chip-title">${getCabinName(c)}</span>
+          <span class="choice-chip-sub">${t('up_to_short', { n: c.capacity })}</span>
         </button>
       `).join('');
     }
@@ -3752,9 +3858,15 @@
       const wrap = document.getElementById('bookingFormats');
       const dayType = getDayType(state.selectedDate);
       const isWknd = dayType === 'weekend';
-      document.getElementById('formatDayHint').textContent = isWknd ? 'Тариф даты: Пт – Вс (Выходные)' : 'Тариф даты: Пн – Чт (Будни)';
+      const isKz = state.lang === 'kz';
 
-      const formats = [
+      document.getElementById('formatDayHint').textContent = isWknd ? t('tariff_wknd_hint') : t('tariff_wkdy_hint');
+
+      const formats = isKz ? [
+        { id: 'rent', tag: '3 сағаттан бастап', name: 'Ағаш үйді жалға алу', meta: 'Чан және купель кіреді' },
+        { id: 'program_lite', tag: '3 сағат • 6 қонаққа дейін', name: '6 қонаққа дейінгі бағдарлама', meta: 'Аромабуға түсу + дастархан' },
+        { id: 'program_full', tag: '4 сағат • Толық цикл', name: 'Толық бағдарлама', meta: 'Жеке бу + массаж + сірне' }
+      ] : [
         { id: 'rent', tag: 'От 3 часов', name: 'Аренда сруба', meta: 'Чан и купель включены' },
         { id: 'program_lite', tag: '3 часа • до 6 чел', name: 'Программа до 6 гостей', meta: 'Аромапарение + стол' },
         { id: 'program_full', tag: '4 часа • Под ключ', name: 'Полная программа', meta: 'Инд. парение + массаж + сірне' }
@@ -3768,7 +3880,7 @@
         </button>
       `).join('');
 
-      // Enforce guest & duration constraints for selected format
+      // Guest & duration bounds
       const cabin = getCabinById(state.cabinId);
       const minG = state.format === 'program_full' ? 6 : (state.format === 'program_lite' ? 5 : 1);
       const maxG = state.format === 'program_lite' ? 6 : cabin.capacity;
@@ -3776,37 +3888,39 @@
       if (state.guests > maxG) state.guests = maxG;
 
       document.getElementById('guestsVal').textContent = state.guests;
-      document.getElementById('guestsMaxLabel').textContent = state.format === 'program_lite' ? '5–6 гостей' : `От ${minG} до ${maxG}`;
+      document.getElementById('guestsMaxLabel').textContent = state.format === 'program_lite'
+        ? t('guests_5_6')
+        : t('guests_range', { min: minG, max: maxG });
       document.getElementById('guestsMinus').disabled = state.guests <= minG;
       document.getElementById('guestsPlus').disabled = state.guests >= maxG;
 
-      // Duration pills
       const durWrap = document.getElementById('durationPills');
       if (state.format === 'program_lite') {
         state.durationHours = 3;
-        document.getElementById('durationHint').textContent = 'Фиксировано 3 ч';
-        durWrap.innerHTML = `<button type="button" class="dur-pill is-active" disabled>3 часа</button>`;
+        document.getElementById('durationHint').textContent = t('dur_fixed_3');
+        durWrap.innerHTML = `<button type="button" class="dur-pill is-active" disabled>${t('dur_3_word')}</button>`;
       } else if (state.format === 'program_full') {
         state.durationHours = 4;
-        document.getElementById('durationHint').textContent = 'Полный цикл 4 ч';
-        durWrap.innerHTML = `<button type="button" class="dur-pill is-active" disabled>4 часа</button>`;
+        document.getElementById('durationHint').textContent = t('dur_fixed_4');
+        durWrap.innerHTML = `<button type="button" class="dur-pill is-active" disabled>${t('dur_4_word')}</button>`;
       } else {
         if (state.durationHours < 3) state.durationHours = 3;
-        document.getElementById('durationHint').textContent = 'Минимум 3 часа';
+        document.getElementById('durationHint').textContent = t('dur_min_3');
         durWrap.innerHTML = [3, 4, 5, 6, 8].map(h => `
-          <button type="button" class="dur-pill ${state.durationHours === h ? 'is-active' : ''}" data-dur="${h}">${h} ч</button>
+          <button type="button" class="dur-pill ${state.durationHours === h ? 'is-active' : ''}" data-dur="${h}">${h} ${t('hour_short')}</button>
         `).join('');
       }
     }
 
     function renderCalendar() {
-      const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+      const monthNames = t('months');
+      const weekdays = t('weekdays');
       document.getElementById('calMonthLabel').textContent = `${monthNames[state.viewMonth]} ${state.viewYear}`;
+      document.getElementById('calWeekdays').innerHTML = weekdays.map(w => `<span>${w}</span>`).join('');
 
       const minDateIso = toIsoDate(todayDate);
       const maxDateIso = addDaysIso(minDateIso, CONFIG.cacheDays);
 
-      // Nav bounds
       const minMonthIdx = todayDate.getFullYear() * 12 + todayDate.getMonth();
       const maxParts = maxDateIso.split('-').map(Number);
       const maxMonthIdx = maxParts[0] * 12 + (maxParts[1] - 1);
@@ -3816,7 +3930,7 @@
 
       const firstDay = new Date(state.viewYear, state.viewMonth, 1);
       let startOffset = firstDay.getDay() - 1;
-      if (startOffset < 0) startOffset = 6; // Monday first
+      if (startOffset < 0) startOffset = 6;
       const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
 
       let html = '';
@@ -3847,7 +3961,7 @@
       document.getElementById('calGrid').innerHTML = html;
 
       const isWknd = isWeekendIso(state.selectedDate);
-      document.getElementById('calDayTypeBadge').textContent = isWknd ? 'Выходной тариф (Пт–Вс)' : 'Будний тариф (Пн–Чт)';
+      document.getElementById('calDayTypeBadge').textContent = isWknd ? t('tariff_wknd_badge') : t('tariff_wkdy_badge');
     }
 
     function renderTimeSlots() {
@@ -3857,7 +3971,7 @@
 
       let firstAvailable = null;
       let currentStillValid = false;
-      const slotsHtml = [];
+      const slotsList = [];
 
       for (let h = CONFIG.openHour; h <= CONFIG.lastStartHour; h++) {
         const isPast = isToday && h <= nowH;
@@ -3868,15 +3982,14 @@
           if (firstAvailable === null) firstAvailable = h;
           if (state.startHour === h) currentStillValid = true;
         }
-
-        slotsHtml.push({ h, disabled });
+        slotsList.push({ h, disabled });
       }
 
       if (!currentStillValid) {
         state.startHour = firstAvailable;
       }
 
-      grid.innerHTML = slotsHtml.map(s => `
+      grid.innerHTML = slotsList.map(s => `
         <button type="button" class="time-slot tabular ${state.startHour === s.h ? 'is-selected' : ''}" data-slot-hour="${s.h}" ${s.disabled ? 'disabled' : ''}>
           ${formatHour(s.h)}
         </button>
@@ -3886,7 +3999,7 @@
       if (state.startHour !== null) {
         rangeEl.textContent = `${formatHour(state.startHour)} — ${formatHour(state.startHour + state.durationHours)}`;
       } else {
-        rangeEl.textContent = 'Нет свободных окон на эту дату';
+        rangeEl.textContent = t('no_slots');
       }
     }
 
@@ -3897,14 +4010,14 @@
         el.textContent = formatPrice(targetVal);
         return;
       }
-      const duration = 360;
+      const duration = 340;
       const startTime = performance.now();
       function step(now) {
-        const t = Math.min(1, (now - startTime) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
+        const p = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
         const current = Math.round(startVal + (targetVal - startVal) * eased);
         el.textContent = formatPrice(current);
-        if (t < 1) requestAnimationFrame(step);
+        if (p < 1) requestAnimationFrame(step);
         else state.displayedTotal = targetVal;
       }
       requestAnimationFrame(step);
@@ -3913,24 +4026,25 @@
     function renderSummary() {
       const cabin = getCabinById(state.cabinId);
       const dayType = getDayType(state.selectedDate);
+      const isKz = state.lang === 'kz';
       const basePrice = calculateBasePrice(state.format, dayType, state.guests, state.durationHours);
       const extrasPrice = getExtrasTotal();
       const total = basePrice + extrasPrice;
 
-      document.getElementById('sumTariffTag').textContent = dayType === 'weekend' ? 'Пт – Вс' : 'Пн – Чт';
-      document.getElementById('sumCabin').textContent = cabin.name;
+      document.getElementById('sumTariffTag').textContent = dayType === 'weekend' ? t('tariff_wknd_short') : t('tariff_wkdy_short');
+      document.getElementById('sumCabin').textContent = getCabinName(cabin);
       document.getElementById('sumFormat').textContent = getFormatTitle(state.format);
       document.getElementById('sumDate').textContent = formatDateHuman(state.selectedDate);
       document.getElementById('sumTime').textContent = state.startHour !== null
-        ? `${formatHour(state.startHour)} — ${formatHour(state.startHour + state.durationHours)} (${state.durationHours} ч)`
-        : 'Выберите время';
-      document.getElementById('sumGuests').textContent = `${state.guests} гостей`;
+        ? `${formatHour(state.startHour)} — ${formatHour(state.startHour + state.durationHours)} (${state.durationHours} ${t('hour_short')})`
+        : t('choose_time');
+      document.getElementById('sumGuests').textContent = t('guests_count', { n: state.guests });
       document.getElementById('sumBasePrice').textContent = formatPrice(basePrice);
 
       const extrasWrap = document.getElementById('sumExtrasWrap');
       const chosen = [];
-      SERVICES.forEach(s => { if (state.selectedServices.has(s.id)) chosen.push({ type: 'service', ...s }); });
-      KITCHEN.forEach(k => { if (state.selectedKitchen.has(k.id)) chosen.push({ type: 'kitchen', ...k }); });
+      SERVICES.forEach(s => { if (state.selectedServices.has(s.id)) chosen.push({ type: 'service', id: s.id, name: isKz ? s.nameKz : s.name, price: s.price }); });
+      KITCHEN.forEach(k => { if (state.selectedKitchen.has(k.id)) chosen.push({ type: 'kitchen', id: k.id, name: isKz ? k.nameKz : k.name, price: k.price }); });
 
       if (chosen.length > 0) {
         extrasWrap.style.display = 'flex';
@@ -3960,7 +4074,7 @@
     }
 
     /* ============================================================
-       6. API v2 BUSY RANGE (0ms Cache + Live Background Refresh)
+       6. API v2 BUSY RANGE (0ms Cache + Silent Live Refresh)
     ============================================================ */
     function loadBusyRange() {
       try {
@@ -3975,13 +4089,14 @@
         }
       } catch (e) {}
 
-      const statusEl = document.getElementById('calSyncStatus');
       fetch(`${CONFIG.apiUrl}?action=busy_range&days=${CONFIG.cacheDays}`, { cache: 'no-store' })
         .then(r => r.json())
         .then(res => {
-          const slots = (res && res.data && Array.isArray(res.data.slots))
-            ? res.data.slots
-            : (res && Array.isArray(res.slots) ? res.slots : null);
+          const slots =
+            (res && res.data && Array.isArray(res.data.slots)) ? res.data.slots :
+            (res && Array.isArray(res.slots)) ? res.slots :
+            (res && res.data && Array.isArray(res.data.busy)) ? res.data.busy :
+            (res && Array.isArray(res.busy)) ? res.busy : null;
 
           if (slots) {
             state.busySlots = slots;
@@ -3991,19 +4106,15 @@
             renderCalendar();
             renderTimeSlots();
             renderSummary();
-            if (statusEl) statusEl.textContent = 'Расписание синхронизировано';
           }
         })
-        .catch(() => {
-          if (statusEl) statusEl.textContent = 'Актуальное расписание';
-        });
+        .catch(() => {});
     }
 
     /* ============================================================
-       7. PHONE MASK & BOOKING SUBMISSION (API v2 + Safari-Safe WA)
+       7. CLEAN PHONE MASK (Zero Trapped Parentheses on Backspace!)
     ============================================================ */
-    function formatPhoneMask(val) {
-      let digits = val.replace(/\D/g, '');
+    function formatPhoneFromDigits(digits) {
       if (!digits) return '';
       if (digits[0] === '8') digits = '7' + digits.slice(1);
       if (digits[0] !== '7') digits = '7' + digits;
@@ -4011,13 +4122,53 @@
 
       let out = '+7';
       if (digits.length > 1) out += ' (' + digits.slice(1, 4);
-      if (digits.length >= 4) out += ')';
-      if (digits.length > 4) out += ' ' + digits.slice(4, 7);
+      if (digits.length > 4) out += ') ' + digits.slice(4, 7);
       if (digits.length > 7) out += ' ' + digits.slice(7, 9);
       if (digits.length > 9) out += ' ' + digits.slice(9, 11);
       return out;
     }
 
+    function bindPhoneInput(inputEl) {
+      inputEl.addEventListener('keydown', e => {
+        if (e.key !== 'Backspace') return;
+        const start = inputEl.selectionStart;
+        const end = inputEl.selectionEnd;
+        if (start !== end || start === 0) return;
+
+        const val = inputEl.value;
+        // If user hits Backspace on '+7' or '+7 (', clear completely
+        if (val === '+7' || val === '+7 (' || val === '+') {
+          e.preventDefault();
+          inputEl.value = '';
+          return;
+        }
+
+        // If the character immediately before caret is a non-digit separator (e.g. ')', ' ', '('),
+        // delete the nearest preceding digit cleanly so Backspace never gets stuck
+        const prevChar = val[start - 1];
+        if (prevChar && /\D/.test(prevChar)) {
+          e.preventDefault();
+          const leftDigits = val.slice(0, start).replace(/\D/g, '');
+          const rightDigits = val.slice(end).replace(/\D/g, '');
+          const nextDigits = leftDigits.slice(0, -1) + rightDigits;
+          inputEl.value = nextDigits.length <= 1 ? '' : formatPhoneFromDigits(nextDigits);
+        }
+      });
+
+      inputEl.addEventListener('input', e => {
+        const raw = e.target.value;
+        const digits = raw.replace(/\D/g, '');
+        if (!digits || (e.inputType === 'deleteContentBackward' && digits === '7' && raw.length <= 2)) {
+          e.target.value = '';
+          return;
+        }
+        e.target.value = formatPhoneFromDigits(digits);
+      });
+    }
+
+    /* ============================================================
+       8. BOOKING SUBMISSION -> CRM (API v2 + v1) + WHATSAPP REDIRECT
+    ============================================================ */
     function buildWhatsAppUrl(booking) {
       const lines = [
         'Здравствуйте, SAQ. Хочу подтвердить бронь:',
@@ -4038,21 +4189,21 @@
       return `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(lines)}`;
     }
 
-    function openConfirmModal(booking) {
+    function openConfirmModal(booking, waUrl) {
       const modal = document.getElementById('confirmModal');
       const details = document.getElementById('confirmDetails');
       const waLink = document.getElementById('confirmWaLink');
 
       details.innerHTML = `
-        ${booking.id ? `<div class="confirm-row"><span>Заявка</span><span class="tabular">${booking.id}</span></div>` : ''}
-        <div class="confirm-row"><span>Сруб</span><span>${booking.cabinName}</span></div>
-        <div class="confirm-row"><span>Формат</span><span>${booking.durationLabel}</span></div>
-        <div class="confirm-row"><span>Дата и время</span><span class="tabular">${formatDateHuman(booking.date)}, ${formatHour(booking.startHour)}–${formatHour(booking.startHour + booking.durationHours)}</span></div>
-        <div class="confirm-row"><span>Компания</span><span>${booking.guests} гостей</span></div>
-        <div class="confirm-row"><span>Итого</span><span class="tabular">${formatPrice(booking.totalPrice)}</span></div>
+        ${booking.id ? `<div class="confirm-row"><span>${t('conf_row_id')}</span><span class="tabular">${booking.id}</span></div>` : ''}
+        <div class="confirm-row"><span>${t('conf_row_cabin')}</span><span>${booking.cabinNameDisplay}</span></div>
+        <div class="confirm-row"><span>${t('conf_row_format')}</span><span>${booking.durationLabel}</span></div>
+        <div class="confirm-row"><span>${t('conf_row_dt')}</span><span class="tabular">${formatDateHuman(booking.date)}, ${formatHour(booking.startHour)}–${formatHour(booking.startHour + booking.durationHours)}</span></div>
+        <div class="confirm-row"><span>${t('conf_row_guests')}</span><span>${t('guests_count', { n: booking.guests })}</span></div>
+        <div class="confirm-row"><span>${t('conf_row_total')}</span><span class="tabular">${formatPrice(booking.totalPrice)}</span></div>
       `;
 
-      waLink.href = buildWhatsAppUrl(booking);
+      waLink.href = waUrl;
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -4065,8 +4216,22 @@
       document.body.style.overflow = '';
     }
 
+    function launchWhatsApp(waUrl) {
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        window.location.href = waUrl;
+        return;
+      }
+      const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        window.location.href = waUrl;
+      }
+    }
+
     async function handleBookingSubmit(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
+      if (state.isSubmitting) return;
+
       const nameInput = document.getElementById('clientName');
       const phoneInput = document.getElementById('clientPhone');
       const commentInput = document.getElementById('clientComment');
@@ -4084,24 +4249,34 @@
       const clientName = nameInput.value.trim();
       const clientPhone = phoneInput.value.trim();
       const digits = clientPhone.replace(/\D/g, '');
-      let valid = true;
+      let firstInvalidEl = null;
 
       if (clientName.length < 2) {
-        errName.textContent = 'Укажите ваше имя';
+        errName.textContent = t('err_name');
         nameInput.classList.add('is-error');
-        valid = false;
+        firstInvalidEl = firstInvalidEl || nameInput;
       }
       if (digits.length !== 11 || digits[0] !== '7') {
-        errPhone.textContent = 'Введите номер полностью в формате +7 (7XX) XXX XX XX';
+        errPhone.textContent = t('err_phone');
         phoneInput.classList.add('is-error');
-        valid = false;
+        firstInvalidEl = firstInvalidEl || phoneInput;
       }
       if (state.startHour === null) {
-        bannerErr.textContent = 'На выбранную дату нет свободного окна для этой длительности. Выберите другую дату или время.';
+        bannerErr.textContent = t('err_no_slot');
         bannerErr.classList.add('is-visible');
-        valid = false;
+        firstInvalidEl = firstInvalidEl || document.getElementById('slotsGrid');
+      } else if (firstInvalidEl) {
+        bannerErr.textContent = t('err_fill_contacts');
+        bannerErr.classList.add('is-visible');
       }
-      if (!valid) return;
+
+      if (firstInvalidEl) {
+        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (typeof firstInvalidEl.focus === 'function') {
+          setTimeout(() => firstInvalidEl.focus({ preventScroll: true }), 260);
+        }
+        return;
+      }
 
       const cabin = getCabinById(state.cabinId);
       const dayType = getDayType(state.selectedDate);
@@ -4109,7 +4284,7 @@
       const totalPrice = basePrice + getExtrasTotal();
       const servicesArr = SERVICES.filter(s => state.selectedServices.has(s.id)).map(s => s.name);
       const menuArr = KITCHEN.filter(k => state.selectedKitchen.has(k.id)).map(k => k.name);
-      const durationLabel = getFormatTitle(state.format) + (state.format === 'rent' ? ` (${state.durationHours} ч)` : '');
+      const durationLabel = getFormatTitle(state.format) + (state.format === 'rent' ? ` (${state.durationHours} ${t('hour_short')})` : '');
 
       const bookingData = {
         idempotencyKey: state.idempotencyKey,
@@ -4117,10 +4292,12 @@
         source: 'site',
         cabinId: cabin.id,
         cabinName: cabin.name,
+        cabinNameDisplay: getCabinName(cabin),
         date: state.selectedDate,
         startHour: state.startHour,
         durationHours: state.durationHours,
         format: state.format,
+        dayType: dayType,
         durationLabel: durationLabel,
         guests: state.guests,
         clientName: clientName,
@@ -4140,61 +4317,85 @@
         action: 'create_booking',
         auth: null,
         data: bookingData,
-        // Legacy v1 compatibility fallback fields
+        // Backward compatibility with legacy GAS v1
         booking: bookingData
       };
 
       const btn = document.getElementById('submitBookingBtn');
       const btnText = document.getElementById('submitBtnText');
-      const origText = btnText.textContent;
+      state.isSubmitting = true;
       btn.disabled = true;
-      btnText.textContent = 'Фиксируем время...';
+      btnText.textContent = t('btn_submitting');
 
+      let createdId = '';
       try {
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 9000) : null;
+
         const resp = await fetch(CONFIG.apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
         });
-        const res = await resp.json();
+        if (timer) clearTimeout(timer);
+
+        let res = null;
+        try { res = await resp.json(); } catch (parseErr) {}
 
         if (res && res.ok === false) {
-          bannerErr.textContent = res.message || 'Выбранное время уже занято. Обновите слот и повторите.';
+          bannerErr.textContent = res.message || t('err_slot_taken');
           bannerErr.classList.add('is-visible');
           loadBusyRange();
           return;
         }
 
-        const createdId = (res && res.data && res.data.id) || (res && res.id) || '';
-        state.busySlots.push({
-          date: bookingData.date,
-          cabinId: bookingData.cabinId,
-          startHour: bookingData.startHour,
-          durationHours: bookingData.durationHours,
-          status: 'new'
-        });
-        state.idempotencyKey = generateIdempotencyKey();
-        renderCalendar();
-        renderTimeSlots();
-        openConfirmModal({ ...bookingData, id: createdId });
+        createdId = (res && res.data && res.data.id) || (res && res.id) || '';
       } catch (err) {
-        // Network resilience: still let VIP client confirm via WhatsApp
-        openConfirmModal({ ...bookingData, id: '' });
+        // Fallback: fire keepalive/no-cors beacon so CRM still receives the booking even if CORS/timeout occurred
+        try {
+          fetch(CONFIG.apiUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch (e2) {}
       } finally {
+        state.isSubmitting = false;
         btn.disabled = false;
-        btnText.textContent = origText;
+        btnText.textContent = t('btn_submit');
       }
+
+      // Mark locally busy & update UI
+      state.busySlots.push({
+        date: bookingData.date,
+        cabinId: bookingData.cabinId,
+        startHour: bookingData.startHour,
+        durationHours: bookingData.durationHours,
+        status: 'new'
+      });
+      state.idempotencyKey = generateIdempotencyKey();
+      renderCalendar();
+      renderTimeSlots();
+
+      // Open confirmation modal AND automatically switch to WhatsApp
+      const finalBooking = { ...bookingData, id: createdId };
+      const waUrl = buildWhatsAppUrl(finalBooking);
+      openConfirmModal(finalBooking, waUrl);
+      launchWhatsApp(waUrl);
     }
 
     /* ============================================================
-       8. GALLERY MODAL ("Смотреть внутри" — 4 Zones + Swipe)
+       9. GALLERY MODAL ("Смотреть внутри" — 4 Zones + Swipe)
     ============================================================ */
     function openGallery(cabinId) {
       state.gallery.cabinId = cabinId;
       state.gallery.index = 0;
       const modal = document.getElementById('galleryModal');
       const cabin = getCabinById(cabinId);
-      document.getElementById('galCabinName').textContent = state.lang === 'kz' ? cabin.nameKz : cabin.name;
+      document.getElementById('galCabinName').textContent = getCabinName(cabin);
       renderGallerySlide();
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
@@ -4218,7 +4419,7 @@
       mainImg.classList.add('is-switching');
       setTimeout(() => {
         mainImg.src = imgPath;
-        mainImg.alt = `${cabin.name} — ${zone.label}`;
+        mainImg.alt = `${getCabinName(cabin)} — ${state.lang === 'kz' ? zone.labelKz : zone.label}`;
         mainImg.onload = () => mainImg.classList.remove('is-switching');
         mainImg.onerror = () => { mainImg.classList.remove('is-switching'); };
         setTimeout(() => mainImg.classList.remove('is-switching'), 160);
@@ -4246,7 +4447,7 @@
     }
 
     /* ============================================================
-       9. PROCEDURAL LIVE STEAM CANVAS (60 FPS, Pauses Offscreen)
+       10. PROCEDURAL LIVE STEAM CANVAS (60 FPS, Pauses Offscreen)
     ============================================================ */
     function initSteamCanvas() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -4317,7 +4518,7 @@
     }
 
     /* ============================================================
-       10. CUSTOM CURSOR & MOTION SYSTEM (Lenis + GSAP)
+       11. CUSTOM CURSOR & MOTION SYSTEM (Lenis + GSAP)
     ============================================================ */
     function initCustomCursor() {
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -4354,14 +4555,13 @@
     function initMotion() {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const preloader = document.getElementById('preloader');
-      setTimeout(() => { if (preloader) preloader.classList.add('is-done'); }, reduced ? 10 : 720);
+      setTimeout(() => { if (preloader) preloader.classList.add('is-done'); }, reduced ? 10 : 700);
 
       if (reduced) return;
 
-      // Lenis smooth scroll
       let lenis = null;
       if (typeof window.Lenis === 'function') {
-        lenis = new window.Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        lenis = new window.Lenis({ duration: 1.15, easing: tVal => Math.min(1, 1.001 - Math.pow(2, -10 * tVal)), smoothWheel: true });
         window.__saqLenis = lenis;
         function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
         requestAnimationFrame(raf);
@@ -4373,14 +4573,12 @@
           if (lenis) lenis.on('scroll', ScrollTrigger.update);
         }
 
-        // Hero Entrance
-        gsap.from('#heroImg', { scale: 1.14, duration: 1.6, ease: 'power3.out', delay: 0.4 });
-        gsap.from('#heroTitle .line-inner', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'power4.out', delay: 0.5 });
+        gsap.from('#heroImg', { scale: 1.14, duration: 1.6, ease: 'power3.out', delay: 0.35 });
+        gsap.from('#heroTitle .line-inner', { yPercent: 110, duration: 1.1, stagger: 0.1, ease: 'power4.out', delay: 0.45 });
         gsap.from('.hero-kicker, .hero-desc, .hero-cta-wrap, .metric-item', {
-          y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.72
+          y: 20, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', delay: 0.68
         });
 
-        // Subtle Hero Parallax
         if (typeof window.ScrollTrigger !== 'undefined') {
           gsap.to('#heroImg', {
             yPercent: 10,
@@ -4388,7 +4586,6 @@
             scrollTrigger: { trigger: '#heroSection', start: 'top top', end: 'bottom top', scrub: true }
           });
 
-          // Reveal elements
           document.querySelectorAll('.js-reveal').forEach(el => {
             gsap.from(el, {
               y: 28,
@@ -4399,7 +4596,6 @@
             });
           });
 
-          // Cabin photo parallax
           document.querySelectorAll('.js-parallax-img').forEach(img => {
             gsap.fromTo(img, { yPercent: -5 }, {
               yPercent: 5,
@@ -4412,19 +4608,25 @@
     }
 
     /* ============================================================
-       11. LANGUAGE SWITCHER & EVENTS
+       12. LANGUAGE SWITCHER & EVENTS
     ============================================================ */
     function applyLanguage(lang) {
       state.lang = lang;
       document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
+
       const dict = I18N[lang] || I18N.ru;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (dict[key]) el.textContent = dict[key];
+        if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
       });
+
+      document.getElementById('clientName').placeholder = t('ph_name');
+      document.getElementById('clientComment').placeholder = t('ph_comment');
+
       renderCabins();
       renderPrograms();
+      renderMenus();
       syncAllBookingUI();
     }
 
@@ -4436,14 +4638,19 @@
     }
 
     function bindEvents() {
-      // Sticky Header & Floating Bar on scroll
       const header = document.getElementById('siteHeader');
       window.addEventListener('scroll', () => {
         header.classList.toggle('is-scrolled', window.scrollY > 48);
         updateFloatingBar();
       }, { passive: true });
 
-      // Smooth anchor links
+      const mobileMenu = document.getElementById('mobileMenu');
+      const closeMobileMenu = () => {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
       document.addEventListener('click', e => {
         const anchor = e.target.closest('a[href^="#"]');
         if (anchor && anchor.getAttribute('href').length > 1) {
@@ -4453,13 +4660,6 @@
         }
       });
 
-      // Mobile drawer
-      const mobileMenu = document.getElementById('mobileMenu');
-      const closeMobileMenu = () => {
-        mobileMenu.classList.remove('is-open');
-        mobileMenu.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      };
       document.getElementById('burgerBtn').addEventListener('click', () => {
         mobileMenu.classList.add('is-open');
         mobileMenu.setAttribute('aria-hidden', 'false');
@@ -4467,31 +4667,26 @@
       });
       document.getElementById('mobileMenuClose').addEventListener('click', closeMobileMenu);
 
-      // Language switch
       document.querySelectorAll('.lang-btn').forEach(btn => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
 
-      // Programs weekday/weekend preview toggle
       document.querySelectorAll('.day-tab').forEach(tab => {
         tab.addEventListener('click', () => {
-          document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('is-active'));
+          document.querySelectorAll('.day-tab').forEach(x => x.classList.remove('is-active'));
           tab.classList.add('is-active');
           state.programsDayPreview = tab.dataset.daytype;
           renderPrograms();
         });
       });
 
-      // Delegated clicks
       document.addEventListener('click', e => {
-        // Open gallery
         const galTrigger = e.target.closest('[data-open-gallery]');
         if (galTrigger) {
           openGallery(galTrigger.dataset.openGallery);
           return;
         }
 
-        // Select cabin from showcase -> scroll to booking
         const selCabin = e.target.closest('[data-select-cabin]');
         if (selCabin) {
           state.cabinId = selCabin.dataset.selectCabin;
@@ -4500,7 +4695,6 @@
           return;
         }
 
-        // Choose program format -> scroll to booking
         const chooseFmt = e.target.closest('[data-choose-format]');
         if (chooseFmt) {
           state.format = chooseFmt.dataset.chooseFormat;
@@ -4509,7 +4703,6 @@
           return;
         }
 
-        // Toggle SPA / Kitchen extras
         const extraEl = e.target.closest('[data-toggle-extra]');
         if (extraEl) {
           const [type, id] = extraEl.dataset.toggleExtra.split(':');
@@ -4521,7 +4714,6 @@
           return;
         }
 
-        // Booking cabin chip
         const bookCabin = e.target.closest('[data-book-cabin]');
         if (bookCabin) {
           state.cabinId = bookCabin.dataset.bookCabin;
@@ -4530,7 +4722,6 @@
           return;
         }
 
-        // Booking format chip
         const bookFmt = e.target.closest('[data-book-format]');
         if (bookFmt) {
           state.format = bookFmt.dataset.bookFormat;
@@ -4538,7 +4729,6 @@
           return;
         }
 
-        // Duration pill
         const durBtn = e.target.closest('[data-dur]');
         if (durBtn) {
           state.durationHours = Number(durBtn.dataset.dur);
@@ -4546,7 +4736,6 @@
           return;
         }
 
-        // Calendar date click
         const calBtn = e.target.closest('[data-cal-date]');
         if (calBtn && !calBtn.disabled) {
           state.selectedDate = calBtn.dataset.calDate;
@@ -4555,7 +4744,6 @@
           return;
         }
 
-        // Time slot click
         const slotBtn = e.target.closest('[data-slot-hour]');
         if (slotBtn && !slotBtn.disabled) {
           state.startHour = Number(slotBtn.dataset.slotHour);
@@ -4565,11 +4753,18 @@
           return;
         }
 
-        // Gallery zone / thumb click
         const galIdxBtn = e.target.closest('[data-gal-idx]');
         if (galIdxBtn) {
           state.gallery.index = Number(galIdxBtn.dataset.galIdx);
           renderGallerySlide();
+        }
+      });
+
+      // Keyboard toggle for menu items
+      document.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-toggle-extra]')) {
+          e.preventDefault();
+          e.target.click();
         }
       });
 
@@ -4597,9 +4792,16 @@
         renderCalendar();
       });
 
-      // Phone mask
-      document.getElementById('clientPhone').addEventListener('input', e => {
-        e.target.value = formatPhoneMask(e.target.value);
+      // Phone mask (fixed deletion!)
+      bindPhoneInput(document.getElementById('clientPhone'));
+
+      // Clear validation error on edit
+      ['clientName', 'clientPhone'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById(id).classList.remove('is-error');
+          document.getElementById(id === 'clientName' ? 'errName' : 'errPhone').textContent = '';
+          document.getElementById('formBannerError').classList.remove('is-visible');
+        });
       });
 
       // Form submit
@@ -4627,13 +4829,11 @@
         if (Math.abs(dx) > 42) stepGallery(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      // Confirmation modal close
       document.getElementById('confirmCloseBtn').addEventListener('click', closeConfirmModal);
       document.getElementById('confirmModal').addEventListener('click', e => {
         if (e.target.id === 'confirmModal') closeConfirmModal();
       });
 
-      // Keyboard navigation
       document.addEventListener('keydown', e => {
         const galOpen = document.getElementById('galleryModal').classList.contains('is-open');
         const confOpen = document.getElementById('confirmModal').classList.contains('is-open');
@@ -4649,12 +4849,11 @@
     }
 
     /* ============================================================
-       12. BOOT
+       13. BOOT
     ============================================================ */
     function init() {
-      // Sync initial day-tab highlight
-      document.querySelectorAll('.day-tab').forEach(t => {
-        t.classList.toggle('is-active', t.dataset.daytype === state.programsDayPreview);
+      document.querySelectorAll('.day-tab').forEach(tab => {
+        tab.classList.toggle('is-active', tab.dataset.daytype === state.programsDayPreview);
       });
 
       renderCabins();
@@ -4666,7 +4865,6 @@
       initSteamCanvas();
       initCustomCursor();
       window.addEventListener('load', initMotion, { once: true });
-      // Fallback if load already fired
       if (document.readyState === 'complete') initMotion();
     }
 
